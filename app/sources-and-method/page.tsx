@@ -1,0 +1,135 @@
+import { MotionReveal } from "@/components/motion-reveal";
+import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots";
+import { sourceQueue } from "@/lib/launch-ops";
+import { methodSections } from "@/lib/site-data";
+
+export const metadata = {
+  title: "Sources & Method",
+};
+
+export default function SourcesAndMethodPage() {
+  const externalSourceSnapshots = getExternalSourceSnapshots();
+
+  return (
+    <MotionReveal>
+      <section className="page-shell py-12 md:py-16">
+        <div className="mx-auto max-w-5xl rounded-[2rem]">
+          <div data-motion-item data-motion-accent>
+            <span className="section-label">Sources & method</span>
+            <h1 className="display-copy mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+              How Nexa Abroad handles facts, freshness, and community evidence.
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
+              Students should know where each decision-supporting detail comes from,
+              how it is ranked, and why community stories are shown differently from
+              official rules.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.95fr]">
+            <div className="space-y-5">
+              {methodSections.map((section) => (
+                <article
+                  key={section.title}
+                  data-motion-item
+                  className="reading-panel rounded-[2rem] p-6"
+                >
+                  <h2 className="display-copy text-2xl font-semibold">
+                    {section.title}
+                  </h2>
+                  <p className="mt-4 leading-7 text-[var(--muted)]">
+                    {section.body}
+                  </p>
+                </article>
+              ))}
+
+              <article data-motion-item className="reading-panel rounded-[2rem] p-6">
+                <h2 className="display-copy text-2xl font-semibold">
+                  Scraped official snapshots
+                </h2>
+                <p className="mt-4 leading-7 text-[var(--muted)]">
+                  These live-source snapshots back the public guidance with the
+                  current official pages we checked across key destinations.
+                </p>
+
+                <div className="mt-5 space-y-3">
+                  {externalSourceSnapshots.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <p className="font-semibold">{item.country}</p>
+                          <p className="text-sm text-[var(--muted)]">
+                            {item.pageTitle}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="chip">{item.sourceType}</span>
+                          {item.scrapeStatus ? (
+                            <span className="chip">
+                              latest scrape {item.scrapeStatus}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+                      <p className="mt-3 text-sm leading-6 text-[var(--foreground)]">
+                        {item.whyItMatters}
+                      </p>
+                      {item.scrapedSnippet ? (
+                        <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-[var(--surface-2)] p-3 text-xs leading-6 text-[var(--muted)]">
+                          {item.scrapedSnippet}
+                        </div>
+                      ) : null}
+                      <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--muted)]">
+                        {item.highlights.map((highlight) => (
+                          <li key={highlight}>• {highlight}</li>
+                        ))}
+                      </ul>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs leading-6 text-[var(--muted)]">
+                        <span>{item.topic}</span>
+                        <span>Scraped {item.lastScrapedAt}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            </div>
+
+            <article data-motion-item className="reading-panel rounded-[2rem] p-6">
+              <h2 className="display-copy text-2xl font-semibold">
+                Freshness queue at launch
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                High-volatility topics such as visa notices, deadline shifts, and
+                scholarship announcements need more frequent checks than evergreen
+                destination explainers.
+              </p>
+
+              <div className="mt-5 space-y-3">
+                {sourceQueue.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="font-semibold">{item.destination}</p>
+                      <span className="chip">{item.status}</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
+                      {item.topic}
+                    </p>
+                    <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
+                      {item.tier} - {item.cadence} - Next check {item.nextCheck}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </MotionReveal>
+  );
+}

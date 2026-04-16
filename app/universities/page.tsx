@@ -1,0 +1,50 @@
+import { MotionReveal } from "@/components/motion-reveal";
+import { UniversityBrowser } from "@/components/university-browser";
+import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
+import { getUniversityProfiles } from "@/lib/university-data";
+
+export const metadata = {
+  title: "Universities",
+  description:
+    "Explore university options across all supported countries with subject fit, cost, and family-first comparison.",
+};
+
+type UniversitiesPageProps = {
+  searchParams?: Promise<{ track?: string }>;
+};
+
+export default async function UniversitiesPage({
+  searchParams,
+}: UniversitiesPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const track = normalizeTrack(resolvedSearchParams?.track);
+  const selectedTrack = getStudyTrack(track);
+  const universities = getUniversityProfiles(track);
+
+  return (
+    <MotionReveal>
+      <section className="page-shell py-12 md:py-16">
+        <div className="max-w-4xl" data-motion-item data-motion-accent>
+          <span className="section-label">Universities</span>
+          <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
+            Compare universities across countries without losing the subject lens.
+          </h1>
+          <p className="hero-subcopy mt-5">
+            This page is built for the moment when the student already knows the
+            subject lane and now needs to ask a harder question: which university
+            options still look sensible after cost, work, and family pressure are
+            placed on the table together?
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="chip">{selectedTrack.label}</span>
+            <span className="chip">Cross-country comparison</span>
+          </div>
+        </div>
+
+        <div className="mt-10" data-motion-item>
+          <UniversityBrowser universities={universities} track={track} />
+        </div>
+      </section>
+    </MotionReveal>
+  );
+}

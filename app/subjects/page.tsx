@@ -57,11 +57,11 @@ export default function SubjectsPage() {
         </section>
 
         <div className="mt-10 flex flex-wrap gap-3" data-motion-item>
-          <Link href="/start" className="cta-primary">
+          <Link href="/" className="cta-primary">
             Start with my path
           </Link>
           <Link href="/destinations" className="cta-secondary">
-            Browse all destinations
+            Browse all countries
           </Link>
         </div>
       </section>

@@ -30,6 +30,10 @@ export function HomeLanding({
   consultancyProfiles,
 }: HomeLandingProps) {
   const containerRef = useRef<HTMLElement | null>(null);
+  const universityCount = destinations.reduce(
+    (total, destination) => total + destination.universities.length,
+    0,
+  );
 
   useGSAP(
     () => {
@@ -107,7 +111,7 @@ export function HomeLanding({
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
             <div>
               <div data-hero-badge className="section-label">
-                Built for Bangladeshi students and the families backing them
+                Built for Bangladeshi students and the families funding the decision
               </div>
               <h1 className="display-copy mt-6 text-balance text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl">
                 <span data-hero-word className="inline-block">
@@ -127,43 +131,31 @@ export function HomeLanding({
                   and what happens after graduation.
                 </span>
               </h1>
-              <p
-                data-hero-copy
-                className="hero-subcopy mt-6"
-              >
-                Nexa Abroad helps you figure out whether a study-abroad path is
-                actually worth it. We bring subject fit, real BDT cost,
-                scholarship reality, legal work context, and grounded student
-                signals into one calmer shortlist.
+              <p data-hero-copy className="hero-subcopy mt-6">
+                Nexa Abroad helps you choose a study path without guessing from
+                rankings alone. Pick a subject lane, compare countries honestly,
+                inspect the universities that actually fit, and pressure-test the
+                full money story before you invest more time or hope.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/start" className="cta-primary">
-                  Start here
-                </Link>
-                <Link href="/shortlist" className="cta-secondary">
-                  Open shortlist view
-                </Link>
-              </div>
-
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {[
-                ["9", "country scorecards ready"],
-                [`${scholarships.length}`, "scholarship routes seeded"],
-                [`${communityPosts.length}`, "student evidence threads"],
-                [`${consultancyProfiles.length}`, "consultancy profiles to compare"],
-              ].map(([value, label]) => (
-                <article
-                  key={label}
-                  data-hero-stat
-                  className="glass-panel rounded-[1.75rem] p-5 panel-link"
-                >
-                  <p className="display-copy text-4xl font-semibold">{value}</p>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    {label}
-                  </p>
-                </article>
-              ))}
+                {[
+                  [`${destinations.length}`, "country scorecards live"],
+                  [`${universityCount}`, "universities in the decision set"],
+                  [`${scholarships.length}`, "scholarship routes seeded"],
+                  [`${communityPosts.length}`, "student evidence threads to pressure-test decisions"],
+                ].map(([value, label]) => (
+                  <article
+                    key={label}
+                    data-hero-stat
+                    className="glass-panel rounded-[1.75rem] p-5"
+                  >
+                    <p className="display-copy text-4xl font-semibold">{value}</p>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                      {label}
+                    </p>
+                  </article>
+                ))}
               </div>
             </div>
 
@@ -176,16 +168,16 @@ export function HomeLanding({
         <section className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             {
-              title: "Subject-first guidance",
-              text: "Students think in terms like MBA, CSE, EEE, Public Health, or English. The app now starts there instead of pretending every country works the same way.",
+              title: "Start from your real path",
+              text: "Students do not think in generic country names. They think in terms like BBA, MBA, CSE, EEE, Public Health, budget pressure, and whether the degree changes life after graduation.",
             },
             {
-              title: "Cost in BDT first",
-              text: "We keep the family budget visible on purpose. It is easier to kill a weak option early than to recover after months of paperwork.",
+              title: "Keep cost in BDT first",
+              text: "Family budget pressure should stay visible from the first click. It is better to kill a weak option early than waste months on a path that never fit the money story.",
             },
             {
-              title: "Trust without chaos",
-              text: "Official rules, moderated community evidence, and consultancy notes are kept in separate lanes so the product stays useful instead of noisy.",
+              title: "Use sources without drowning in them",
+              text: "Official rules, student evidence, and consultancy checks should support the decision in separate lanes. That keeps the product useful instead of noisy.",
             },
           ].map((item) => (
             <article
@@ -199,20 +191,61 @@ export function HomeLanding({
           ))}
         </section>
 
+        <section className="mt-16 grid gap-5 lg:grid-cols-[0.6fr_0.4fr]">
+          <article className="reading-panel rounded-[2rem] p-6 md:p-8" data-reveal>
+            <span className="section-label">How to use it</span>
+            <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
+              One clear path, not a dozen disconnected tabs
+            </h2>
+            <div className="mt-6 space-y-4">
+              {[
+                "Pick your study level, subject lane, and budget before you read anything long.",
+                "Get a shortlist of countries with a reason for each one, not a wall of random options.",
+                "Open only the countries that still make sense after cost, scholarship, work, and outcome checks.",
+                "Compare prestige, balanced, and value university picks before you spend more time or money.",
+              ].map((item) => (
+                <div key={item} className="editorial-note">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="reading-panel rounded-[2rem] p-6 md:p-8" data-reveal>
+            <span className="section-label">What this should save you from</span>
+            <h2 className="display-copy mt-4 text-3xl font-semibold">
+              You should not need to restart the whole search after every click
+            </h2>
+            <p className="mt-4 leading-7 text-[var(--muted)]">
+              The point is not endless browsing. The point is a smaller, stronger
+              set of decisions: which country fits, which universities deserve the
+              attention, and where the family should be careful before committing.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/shortlist" className="cta-primary cta-sm">
+                Build my shortlist
+              </Link>
+              <Link href="/sources-and-method" className="cta-secondary cta-sm">
+                See sources and method
+              </Link>
+            </div>
+          </article>
+        </section>
+
         <section className="mt-16">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="section-label">Destinations</span>
+              <span className="section-label">Country scorecards</span>
               <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
                 Country pages that answer the questions families actually ask
               </h2>
             </div>
-            <Link href="/destinations" className="chip">
+            <Link href="/destinations" className="cta-secondary cta-sm">
               See the full destination shortlist
             </Link>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {destinations.map((destination) => (
+            {destinations.slice(0, 6).map((destination) => (
               <Link
                 key={destination.slug}
                 href={{
@@ -242,8 +275,8 @@ export function HomeLanding({
                   ))}
                 </div>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  Starts from subject fit, budget pressure, legal work reality,
-                  and what the student can reasonably do after graduation.
+                  Subject fit, budget pressure, legal work reality, and what the
+                  student can reasonably do after graduation sit on one page.
                 </p>
               </Link>
             ))}
@@ -254,7 +287,7 @@ export function HomeLanding({
           <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
             <span className="section-label">Scholarships</span>
             <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Scholarships matter most when they change the decision, not when they look nice on paper.
+              Scholarships matter when they change the decision, not when they only look good on a brochure.
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
               We surface the routes that are actually worth checking first, so
@@ -309,9 +342,9 @@ export function HomeLanding({
 
         <section className="mt-16 grid gap-5 lg:grid-cols-[0.46fr_0.54fr]">
           <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
-            <span className="section-label">Consultancies</span>
+            <span className="section-label">Consultancy checks</span>
             <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Compare the public profile before you trust the sales call
+              Check the public profile before you trust the sales call
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
               The goal is not to shame consultancies. It is to give students one
@@ -340,7 +373,7 @@ export function HomeLanding({
           <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
             <span className="section-label">Advisor</span>
             <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Ask a calmer question, get a grounded first pass
+              Ask a calmer question once you already have a shortlist
             </h2>
             <p className="mt-4 leading-7 text-[var(--muted)]">
               Use the advisor when you want help reducing the noise. It should
@@ -353,10 +386,7 @@ export function HomeLanding({
               <span className="chip">Compare Germany vs Sweden for engineering</span>
               <span className="chip">What should my family check next?</span>
             </div>
-            <Link
-              href="/advisor"
-              className="cta-primary mt-8"
-            >
+            <Link href="/advisor" className="cta-primary mt-8">
               Open advisor
             </Link>
           </article>

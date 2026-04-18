@@ -1,7 +1,7 @@
 import {
   getExternalSourceSnapshots,
   getExternalSourceScrapeArtifact,
-} from "@/lib/external-source-snapshots";
+} from "@/lib/external-source-snapshots.server";
 import { sourceQueue } from "@/lib/launch-ops";
 
 export const metadata = {

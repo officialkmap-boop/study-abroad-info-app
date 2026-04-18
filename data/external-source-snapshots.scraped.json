@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-04-16T19:56:46.800Z",
-  "count": 9,
+  "generatedAt": "2026-04-18T12:17:46.091Z",
+  "count": 22,
   "results": [
     {
       "id": "de-study-work",
@@ -18,6 +18,36 @@
       "snippet": "Study and work Go to main navigation Go to content area To the homepage of Make it in Germany For skilled workers For employers illustrated globe Switch language Language selection DE EN ES FR Hide menu DE EN ES FR magnifying glass Show/Hide search Menu closed envelope "
     },
     {
+      "id": "de-daad-work",
+      "label": "DAAD side jobs",
+      "url": "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/",
+      "keywords": [
+        "side jobs",
+        "students",
+        "Germany",
+        "work"
+      ],
+      "status": "ok",
+      "title": "Side jobs - DAAD",
+      "description": "There are many ways for international students in Germany to earn money while they study, for example as wait staff, academic assistants or private tutors.",
+      "snippet": "Side jobs - DAAD Jump to content Cookie Consent To improve the website, the DAAD and third parties set cookies and process usage data . In doing so, the DAAD and third parties transfer usage data to third countries in which there is no level of data protection"
+    },
+    {
+      "id": "de-prospects-after",
+      "label": "Prospects after graduation",
+      "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/prospects-after",
+      "keywords": [
+        "18 months",
+        "job",
+        "graduation",
+        "EU Blue Card"
+      ],
+      "status": "ok",
+      "title": "Prospects after graduation",
+      "description": "Just graduated from university? Get more information on your prospects after graduation on the Federal Government&#039;s portal.",
+      "snippet": "opic in the section “ Information for EU citizens ”. If you are from a third country , you have the possibility of obtaining a residence permit valid for up to 18 months to look for qualified employment . During these 18 months, you are allowed to take up any type of job. Please note that this type of residence permit is not renewable. The following requirements must be met in order to obtain a residence permit for 1"
+    },
+    {
       "id": "se-fees-costs",
       "label": "Fees & costs",
       "url": "https://studyinsweden.se/plan-your-studies/fees-costs/",
@@ -31,6 +61,36 @@
       "title": "Fees &amp; costs - Study in Sweden",
       "description": "Studying abroad is a huge investment. And Sweden isn&#x27;t, let&#x27;s say, the cheapest place in the world. Here&#x27;s what it&#x27;ll cost you to study here.",
       "snippet": "ch Fees &amp; costs Studying abroad is a big investment of your time. And your money. 💸 And this is exactly what it’ll cost you to study here. Application fee Tuition fees Scholarships Living costs We know money’s an important topic. And we want to be as up front about what to expect as we can. So you know what fees you’ll pay. And what it’ll cost to live here. And since Sweden isn’t, let’s say, the cheapest place i"
+    },
+    {
+      "id": "se-permits",
+      "label": "Permits & visas",
+      "url": "https://studyinsweden.se/moving-to-sweden/permits-visas/",
+      "keywords": [
+        "residence permit",
+        "tuition",
+        "arrival",
+        "permit"
+      ],
+      "status": "ok",
+      "title": "Residence permit &amp; visas - Study in Sweden",
+      "description": "You&#x27;ll need to fix some things before coming to Sweden. Like getting admitted to a university here. And applying for a visa or residence permit, if needed.",
+      "snippet": "Residence permit &amp; visas - Study in Sweden Plan your studies Universities Find study programmes Higher education in Sweden Degree programmes How to apply Scholarships Fees &amp; costs Study with a disability Moving to Sweden The Swedish Way Permits &amp; v"
+    },
+    {
+      "id": "se-look-for-work",
+      "label": "Look for work after studies",
+      "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+      "keywords": [
+        "look for work",
+        "completed studies",
+        "one year",
+        "maintenance"
+      ],
+      "status": "ok",
+      "title": "Apply for a residence permit to seek employment after completing your studies in Sweden – Swedish Migration Agency",
+      "description": "You have completed your higher education studies in Sweden and want to apply for a residence permit to look for work or investigate the possibilities of starting your own business here.",
+      "snippet": " after completing your studies in Sweden – Swedish Migration Agency Start Layer 1 Search My page Svenska Menu Start You want to extend Study You want to extend Look for work after completing your studies in Sweden You want to extend Look for work after completing your studies in Sweden You have completed your higher education studies in Sweden and want to apply for a residence permit to look for work or investigate t"
     },
     {
       "id": "jp-mext",
@@ -48,6 +108,21 @@
       "snippet": "ar of College of technology Specialized courses Master course at a graduate school Scholarship ¥143,000～145,000 per month ¥117,000 per month ￥242,000 per month Tuition Exempted Travel allowance Round-trip travel expenses (airfare) provided &lowast;1 Not all universities maintain their own recommendation quotas. &lowast;2 Recommendations from official overseas recommending organizations &lowast;3 The institutions offe"
     },
     {
+      "id": "jp-part-time",
+      "label": "Part-time work",
+      "url": "https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/",
+      "keywords": [
+        "28 hours",
+        "permission",
+        "earnings",
+        "part-time"
+      ],
+      "status": "ok",
+      "title": "Part-Time Work｜Study in Japan Official Website",
+      "description": "Government-approvedwebsite with useful information on studying in Japan, such as the education system, exams, scholarships, and Japan",
+      "snippet": "expenses and not for saving or for remittance overseas. The part-time work engaged in is not in adult entertainment businesses. Note: Prohibited by law. Within 28 hours a week (up to eight hours a day during the long school holidays) The part-time work is done while you retain student status in an educational institution. Key points to consider when deciding on part-time work: Do not get distracted from your purpose-"
+    },
+    {
       "id": "uk-student-visa",
       "label": "Student visa: Overview",
       "url": "https://www.gov.uk/student-visa/overview",
@@ -63,6 +138,21 @@
       "snippet": "u travel to the UK Step 5 : Check what you can bring into the UK with you Check what you can bring in your hand luggage Check what to do if you&#39;re bringing cash with you Check what goods you can bring with you Check what food, animals or plants you can bring into the UK Step 6 : Check what you need to show at the UK border Check what you need to show at the UK border Step 7 : After you arrive in the UK You might "
     },
     {
+      "id": "uk-graduate-visa",
+      "label": "Graduate visa",
+      "url": "https://www.gov.uk/graduate-visa",
+      "keywords": [
+        "Graduate visa",
+        "2 years",
+        "18 months",
+        "work"
+      ],
+      "status": "ok",
+      "title": "Graduate visa: Overview - GOV.UK",
+      "description": "Apply for a Graduate route visa if you’ve been on a student visa and want to stay in the UK to work - eligibility, fees, documents, extend, bring your partner and children.",
+      "snippet": "Graduate visa: Overview - GOV.UK Cookies on GOV.UK We use some essential cookies to make this website work. We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services. We also use cookies set by"
+    },
+    {
       "id": "ca-off-campus",
       "label": "Work off campus as an international student",
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
@@ -75,7 +165,37 @@
       "status": "error",
       "title": "",
       "description": "",
-      "snippet": "fetch failed"
+      "snippet": "request timed out"
+    },
+    {
+      "id": "ca-on-campus",
+      "label": "Work on campus as an international student",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-on-campus.html",
+      "keywords": [
+        "on campus",
+        "SIN",
+        "work",
+        "study permit"
+      ],
+      "status": "error",
+      "title": "",
+      "description": "",
+      "snippet": "request timed out"
+    },
+    {
+      "id": "ca-pgwp",
+      "label": "Post-graduation work permit",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html",
+      "keywords": [
+        "PGWP",
+        "work after graduation",
+        "permanent residence",
+        "graduates"
+      ],
+      "status": "error",
+      "title": "",
+      "description": "",
+      "snippet": "request timed out"
     },
     {
       "id": "au-gs",
@@ -93,6 +213,36 @@
       "snippet": "ment. All applicants for a&#160;student visa must&#58; be a genuine applicant for entry and stay as a student be able to demonstrate&#160;an understanding that studying in Australia is the primary reason for applying for a&#160;student visa.&#160; The GS requirement recognises that genuine students may develop skills Australia needs and may later choose to apply for permanent residence. Future intentions of this kind"
     },
     {
+      "id": "au-work-restrictions",
+      "label": "Work restrictions",
+      "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation/work-restrictions",
+      "keywords": [
+        "work restrictions",
+        "payslips",
+        "illegal work",
+        "visa"
+      ],
+      "status": "ok",
+      "title": "Work restrictions",
+      "description": "Learn about the work restrictions that might be attached to your visa",
+      "snippet": "Work restrictions Skip to navigation Skip to main content Loading &#xe5cd; Select language English You have entered feedback mode. Right click on translated text to report Menu &#xE5CD; Menu Home Affairs Portfolio Immigration and citizenship Search pop-up cont"
+    },
+    {
+      "id": "au-graduate-visa",
+      "label": "Temporary Graduate visa changes",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/changes",
+      "keywords": [
+        "Temporary Graduate",
+        "stay",
+        "qualification",
+        "age"
+      ],
+      "status": "ok",
+      "title": "Changes to the Temporary Graduate visa program – from 1 July 2024",
+      "description": "Find out about Australian visas, immigration and citizenship.",
+      "snippet": "Changes to the Temporary Graduate visa program – from 1 July 2024 Skip to navigation Skip to main content Loading &#xe5cd; Select language English You have entered feedback mode. Right click on translated text to report Menu &#xE5CD; Menu Home Affairs Portfolio Immigration a"
+    },
+    {
       "id": "us-study-in-the-states",
       "label": "Working in the United States",
       "url": "https://studyinthestates.dhs.gov/students/working-united-states",
@@ -106,6 +256,21 @@
       "title": "Working in the United States | Study in the States",
       "description": "The U.S. government takes working illegally very seriously. This page will help you learn the basics of the work authorization process.",
       "snippet": "SSN). All students who wish to work must apply for a Social Security Number.&nbsp;&nbsp; If you participate in on-campus employment, you may not work more than 20 hours per week when school is in session. If you have additional questions, please visit the F-1 Student On-Campus page on ICE.gov . &nbsp;&nbsp; Off-Campus Off-campus employment is work that that takes place outside of a school campus. Off-campus employmen"
+    },
+    {
+      "id": "us-educationusa",
+      "label": "Research Your Options",
+      "url": "https://educationusa.state.gov/your-5-steps-us-study/research-your-options",
+      "keywords": [
+        "fit",
+        "ranking",
+        "financial",
+        "12 to 18 months"
+      ],
+      "status": "ok",
+      "title": "Research Your Options for U.S. Study",
+      "description": "Learn about the programs of study that are offered in the United States and how to choose a program.",
+      "snippet": "r Student Visa Prepare for Your Departure The first step to studying in the United States is researching your options to find a college or university that best fits your needs. You shouldn't try to match yourself to the school, but rather find the school that matches you and your priorities and long-term goals. Remember that no official ranking system exists for colleges and universities in the United States. The bes"
     },
     {
       "id": "kr-gks",
@@ -123,6 +288,21 @@
       "snippet": "ogram aimed at building international networks and fostering global talent by inviting outstanding individuals worldwide. Selected students receive support for airfare, Korean language training fees, tuition, Monthly allowance. Airfare Language Training Fees Tuition Scholarships for Degree Programs (Undergraduate/Graduate) Scholarships for Korea-Japan Programs Scholarships for Exchange Student Program Launched in 196"
     },
     {
+      "id": "kr-part-time",
+      "label": "Employment System for Foreigners",
+      "url": "https://studyinkorea.go.kr/expo/work/aboutForeignerEmploymentSystem.do",
+      "keywords": [
+        "D-2",
+        "permission",
+        "30 hours",
+        "part-time"
+      ],
+      "status": "ok",
+      "title": "Study in Korea | Run by Korean Government",
+      "description": "The official portal for studying in Korea, operated by the Korean government. Information on studying in Korea, universities (language institutes), immigration procedures, student life, employment, and consultation.",
+      "snippet": "ion Qualification Requirements (All of the following 1, 2, and 3 must be met) 1. Individuals legally residing in Korea with Job-Seeking (D-10) status or Study (D-2) status 2. The field of intended employment must correspond to the stay qualifications of Professor (E-1), Conversational Guidance (E-2), Research (E-3), Technical Guidance (E-4), Professional Employment (E-5), Artistic Performance (E-6)**, or Specific Act"
+    },
+    {
       "id": "cn-study-portal",
       "label": "Study in China portal",
       "url": "https://apply.studyinchina.edu.cn/",
@@ -131,6 +311,21 @@
         "Apply and Submit",
         "universities",
         "degree program"
+      ],
+      "status": "error",
+      "title": "",
+      "description": "",
+      "snippet": "fetch failed"
+    },
+    {
+      "id": "cn-scholarship",
+      "label": "Scholarship and study-cost snapshots",
+      "url": "https://apply.studyinchina.edu.cn/upload/school/4028868465ed63880166378b56930033/20211231111955b26kRNQp.pdf",
+      "keywords": [
+        "tuition",
+        "scholarship",
+        "accommodation",
+        "insurance"
       ],
       "status": "error",
       "title": "",

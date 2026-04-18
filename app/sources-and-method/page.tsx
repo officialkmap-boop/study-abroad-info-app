@@ -1,5 +1,5 @@
 import { MotionReveal } from "@/components/motion-reveal";
-import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots";
+import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots.server";
 import { sourceQueue } from "@/lib/launch-ops";
 import { methodSections } from "@/lib/site-data";
 

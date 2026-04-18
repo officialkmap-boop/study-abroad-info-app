@@ -1,0 +1,63 @@
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (file://E:/codex projects/Study Abroad Info web app/.next/dev/static/chunks/node_modules_next_dist_115brz8._.js:2431:13)
+[browser] Uncaught Error: ./lib/university-enrichment.ts:503:1
+Expression expected
+  501 |   },
+  502 | };
+> 503 | };
+      | ^
+  504 |
+  505 | function fallbackCommunitySources(
+  506 |   universityName: string,
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./lib/university-enrichment.ts
+    ./lib/university-data.ts
+    ./app/universities/page.tsx
+
+
+    at <unknown> (Error: ./lib/university-enrichment.ts:503:1)
+    at <unknown> (Error: (./lib/university-enrichment.ts:503:1)
+[browser] Uncaught Error: ./lib/university-enrichment.ts:503:1
+Expression expected
+  501 |   },
+  502 | };
+> 503 | };
+      | ^
+  504 |
+  505 | function fallbackCommunitySources(
+  506 |   universityName: string,
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./lib/university-enrichment.ts
+    ./lib/university-data.ts
+    ./app/universities/page.tsx
+
+
+    at <unknown> (Error: ./lib/university-enrichment.ts:503:1)
+    at <unknown> (Error: (./lib/university-enrichment.ts:503:1)
+[browser] Uncaught Error: ./lib/university-data.ts:21:3
+the name `getCommunitySourceCards` is defined multiple times
+  19 |   getResolvedCityRealitySnapshot,
+  20 |   getResolvedUniversityRankingSnapshot,
+> 21 |   getCommunitySourceCards,
+     |   ^^^^^^^^^^^^^^^^^^^^^^^
+  22 | } from "@/lib/university-enrichment";
+  23 | import { getUniversityOfficialInsight } from "@/lib/university-official-insights";
+  24 | import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./lib/university-data.ts
+    ./app/universities/page.tsx
+
+
+    at <unknown> (Error: ./lib/university-data.ts:21:3)
+    at <unknown> (Error: (./lib/university-data.ts:21:3)

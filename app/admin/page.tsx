@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots";
+import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots.server";
 import {
   getCatalogStats,
   launchChecklist,

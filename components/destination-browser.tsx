@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
+import { CountryShortlistButton } from "@/components/country-shortlist-button";
+import { SavedCountryShortlist } from "@/components/saved-country-shortlist";
 import {
   getCountryTrackInsight,
   priorityOptions,
@@ -61,7 +63,7 @@ export function DestinationBrowser({
 
     return destinations
       .map((destination) => {
-        const insight = getCountryTrackInsight(destination, track, priority);
+        const insight = getCountryTrackInsight(destination, track, priority, level);
         const fitsBudget =
           budget === 0 || destination.annualCostBDT.annualLow <= budget;
         const withinBudget =
@@ -90,7 +92,7 @@ export function DestinationBrowser({
       })
       .filter((item) => item.visible)
       .sort((left, right) => right.score - left.score);
-  }, [budget, deferredQuery, destinations, priority, region, track]);
+  }, [budget, deferredQuery, destinations, level, priority, region, track]);
 
   const compareItems = useMemo(
     () =>
@@ -269,13 +271,30 @@ export function DestinationBrowser({
                 See the shortlist side by side before you open more tabs
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setSelectedSlugs([])}
-              className="cta-secondary cta-sm"
-            >
-              Clear compare
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={{
+                  pathname: "/compare/countries",
+                  query: {
+                    ...(budget > 0 ? { budget } : {}),
+                    level,
+                    priority,
+                    slugs: selectedSlugs.join(","),
+                    track,
+                  },
+                }}
+                className="cta-primary cta-sm"
+              >
+                Open compare page
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSelectedSlugs([])}
+                className="cta-secondary cta-sm"
+              >
+                Clear compare
+              </button>
+            </div>
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -323,12 +342,27 @@ export function DestinationBrowser({
                     </p>
                     <p className="mt-2 leading-7">{insight.familyLens}</p>
                   </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
+                      Scholarship and work lens
+                    </p>
+                    <p className="mt-2 leading-7">{insight.scholarshipLens}</p>
+                    <p className="mt-2 leading-7 text-[var(--muted)]">{insight.workLens}</p>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </section>
       ) : null}
+
+      <SavedCountryShortlist
+        destinations={destinations}
+        budget={budget}
+        level={level}
+        priority={priority}
+        track={track}
+      />
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {filtered.map(({ destination, insight, withinBudget, fitsBudget }) => {
@@ -394,6 +428,7 @@ export function DestinationBrowser({
                 >
                   Review country page
                 </Link>
+                <CountryShortlistButton slug={destination.slug} compact />
                 <button
                   type="button"
                   onClick={() => toggleCompare(destination.slug)}

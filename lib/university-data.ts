@@ -9,10 +9,21 @@ import {
 import {
   destinationProfiles,
   getDestinationBySlug,
+  getScholarshipsForDestination,
   type DestinationProfile,
   type EvidenceQuote,
   type SourceRecord,
 } from "@/lib/site-data";
+import { getOfficialSourceCardsForDestination } from "@/lib/external-source-snapshots";
+import {
+  getCommunitySourceCards,
+  getResolvedCityRealitySnapshot,
+  getResolvedUniversityRankingSnapshot,
+} from "@/lib/university-enrichment";
+import { getUniversityCommunityInsight } from "@/lib/university-community-insights";
+import { getUniversityOfficialInsight } from "@/lib/university-official-insights";
+import { getUniversityScholarshipInsight } from "@/lib/university-scholarship-insights";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 
 export type UniversityProfile = {
   slug: string;
@@ -28,6 +39,9 @@ export type UniversityProfile = {
   internationalStudentSignal: string;
   rankingLens: string;
   rankingLabel: string;
+  rankingSnapshotLabel: string;
+  rankingFallbackLabel?: string;
+  rankingBadges: string[];
   programStrength: string;
   verdict: string;
   bestFor: string;
@@ -39,6 +53,9 @@ export type UniversityProfile = {
   legalWorkSnapshot: string;
   hourlyPaySnapshot: string;
   scholarshipLens: string;
+  scholarshipRealityHeadline: string;
+  scholarshipPlaybook: string[];
+  scholarshipSourceCards: SourceRecord[];
   familyLens: string;
   outcomeLens: string;
   prPathLabel: string;
@@ -48,6 +65,14 @@ export type UniversityProfile = {
   applicationReality: string;
   housingReality: string;
   afterGradAngle: string;
+  locationLine: string;
+  weatherSummary: string;
+  cityKnownFor: string;
+  cityWorkMarket: string;
+  cityHook: string;
+  communityPulse: string;
+  communityHighlights: string[];
+  communitySourceCards: SourceRecord[];
   caution: string;
   decisionChecklist: string[];
   note: string;
@@ -698,6 +723,128 @@ const privateUniversityNames = new Set([
   "Waseda University",
 ]);
 
+function getScholarshipStrategy(
+  destination: DestinationProfile,
+  universityName: string,
+  band: UniversityProfile["band"],
+  trackLabel: string,
+  city: string,
+) {
+  const scholarshipRoutes = getScholarshipsForDestination(destination.slug).slice(0, 2);
+  const routeNames = scholarshipRoutes.map((route) => route.name).join(" and ");
+
+  const countryHeadlineByDestination: Record<DestinationProfile["slug"], string> = {
+    germany:
+      "For Germany, the scholarship question is usually living-cost support and timing discipline, not a fantasy full ride from the university itself.",
+    canada:
+      "For Canada, the realistic game is usually entrance awards, faculty scholarships, and keeping the full city-cost plan viable even without a giant funding win.",
+    uk:
+      "For the UK, partial tuition relief can help, but the real test is whether the student can still survive the one-year cost story after the award is applied.",
+    australia:
+      "For Australia, merit awards can move the tuition line, but rent and daily life still decide whether the plan stays comfortable.",
+    usa:
+      "For the US, scholarship logic varies sharply by institution type and level, so the safer assumption is to treat aid as support, not rescue.",
+    "south-korea":
+      "For South Korea, university merit awards can be meaningful, but continuation conditions and GPA pressure matter more than students first assume.",
+    sweden:
+      "For Sweden, tuition waivers and high-trust funding routes matter much more than small symbolic awards.",
+    japan:
+      "For Japan, the strong routes usually come from government-linked or university-linked aid, but paperwork and timing can quietly decide the outcome.",
+    china:
+      "For China, university and government-linked scholarships can genuinely change the economics, which is why scholarship fit matters more here than in many other destinations.",
+  };
+
+  const bandLine =
+    band === "Prestige pick"
+      ? `${universityName} still needs a family that can absorb the plan even if the scholarship comes in partial or late.`
+      : band === "Balanced option"
+        ? `${universityName} becomes much more attractive when a partial award brings the total pressure down without forcing the family into wishful thinking.`
+        : `${universityName} is exactly the kind of option where even a modest award can change the whole cost-benefit picture.`;
+
+  const playbookByDestination: Record<DestinationProfile["slug"], string[]> = {
+    germany: [
+      `Prioritize ${routeNames || "DAAD-style living support"} early, because deadline discipline usually matters more than chasing many weak options.`,
+      `Pressure-test whether ${city} still works even if the scholarship only reduces living pressure rather than making the degree free.`,
+      `For ${trackLabel.toLowerCase()} applicants, scholarship strength looks best when the profile is academically sharp and documents are submission-ready early.`,
+    ],
+    canada: [
+      `Treat ${routeNames || "entrance and faculty awards"} as helpful leverage, not a substitute for a stable first-year budget.`,
+      `Check whether the award is automatic, merit-based, or application-based before assuming it is realistically reachable.`,
+      `For ${trackLabel.toLowerCase()} applicants, the stronger move is usually combining scholarship attempts with a city-cost plan that survives without a miracle outcome.`,
+    ],
+    uk: [
+      `Use ${routeNames || "country and university scholarship routes"} to reduce tuition pressure, but calculate the post-award BDT total before emotionally committing.`,
+      `If the student is choosing the UK for a one-year master's or branded undergrad, scholarship value should be judged against how much living cost remains untouched.`,
+      `For ${trackLabel.toLowerCase()} applicants, the smartest UK play is often a respected university where a partial award actually changes the value story.`,
+    ],
+    australia: [
+      `Treat ${routeNames || "merit scholarship routes"} as tuition relief rather than a full affordability solution.`,
+      `Recheck the ${city} budget after the likely award level, not after the maximum headline award.`,
+      `For ${trackLabel.toLowerCase()} students, a realistic award plus a workable city often beats a louder university with a weaker final budget outcome.`,
+    ],
+    usa: [
+      `Read ${routeNames || "official scholarship pages"} carefully for level-specific reality, because undergraduate, master's, and professional routes behave very differently.`,
+      `Do not assume scholarships cover housing, insurance, and setup costs unless the official wording clearly says so.`,
+      `For ${trackLabel.toLowerCase()} applicants, ask whether the scholarship changes the final value enough to justify US tuition and city pressure together.`,
+    ],
+    "south-korea": [
+      `Use ${routeNames || "university merit routes"} as a serious filter, because continuation rules can be as important as the starting award.`,
+      `Check whether the award is tuition-only or whether it helps enough with living costs to change the final affordability picture.`,
+      `For ${trackLabel.toLowerCase()} students, scholarship value matters most when it lowers first-year pressure without creating unrealistic GPA stress.`,
+    ],
+    sweden: [
+      `Prioritize ${routeNames || "tuition-waiver routes"} because small awards usually do not move the final Sweden budget enough.`,
+      `Treat tuition waiver chances and the city living plan as one combined decision, not two separate optimism buckets.`,
+      `For ${trackLabel.toLowerCase()} applicants, Sweden only looks smart when the scholarship route is believable and the remaining living-cost story is still honest.`,
+    ],
+    japan: [
+      `Use ${routeNames || "government and university aid routes"} early, because paperwork timing can decide the whole opportunity.`,
+      `Check whether the award supports tuition only or also softens the city-cost pressure in ${city}.`,
+      `For ${trackLabel.toLowerCase()} students, Japan becomes much more interesting when scholarship timing, language fit, and housing planning all line up together.`,
+    ],
+    china: [
+      `Treat ${routeNames || "government and university scholarship routes"} as a core part of the decision, because they can change the economics materially here.`,
+      `Check whether the award includes tuition waiver, stipend, accommodation help, or only a partial reduction.`,
+      `For ${trackLabel.toLowerCase()} students, the smartest move is to judge scholarship strength alongside language reality and city fit instead of reading the award in isolation.`,
+    ],
+  };
+
+  return {
+    scholarshipRealityHeadline: `${countryHeadlineByDestination[destination.slug]} ${bandLine}`,
+    scholarshipPlaybook: playbookByDestination[destination.slug],
+    scholarshipSourceCards: scholarshipRoutes.map((route) => ({
+      label: `${route.name} official route`,
+      url: route.officialUrl,
+      type: "Official" as const,
+      note: `${route.coverage}. Best read before you commit emotionally to ${universityName}, especially if scholarship support is part of the affordability logic.`,
+      lastVerifiedAt: route.lastVerifiedAt,
+    })),
+  };
+}
+
+function getCommunityHighlights(
+  universityName: string,
+  city: string,
+  band: UniversityProfile["band"],
+  cityWorkMarket: string,
+  housingReality: string,
+  cityHook: string,
+) {
+  const praiseLine =
+    band === "Prestige pick"
+      ? `Students usually praise ${universityName} for signal value first, then argue about whether the city cost was worth the brand.`
+      : band === "Balanced option"
+        ? `Students usually describe ${universityName} as believable when the city, subject fit, and total pressure feel balanced together.`
+        : `Students usually keep ${universityName} on the list when it feels like a practical win, not because it has the loudest name.`;
+
+  return [
+    praiseLine,
+    `The first complaint usually comes back to housing or daily-money pressure in ${city}. ${housingReality}`,
+    `The most useful public threads are the ones that pressure-test part-time reality and social adjustment, not just admission excitement. ${cityWorkMarket}`,
+    `The question worth asking in Reddit or Facebook groups is simple: after the first two months, did ${cityHook.toLowerCase()} still feel true?`,
+  ];
+}
+
 function slugify(value: string) {
   return value
     .toLowerCase()
@@ -738,6 +885,22 @@ function buildUniversityProfile(
   const annualSpread = Math.max(annualHigh - annualLow, 300000);
   const monthlySpread = Math.max(monthlyHigh - monthlyLow, 20000);
   const ratio = getBandRatio(decisionCard.band);
+  const rankingSnapshot = getResolvedUniversityRankingSnapshot(university.name);
+  const citySnapshot = getResolvedCityRealitySnapshot(
+    university.city,
+    destination.name,
+  );
+  const communitySourceCards = getCommunitySourceCards(
+    university.name,
+    university.city,
+  );
+  const scholarshipStrategy = getScholarshipStrategy(
+    destination,
+    university.name,
+    decisionCard.band,
+    trackInsight.track.shortLabel,
+    university.city,
+  );
   const firstYearEstimate = Math.round(annualLow + annualSpread * ratio);
   const monthlyEstimate = Math.round(monthlyLow + monthlySpread * ratio);
   const verdict =
@@ -748,11 +911,12 @@ function buildUniversityProfile(
         : `${university.name} is the kind of option that becomes attractive when the family wants the subject path to stay realistic without giving up too much quality.`;
 
   const rankingLens =
-    decisionCard.band === "Prestige pick"
+    rankingSnapshot?.rankingContext ??
+    (decisionCard.band === "Prestige pick"
       ? "Treat this as a reputation-led option. The brand signal is part of the value, so the budget and return need to be judged more carefully."
       : decisionCard.band === "Balanced option"
         ? "Treat this as a middle path. It usually makes sense when the student wants a respected option without paying only for status."
-        : "Treat this as a value-led option. It can be the smarter choice when the subject fit is strong and the family wants the money story to stay believable.";
+        : "Treat this as a value-led option. It can be the smarter choice when the subject fit is strong and the family wants the money story to stay believable.");
 
   const programStrength =
     decisionCard.band === "Prestige pick"
@@ -787,6 +951,30 @@ function buildUniversityProfile(
     "Review whether the subject strength here is worth more to you than a louder brand elsewhere.",
     "Confirm that the legal work and post-study outcome story still feels realistic for your family.",
   ];
+  const communityHighlights = getCommunityHighlights(
+    university.name,
+    university.city,
+    decisionCard.band,
+    citySnapshot?.partTimeMarket ??
+      "The city-level part-time market should be treated as support, not as the main plan for survival.",
+    fieldNote?.housingReality ??
+      `City-level housing pressure can quietly change whether ${university.city} still feels realistic for the family budget.`,
+    citySnapshot?.cityHook ??
+      `${university.city} is worth reading as a lived environment, not only as a pin on the map.`,
+  );
+  const sourceCards = [
+    ...destination.sourceCards,
+    ...getOfficialSourceCardsForDestination(destination.slug).slice(0, 3),
+    ...(getUniversityCommunityInsight(university.name)?.sourceCards ?? []),
+    ...(getUniversityOfficialInsight(university.name)?.sourceCards ?? []),
+    ...(getUniversityScholarshipInsight(university.name)?.sourceCards ?? []),
+    ...(getUniversityTrackOfficialInsight(university.name, track)?.sourceCards ?? []),
+    ...scholarshipStrategy.scholarshipSourceCards,
+    ...communitySourceCards,
+  ].filter(
+    (card, cardIndex, cards) =>
+      cards.findIndex((candidate) => candidate.url === card.url) === cardIndex,
+  );
 
   return {
     slug: `${destination.slug}-${slugify(university.name)}`,
@@ -805,6 +993,26 @@ function buildUniversityProfile(
     rankingLabel:
       fieldNote?.rankingLabel ??
       `Treat this as a ${decisionCard.band.toLowerCase()} for ${trackInsight.track.shortLabel.toLowerCase()} that should be judged with budget and outcome together.`,
+    rankingSnapshotLabel:
+      rankingSnapshot?.qsGlobal
+        ? `QS ${rankingSnapshot.qsGlobal}`
+        : rankingSnapshot?.theGlobal
+          ? `THE ${rankingSnapshot.theGlobal}`
+          : "Ranking snapshot is still being verified",
+    rankingFallbackLabel:
+      rankingSnapshot?.qsGlobal && rankingSnapshot?.theGlobal
+        ? `THE ${rankingSnapshot.theGlobal}`
+        : undefined,
+    rankingBadges:
+      rankingSnapshot?.benchmarkBadges ??
+      [
+        decisionCard.band === "Prestige pick"
+          ? "Reputation-led"
+          : decisionCard.band === "Balanced option"
+            ? "Balanced value"
+            : "Budget-smart",
+        `${trackInsight.track.shortLabel} fit`,
+      ],
     programStrength,
     verdict,
     bestFor,
@@ -816,6 +1024,9 @@ function buildUniversityProfile(
     legalWorkSnapshot: outcomeSnapshot.workRules,
     hourlyPaySnapshot: outcomeSnapshot.payRange,
     scholarshipLens: `${trackInsight.scholarshipLens} ${destination.scholarshipsNote}`,
+    scholarshipRealityHeadline: scholarshipStrategy.scholarshipRealityHeadline,
+    scholarshipPlaybook: scholarshipStrategy.scholarshipPlaybook,
+    scholarshipSourceCards: scholarshipStrategy.scholarshipSourceCards,
     familyLens: familySummary.headline,
     outcomeLens: familySummary.outcomeLabel,
     prPathLabel: outcomeSnapshot.prLens,
@@ -833,10 +1044,29 @@ function buildUniversityProfile(
     afterGradAngle:
       fieldNote?.afterGradAngle ??
       `The best result usually comes when the student connects ${trackInsight.track.shortLabel.toLowerCase()} study with practical exposure before graduation.`,
+    locationLine:
+      citySnapshot?.locationLine ?? `${university.city}, ${destination.name}`,
+    weatherSummary:
+      citySnapshot?.weather ??
+      `Weather and daily rhythm in ${university.city} can change the student experience more than many first-time applicants expect.`,
+    cityKnownFor:
+      citySnapshot?.knownFor ??
+      `${university.city} should be judged for what it is actually known for in the destination economy, not just for the university name sitting inside it.`,
+    cityWorkMarket:
+      citySnapshot?.partTimeMarket ??
+      `The city-level part-time market should be treated as support, not as the main plan for survival.`,
+    cityHook:
+      citySnapshot?.cityHook ??
+      `${university.city} is worth reading as a lived environment, not only as a pin on the map.`,
+    communityPulse:
+      citySnapshot?.communityPulse ??
+      `Public student conversations usually come back to the same question here: does the city-and-cost reality still feel honest after the university excitement fades?`,
+    communityHighlights,
+    communitySourceCards,
     caution: decisionCard.caution,
     decisionChecklist,
     note: university.note,
-    sourceCards: destination.sourceCards,
+    sourceCards,
     evidence: destination.evidence.slice(0, 2),
   };
 }

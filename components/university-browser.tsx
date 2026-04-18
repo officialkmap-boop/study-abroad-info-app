@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
+import { getStudyTrack } from "@/lib/decision-data";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import {
-  parseUniversityShortlist,
+  parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
 } from "@/lib/university-shortlist";
@@ -23,13 +25,22 @@ const bandOptions = [
   "Value pick",
 ] as const;
 
+const proofOptions = [
+  "All evidence levels",
+  "Official subject-backed",
+  "Needs deeper subject proof",
+] as const;
+
 export function UniversityBrowser({
   universities,
   track,
   showDestinationFilter = true,
 }: UniversityBrowserProps) {
+  const selectedTrack = getStudyTrack(track);
   const [query, setQuery] = useState("");
   const [band, setBand] = useState<(typeof bandOptions)[number]>("All bands");
+  const [proof, setProof] =
+    useState<(typeof proofOptions)[number]>("All evidence levels");
   const [destination, setDestination] = useState("All countries");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
@@ -38,9 +49,9 @@ export function UniversityBrowser({
   useEffect(() => {
     const sync = () => {
       setSavedSlugs(
-        parseUniversityShortlist(
+        parseUniversityShortlistEntries(
           window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY),
-        ),
+        ).map((item) => item.slug),
       );
     };
 
@@ -59,26 +70,69 @@ export function UniversityBrowser({
     [universities],
   );
 
+  const trackReadySlugs = useMemo(
+    () =>
+      new Set(
+        universities
+          .filter((university) =>
+            Boolean(
+              getUniversityTrackOfficialInsight(
+                university.name,
+                selectedTrack.slug,
+              ),
+            ),
+          )
+          .map((university) => university.slug),
+      ),
+    [selectedTrack.slug, universities],
+  );
+
+  const trackReadyDestinations = useMemo(
+    () =>
+      new Set(
+        universities
+          .filter((university) => trackReadySlugs.has(university.slug))
+          .map((university) => university.destinationName),
+      ),
+    [trackReadySlugs, universities],
+  );
+
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
 
-    return universities.filter((university) => {
-      const bandMatch = band === "All bands" || university.band === band;
-      const destinationMatch =
-        destination === "All countries" ||
-        university.destinationName === destination;
-      const queryMatch =
-        !q ||
-        university.name.toLowerCase().includes(q) ||
-        university.destinationName.toLowerCase().includes(q) ||
-        university.city.toLowerCase().includes(q) ||
-        university.strongestSubjects.some((subject) =>
-          subject.toLowerCase().includes(q),
-        );
+    return universities
+      .map((university, index) => ({
+        university,
+        index,
+        hasTrackProof: trackReadySlugs.has(university.slug),
+      }))
+      .filter(({ university, hasTrackProof }) => {
+        const bandMatch = band === "All bands" || university.band === band;
+        const proofMatch =
+          proof === "All evidence levels" ||
+          (proof === "Official subject-backed" && hasTrackProof) ||
+          (proof === "Needs deeper subject proof" && !hasTrackProof);
+        const destinationMatch =
+          destination === "All countries" ||
+          university.destinationName === destination;
+        const queryMatch =
+          !q ||
+          university.name.toLowerCase().includes(q) ||
+          university.destinationName.toLowerCase().includes(q) ||
+          university.city.toLowerCase().includes(q) ||
+          university.strongestSubjects.some((subject) =>
+            subject.toLowerCase().includes(q),
+          );
 
-      return bandMatch && destinationMatch && queryMatch;
-    });
-  }, [band, deferredQuery, destination, universities]);
+        return bandMatch && proofMatch && destinationMatch && queryMatch;
+      })
+      .sort(
+        (left, right) =>
+          Number(right.hasTrackProof) - Number(left.hasTrackProof) ||
+          left.index - right.index,
+      )
+      .map(({ university }) => university);
+  }, [band, deferredQuery, destination, proof, trackReadySlugs, universities]);
 
   const compareItems = useMemo(
     () =>
@@ -108,8 +162,8 @@ export function UniversityBrowser({
         <div
           className={`grid gap-4 ${
             showDestinationFilter
-              ? "xl:grid-cols-[1.05fr_0.75fr_0.8fr]"
-              : "md:grid-cols-[1.15fr_0.85fr]"
+              ? "xl:grid-cols-[1.1fr_0.78fr_0.9fr_0.82fr]"
+              : "xl:grid-cols-[1.2fr_0.8fr_0.88fr]"
           }`}
         >
           <label className="space-y-2">
@@ -141,6 +195,23 @@ export function UniversityBrowser({
             </select>
           </label>
 
+          <label className="space-y-2">
+            <span className="text-sm font-semibold text-[var(--muted)]">
+              Proof level
+            </span>
+            <select
+              value={proof}
+              onChange={(event) =>
+                setProof(event.target.value as (typeof proofOptions)[number])
+              }
+              className="soft-field"
+            >
+              {proofOptions.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+
           {showDestinationFilter ? (
             <label className="space-y-2">
               <span className="text-sm font-semibold text-[var(--muted)]">
@@ -161,15 +232,26 @@ export function UniversityBrowser({
 
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="chip">{filtered.length} university options</span>
+          <span className="chip">{trackReadySlugs.size} officially backed for {selectedTrack.shortLabel.toLowerCase()}</span>
+          <span className="chip">{trackReadyDestinations.size} countries already have subject-proof</span>
           <span className="chip">Track-aware shortlist</span>
           <span className="chip">Select up to 3 to compare</span>
-          <span className="chip">Open each page for cost, work, and evidence</span>
+          <span className="chip">Official subject-backed options rise first</span>
           <span className="chip">{savedSlugs.length} saved for family review</span>
           {savedSlugs.length ? (
             <Link href="/shortlist" className="cta-secondary cta-sm">
               Open saved shortlist
             </Link>
           ) : null}
+        </div>
+
+        <div className="mt-4 rounded-[1.4rem] border border-[var(--line)] bg-white/85 p-4 text-sm leading-7 text-[var(--muted)]">
+          <strong className="font-semibold text-[var(--foreground)]">
+            What this proof filter means:
+          </strong>{" "}
+          options marked as officially backed already have a university-level program signal for{" "}
+          {selectedTrack.shortLabel.toLowerCase()}. The rest may still be useful, but they need
+          deeper subject-specific verification before you treat them as the safest shortlist bets.
         </div>
       </section>
 
@@ -231,69 +313,102 @@ export function UniversityBrowser({
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-2">
-        {filtered.map((university) => (
-          <article
-            key={university.slug}
-            className="reading-panel rounded-[1.9rem] p-6"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="display-copy text-2xl font-semibold">
-                  {university.name}
-                </h2>
-                <p className="text-sm text-[var(--muted)]">
-                  {university.city} - {university.band}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <span className="chip">{university.institutionType}</span>
-                <span className="chip">{university.internationalStudentSignal}</span>
-              </div>
-            </div>
+        {filtered.map((university) => {
+          const trackInsight = getUniversityTrackOfficialInsight(
+            university.name,
+            selectedTrack.slug,
+          );
 
-            <p className="mt-4 text-sm leading-7">{university.verdict}</p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              {university.rankingLabel}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              Strongest for: {university.strongestSubjects.join(", ")}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              {university.totalCostLabel}
-            </p>
+          return (
+            <article
+              key={university.slug}
+              className="reading-panel rounded-[1.9rem] p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="display-copy text-2xl font-semibold">
+                    {university.name}
+                  </h2>
+                  <p className="text-sm text-[var(--muted)]">
+                    {university.city} - {university.band}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <span className="chip">{university.institutionType}</span>
+                  <span className="chip">
+                    {university.internationalStudentSignal}
+                  </span>
+                  {trackInsight ? (
+                    <span className="chip">
+                      Official {selectedTrack.shortLabel} signal
+                    </span>
+                  ) : null}
+                </div>
+              </div>
 
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={{
-                  pathname: `/universities/${university.slug}`,
-                  query: { track },
-                }}
-                className="cta-primary cta-sm"
-              >
-                Open university page
-              </Link>
-              <Link
-                href={{
-                  pathname: `/destinations/${university.destinationSlug}`,
-                  query: { track },
-                }}
-                className="cta-secondary cta-sm"
-              >
-                Open country page
-              </Link>
-              <button
-                type="button"
-                onClick={() => toggleCompare(university.slug)}
-                className="cta-secondary cta-sm"
-              >
-                {selectedSlugs.includes(university.slug)
-                  ? "Remove from compare"
-                  : "Add to compare"}
-              </button>
-              <UniversityShortlistButton slug={university.slug} compact />
-            </div>
-          </article>
-        ))}
+              <p className="mt-4 text-sm leading-7">{university.verdict}</p>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                {university.rankingLabel}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                Strongest for: {university.strongestSubjects.join(", ")}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                {university.totalCostLabel}
+              </p>
+
+              {trackInsight ? (
+                <div className="mt-4 rounded-[1.35rem] border border-[var(--line)] bg-white/90 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                    Why this looks strong for{" "}
+                    {selectedTrack.shortLabel.toLowerCase()}
+                  </p>
+                  <p className="mt-2 text-sm leading-7">
+                    {trackInsight.summary}
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-4 rounded-[1.35rem] border border-dashed border-[var(--line)] bg-white/65 p-4 text-sm leading-7 text-[var(--muted)]">
+                  This option is still in the mix for cost, brand, or country
+                  logic, but it does not yet have a university-level official{" "}
+                  {selectedTrack.shortLabel.toLowerCase()} signal in the current
+                  research layer.
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href={{
+                    pathname: `/universities/${university.slug}`,
+                    query: { track },
+                  }}
+                  className="cta-primary cta-sm"
+                >
+                  Open university page
+                </Link>
+                <Link
+                  href={{
+                    pathname: `/destinations/${university.destinationSlug}`,
+                    query: { track },
+                  }}
+                  className="cta-secondary cta-sm"
+                >
+                  Open country page
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => toggleCompare(university.slug)}
+                  className="cta-secondary cta-sm"
+                >
+                  {selectedSlugs.includes(university.slug)
+                    ? "Remove from compare"
+                    : "Add to compare"}
+                </button>
+                <UniversityShortlistButton slug={university.slug} compact />
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );

@@ -38,12 +38,15 @@ export type CountryTrackInsight = {
   score: number;
   topSubjects: string[];
   summary: string;
+  levelLens: string;
+  subjectLens: string;
   scholarshipLens: string;
   priorityLens: string;
   familyLens: string;
   outcomeLens: string;
   workLens: string;
   watchOut: string;
+  decisionReasons: string[];
 };
 
 export type FamilySummary = {
@@ -122,8 +125,14 @@ export const studyTracks: StudyTrack[] = [
     label: "Business & Management",
     shortLabel: "Business",
     description:
-      "For students choosing BBA, management, finance, accounting, economics, or general business pathways.",
-    subjectExamples: ["BBA", "Management", "Finance", "Accounting", "Marketing"],
+      "For students choosing BBA, BCom, business management, finance, accounting, economics, or general business pathways at undergraduate or master's level.",
+    subjectExamples: [
+      "BBA",
+      "BCom",
+      "Business Management",
+      "Finance",
+      "Accounting",
+    ],
   },
   {
     slug: "mba",
@@ -360,6 +369,145 @@ const subjectHighlights: Partial<
   china: {
     engineering: ["EEE", "Manufacturing", "Civil", "Industrial"],
     "computer-science": ["AI", "Software", "Data Science", "Telecom systems"],
+  },
+};
+
+const levelAdjustments: Record<
+  StudyLevel,
+  Partial<Record<DestinationProfile["slug"], number>>
+> = {
+  Undergraduate: {
+    canada: 0.35,
+    uk: 0.4,
+    australia: 0.35,
+    usa: 0.25,
+    germany: -0.2,
+    "south-korea": -0.1,
+    japan: -0.05,
+    china: 0.05,
+  },
+  Masters: {
+    germany: 0.35,
+    uk: 0.15,
+    australia: 0.15,
+    sweden: 0.3,
+    japan: 0.2,
+    china: 0.15,
+  },
+  PhD: {
+    germany: 0.35,
+    usa: 0.35,
+    sweden: 0.25,
+    japan: 0.25,
+    china: 0.25,
+    canada: 0.15,
+  },
+  Other: {},
+};
+
+const exactSubjectAdjustments: Partial<
+  Record<
+    StudyTrackSlug,
+    Record<string, Partial<Record<DestinationProfile["slug"], number>>>
+  >
+> = {
+  business: {
+    BBA: { uk: 0.45, canada: 0.35, australia: 0.25, usa: 0.15, germany: 0.1 },
+    BCom: { canada: 0.4, australia: 0.25, uk: 0.2, germany: 0.1 },
+    "Business Management": { uk: 0.45, australia: 0.3, canada: 0.2, usa: 0.15 },
+    Finance: { uk: 0.45, usa: 0.4, canada: 0.25, germany: 0.2, australia: 0.2 },
+    Accounting: { canada: 0.4, uk: 0.35, australia: 0.3, usa: 0.15 },
+  },
+  mba: {
+    MBA: { usa: 0.45, uk: 0.35, australia: 0.3, canada: 0.2 },
+    "Business Analytics": { usa: 0.35, uk: 0.3, australia: 0.25, canada: 0.25, germany: 0.15 },
+    "Supply Chain": { canada: 0.35, australia: 0.25, usa: 0.2, germany: 0.2, uk: 0.15 },
+    "Executive MBA": { uk: 0.35, usa: 0.35, australia: 0.2 },
+  },
+  "computer-science": {
+    CSE: { usa: 0.45, germany: 0.4, canada: 0.35, sweden: 0.25, china: 0.25 },
+    Software: { germany: 0.35, sweden: 0.3, usa: 0.3, canada: 0.25, japan: 0.2 },
+    AI: { usa: 0.45, china: 0.45, germany: 0.35, "south-korea": 0.35, japan: 0.25 },
+    Cybersecurity: { usa: 0.4, uk: 0.3, canada: 0.3, australia: 0.2 },
+    "Data Science": { usa: 0.4, canada: 0.3, germany: 0.25, uk: 0.2, australia: 0.2 },
+  },
+  engineering: {
+    EEE: { germany: 0.35, "south-korea": 0.35, china: 0.35, japan: 0.25 },
+    Civil: { australia: 0.3, canada: 0.25, uk: 0.2, germany: 0.15 },
+    Mechanical: { germany: 0.45, japan: 0.35, "south-korea": 0.25, sweden: 0.2 },
+    Industrial: { germany: 0.35, sweden: 0.3, japan: 0.25, china: 0.2 },
+    Chemical: { germany: 0.25, usa: 0.25, uk: 0.2, australia: 0.15 },
+  },
+  "science-health": {
+    "Public Health": { australia: 0.45, uk: 0.4, canada: 0.35, sweden: 0.25 },
+    Biotech: { germany: 0.35, sweden: 0.25, china: 0.25, australia: 0.2, usa: 0.2 },
+    Pharmacy: { australia: 0.3, canada: 0.3, uk: 0.25, japan: 0.15 },
+    Biology: { usa: 0.35, germany: 0.25, sweden: 0.25, canada: 0.2 },
+    "Health Sciences": { canada: 0.4, australia: 0.35, uk: 0.25 },
+  },
+};
+
+const scholarshipPracticalityScores: Partial<
+  Record<DestinationProfile["slug"], 1 | 2 | 3 | 4>
+> = {
+  germany: 3,
+  canada: 2,
+  uk: 3,
+  australia: 4,
+  usa: 2,
+  "south-korea": 4,
+  sweden: 4,
+  japan: 4,
+  china: 4,
+};
+
+const priorityDecisionBoosts: Record<
+  Exclude<PrioritySlug, "scholarships">,
+  Partial<Record<DestinationProfile["slug"], number>>
+> = {
+  affordability: {
+    germany: 4,
+    china: 3,
+    japan: 2,
+    "south-korea": 2,
+    canada: 1,
+    uk: 0,
+    australia: 0,
+    usa: -1,
+    sweden: 0,
+  },
+  ranking: {
+    usa: 4,
+    uk: 4,
+    canada: 3,
+    australia: 3,
+    germany: 3,
+    sweden: 2,
+    japan: 2,
+    china: 2,
+    "south-korea": 2,
+  },
+  career: {
+    usa: 4,
+    canada: 4,
+    australia: 4,
+    germany: 3,
+    sweden: 3,
+    uk: 3,
+    china: 2,
+    japan: 2,
+    "south-korea": 2,
+  },
+  "long-term-stay": {
+    canada: 4,
+    australia: 4,
+    germany: 3,
+    sweden: 2,
+    uk: 2,
+    usa: 1,
+    japan: 1,
+    china: 1,
+    "south-korea": 1,
   },
 };
 
@@ -1209,11 +1357,11 @@ function scoreLabel(score: number) {
     return "Strong fit";
   }
 
-  if (score === 3) {
+  if (score >= 3) {
     return "Good fit";
   }
 
-  if (score === 2) {
+  if (score >= 2) {
     return "Possible but selective";
   }
 
@@ -1254,14 +1402,53 @@ export function getPriorityOption(priorityValue?: string) {
   return getPriorityOrDefault(priorityValue);
 }
 
+function getActiveSubject(track: StudyTrack, subjectValue?: string) {
+  return track.subjectExamples.includes(subjectValue ?? "") ? subjectValue ?? "" : "";
+}
+
+function getLevelAdjustment(
+  destinationSlug: DestinationProfile["slug"],
+  level: StudyLevel,
+) {
+  return levelAdjustments[level]?.[destinationSlug] ?? 0;
+}
+
+function getSubjectAdjustment(
+  destinationSlug: DestinationProfile["slug"],
+  track: StudyTrack,
+  subjectValue?: string,
+) {
+  const activeSubject = getActiveSubject(track, subjectValue);
+
+  if (!activeSubject) {
+    return 0;
+  }
+
+  return exactSubjectAdjustments[track.slug]?.[activeSubject]?.[destinationSlug] ?? 0;
+}
+
 export function getCountryTrackInsight(
   destination: DestinationProfile,
   trackValue?: string,
   priorityValue?: string,
+  levelValue?: string,
+  subjectValue?: string,
 ): CountryTrackInsight {
   const track = getTrackOrDefault(trackValue);
   const priority = getPriorityOrDefault(priorityValue);
-  const score = destinationTrackScores[destination.slug][track.slug];
+  const level = normalizeLevel(levelValue);
+  const activeSubject = getActiveSubject(track, subjectValue);
+  const baseScore = destinationTrackScores[destination.slug][track.slug];
+  const levelAdjustment = getLevelAdjustment(destination.slug, level);
+  const subjectAdjustment = getSubjectAdjustment(
+    destination.slug,
+    track,
+    activeSubject,
+  );
+  const score = Math.max(
+    1,
+    Math.min(5, baseScore + levelAdjustment + subjectAdjustment),
+  );
   const reality = countryRealities[destination.slug];
   const topSubjects =
     subjectHighlights[destination.slug]?.[track.slug] ??
@@ -1273,11 +1460,38 @@ export function getCountryTrackInsight(
       : score === 3
         ? `${destination.name} can work well for ${track.shortLabel.toLowerCase()} students, but the win usually comes from city choice, shortlist discipline, and budget honesty.`
         : score === 2
-          ? `${destination.name} can still be worth considering for ${track.shortLabel.toLowerCase()}, but only when the student has a clear reason to choose it and a realistic plan.`
-          : `${destination.name} is not the first path most Bangladeshi students should take for ${track.shortLabel.toLowerCase()} unless the fit is unusually strong.`;
+        ? `${destination.name} can still be worth considering for ${track.shortLabel.toLowerCase()}, but only when the student has a clear reason to choose it and a realistic plan.`
+        : `${destination.name} is not the first path most Bangladeshi students should take for ${track.shortLabel.toLowerCase()} unless the fit is unusually strong.`;
+
+  const levelLens =
+    level === "Undergraduate"
+      ? levelAdjustment > 0.15
+        ? `${destination.name} looks more credible at undergraduate level than it does in a generic track-only ranking.`
+        : levelAdjustment < -0.15
+          ? `${destination.name} needs more caution at undergraduate level, so it should not be shortlisted on track reputation alone.`
+          : `${destination.name} stays broadly usable at undergraduate level, but the exact course structure still matters.`
+      : level === "Masters"
+        ? levelAdjustment > 0.15
+          ? `${destination.name} becomes more convincing once the shortlist is read through a master's-level lens.`
+          : levelAdjustment < -0.15
+            ? `${destination.name} is possible for master's study, but the level-specific advantage is weaker than the headline suggests.`
+            : `${destination.name} remains broadly stable for master's-level shortlisting.`
+        : level === "PhD"
+          ? levelAdjustment > 0.15
+            ? `${destination.name} gains credibility for PhD-style research planning and longer academic pathways.`
+            : `${destination.name} can still work for PhD plans, but the research story needs closer checking than the track label alone implies.`
+          : `${destination.name} is being read through a general level lens, so the shortlist stays conservative.`;
+
+  const subjectLens = activeSubject
+    ? subjectAdjustment > 0.2
+      ? `${activeSubject} gives ${destination.name} an extra lift inside the ${track.shortLabel.toLowerCase()} lane.`
+      : subjectAdjustment < -0.05
+        ? `${activeSubject} is possible here, but it is not one of the sharper reasons to choose ${destination.name}.`
+        : `${activeSubject} keeps ${destination.name} in play without changing the shortlist dramatically.`
+    : `No exact subject is locked yet, so the app is ranking this at the ${track.shortLabel.toLowerCase()} lane level.`;
 
   const scholarshipLens =
-    score >= 3
+    (scholarshipPracticalityScores[destination.slug] ?? 2) >= 3
       ? `Scholarship conversations make sense here for ${track.shortLabel.toLowerCase()}, but the total cost story still matters more than one good headline.`
       : `Scholarships matter a lot here because ${track.shortLabel.toLowerCase()} students should not assume the base path is automatically comfortable.`;
 
@@ -1287,12 +1501,20 @@ export function getCountryTrackInsight(
     score,
     topSubjects,
     summary,
+    levelLens,
+    subjectLens,
     scholarshipLens,
     priorityLens: reality.priorityLenses[priority.slug],
     familyLens: reality.familyAngle,
     outcomeLens: reality.outcomeLens,
     workLens: `${reality.workRules} ${reality.payRange}`,
     watchOut: reality.complianceRisk,
+    decisionReasons: [
+      `Base ${track.shortLabel.toLowerCase()} fit starts at ${scoreLabel(baseScore).toLowerCase()}.`,
+      levelLens,
+      subjectLens,
+      reality.priorityLenses[priority.slug],
+    ],
   };
 }
 
@@ -1387,22 +1609,55 @@ export function getRankedDestinationMatches(
   trackValue?: string,
   priorityValue?: string,
   budget = 0,
+  levelValue?: string,
+  subjectValue?: string,
 ): DestinationDecisionMatch[] {
+  const priority = getPriorityOrDefault(priorityValue);
+
   return destinations
     .map((destination) => {
       const insight = getCountryTrackInsight(
         destination,
         trackValue,
         priorityValue,
+        levelValue,
+        subjectValue,
       );
       const fitsBudget =
         budget === 0 || destination.annualCostBDT.annualLow <= budget;
       const withinBudget =
         budget > 0 && destination.annualCostBDT.annualHigh <= budget;
+      const budgetBonus =
+        priority.slug === "affordability"
+          ? withinBudget
+            ? 14
+            : fitsBudget
+              ? 7
+              : 0
+          : withinBudget
+            ? 6
+            : fitsBudget
+              ? 3
+              : 0;
+      const lowCostBonus =
+        destination.annualCostBDT.annualLow <= 2200000
+          ? priority.slug === "affordability"
+            ? 6
+            : 2
+          : destination.annualCostBDT.annualLow <= 2800000 &&
+              priority.slug === "affordability"
+            ? 2
+            : 0;
+      const scholarshipBonus =
+        priority.slug === "scholarships"
+          ? (scholarshipPracticalityScores[destination.slug] ?? 2) * 4
+          : 0;
+      const priorityBonus =
+        priority.slug === "scholarships"
+          ? 0
+          : (priorityDecisionBoosts[priority.slug]?.[destination.slug] ?? 0) * 3;
       const score =
-        insight.score * 10 +
-        (withinBudget ? 5 : fitsBudget ? 2 : 0) +
-        (destination.annualCostBDT.annualLow <= 2200000 ? 2 : 0);
+        insight.score * 10 + budgetBonus + lowCostBonus + scholarshipBonus + priorityBonus;
 
       return {
         destination,

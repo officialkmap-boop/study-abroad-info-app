@@ -129,8 +129,41 @@ export function ScholarshipExplorer({
             </div>
 
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-              {scholarship.fitSignal}
+              {scholarship.summary}
             </p>
+
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <section className="rounded-[1.25rem] border border-[var(--line)] bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  Good fit for
+                </p>
+                <p className="mt-2 text-sm leading-7">{scholarship.fitSignal}</p>
+              </section>
+              <section className="rounded-[1.25rem] border border-[var(--line)] bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  What to prepare first
+                </p>
+                <p className="mt-2 text-sm leading-7">{scholarship.whatToPrepare}</p>
+              </section>
+            </div>
+
+            <div className="mt-5 rounded-[1.25rem] border border-[var(--line)] bg-white p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                Why this is worth checking
+              </p>
+              <ul className="mt-3 space-y-2 text-sm leading-7">
+                {scholarship.details.map((detail) => (
+                  <li key={detail}>- {detail}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 rounded-[1.25rem] border border-[rgba(155,61,45,0.18)] bg-[rgba(155,61,45,0.06)] p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--danger)]">
+                Before you open the official page
+              </p>
+              <p className="mt-2 text-sm leading-7">{scholarship.watchOut}</p>
+            </div>
 
             <a
               href={scholarship.officialUrl}

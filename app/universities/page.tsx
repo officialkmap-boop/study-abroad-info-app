@@ -1,6 +1,7 @@
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityBrowser } from "@/components/university-browser";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import { getUniversityProfiles } from "@/lib/university-data";
 
 export const metadata = {
@@ -20,6 +21,12 @@ export default async function UniversitiesPage({
   const track = normalizeTrack(resolvedSearchParams?.track);
   const selectedTrack = getStudyTrack(track);
   const universities = getUniversityProfiles(track);
+  const trackBackedUniversities = universities.filter((university) =>
+    Boolean(getUniversityTrackOfficialInsight(university.name, selectedTrack.slug)),
+  );
+  const trackBackedCountries = new Set(
+    trackBackedUniversities.map((university) => university.destinationName),
+  );
 
   return (
     <MotionReveal>
@@ -38,6 +45,12 @@ export default async function UniversitiesPage({
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
             <span className="chip">Cross-country comparison</span>
+            <span className="chip">
+              {trackBackedUniversities.length} with official {selectedTrack.shortLabel.toLowerCase()} proof
+            </span>
+            <span className="chip">
+              {trackBackedCountries.size} countries already backed
+            </span>
           </div>
         </div>
 

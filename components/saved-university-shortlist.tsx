@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
 import {
-  parseUniversityShortlist,
+  parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
+  universityShortlistStatusOptions,
+  type UniversityShortlistStatus,
+  updateUniversityShortlistStatus,
 } from "@/lib/university-shortlist";
 import type { UniversityProfile } from "@/lib/university-data";
 
@@ -15,19 +18,21 @@ type SavedUniversityShortlistProps = {
   track: string;
 };
 
-function readSavedSlugs() {
-  return parseUniversityShortlist(window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY));
+function readSavedEntries() {
+  return parseUniversityShortlistEntries(
+    window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY),
+  );
 }
 
 export function SavedUniversityShortlist({
   universities,
   track,
 }: SavedUniversityShortlistProps) {
-  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
+  const [savedEntries, setSavedEntries] = useState<ReturnType<typeof readSavedEntries>>([]);
 
   useEffect(() => {
     const sync = () => {
-      setSavedSlugs(readSavedSlugs());
+      setSavedEntries(readSavedEntries());
     };
 
     sync();
@@ -40,9 +45,31 @@ export function SavedUniversityShortlist({
     };
   }, []);
 
-  const savedUniversities = savedSlugs
-    .map((slug) => universities.find((university) => university.slug === slug))
-    .filter((university): university is UniversityProfile => Boolean(university));
+  const updateStatus = (slug: string, status: UniversityShortlistStatus) => {
+    const next = updateUniversityShortlistStatus(savedEntries, slug, status);
+    window.localStorage.setItem(UNIVERSITY_SHORTLIST_KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event(UNIVERSITY_SHORTLIST_EVENT));
+    setSavedEntries(next);
+  };
+
+  const savedUniversities = savedEntries
+    .map((entry) => {
+      const university = universities.find((item) => item.slug === entry.slug);
+
+      if (!university) {
+        return null;
+      }
+
+      return { university, entry };
+    })
+    .filter(
+      (
+        item,
+      ): item is {
+        university: UniversityProfile;
+        entry: (typeof savedEntries)[number];
+      } => Boolean(item),
+    );
 
   if (!savedUniversities.length) {
     return (
@@ -80,7 +107,12 @@ export function SavedUniversityShortlist({
             <Link
               href={{
                 pathname: "/compare/universities",
-                query: { track, slugs: savedUniversities.map((item) => item.slug).join(",") },
+                query: {
+                  track,
+                  slugs: savedUniversities
+                    .map(({ university }) => university.slug)
+                    .join(","),
+                },
               }}
               className="cta-primary cta-sm"
             >
@@ -91,7 +123,12 @@ export function SavedUniversityShortlist({
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-        {savedUniversities.map((university) => (
+        {savedUniversities.map(({ university, entry }) => {
+          const selectedStatus =
+            universityShortlistStatusOptions.find((option) => option.value === entry.status) ??
+            universityShortlistStatusOptions[0];
+
+          return (
           <article
             key={university.slug}
             className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -114,6 +151,33 @@ export function SavedUniversityShortlist({
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
               {university.outcomeLens}
             </p>
+            <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                Why this is still saved
+              </p>
+              <label className="mt-3 block">
+                <span className="sr-only">Saved university status</span>
+                <select
+                  value={entry.status}
+                  onChange={(event) =>
+                    updateStatus(
+                      university.slug,
+                      event.target.value as UniversityShortlistStatus,
+                    )
+                  }
+                  className="soft-field"
+                >
+                  {universityShortlistStatusOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                {selectedStatus.summary}
+              </p>
+            </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href={{
@@ -127,7 +191,8 @@ export function SavedUniversityShortlist({
               <UniversityShortlistButton slug={university.slug} compact />
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

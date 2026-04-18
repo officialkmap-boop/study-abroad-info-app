@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/subjects",
     "/destinations",
     "/universities",
+    "/compare/countries",
     "/compare/universities",
     "/scholarships",
     "/cost-planner",

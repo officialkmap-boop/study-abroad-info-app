@@ -5,6 +5,7 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityBrowser } from "@/components/university-browser";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
 import { getDestinationBySlug, destinationProfiles } from "@/lib/site-data";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import { getUniversitiesForDestination } from "@/lib/university-data";
 
 type PageProps = {
@@ -47,6 +48,9 @@ export default async function DestinationUniversitiesPage({
   const track = normalizeTrack(resolvedSearchParams?.track);
   const selectedTrack = getStudyTrack(track);
   const universities = getUniversitiesForDestination(destination.slug, track);
+  const trackBackedUniversities = universities.filter((university) =>
+    Boolean(getUniversityTrackOfficialInsight(university.name, selectedTrack.slug)),
+  );
 
   return (
     <MotionReveal>
@@ -83,10 +87,21 @@ export default async function DestinationUniversitiesPage({
             options in {destination.name} that still look honest after subject
             fit, cost pressure, and work reality are all kept in view.
           </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="chip">{selectedTrack.label}</span>
+            <span className="chip">
+              {trackBackedUniversities.length} with official {selectedTrack.shortLabel.toLowerCase()} proof
+            </span>
+            <span className="chip">Evidence-first university explorer</span>
+          </div>
         </div>
 
         <div className="mt-10" data-motion-item>
-          <UniversityBrowser universities={universities} track={track} />
+          <UniversityBrowser
+            universities={universities}
+            track={track}
+            showDestinationFilter={false}
+          />
         </div>
       </section>
     </MotionReveal>

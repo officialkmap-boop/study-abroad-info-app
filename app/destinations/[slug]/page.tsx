@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CountryShortlistButton } from "@/components/country-shortlist-button";
 import {
   buildUniversityDecisionCards,
   getCountryTrackInsight,
@@ -8,17 +9,23 @@ import {
   getPriorityOption,
   getStudyTrack,
   getTopTracks,
+  normalizeLevel,
   normalizePriority,
   normalizeTrack,
 } from "@/lib/decision-data";
 import { MotionReveal } from "@/components/motion-reveal";
 import { banglaSummaries } from "@/lib/launch-ops";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import {
   communityPosts,
   destinationProfiles,
   getDestinationBySlug,
   getScholarshipsForDestination,
 } from "@/lib/site-data";
+import {
+  getExternalSourceSnapshotsForDestination,
+  getOfficialSourceCardsForDestination,
+} from "@/lib/external-source-snapshots.server";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,6 +33,7 @@ type PageProps = {
     budget?: string;
     level?: string;
     priority?: string;
+    subject?: string;
     track?: string;
   }>;
 };
@@ -64,19 +72,45 @@ export default async function DestinationDetailPage({
 
   const selectedTrack = normalizeTrack(resolvedSearchParams?.track);
   const selectedPriority = normalizePriority(resolvedSearchParams?.priority);
+  const selectedLevel = normalizeLevel(resolvedSearchParams?.level);
+  const activeSubject = getStudyTrack(selectedTrack).subjectExamples.includes(
+    resolvedSearchParams?.subject ?? "",
+  )
+    ? resolvedSearchParams?.subject ?? ""
+    : "";
   const trackInsight = getCountryTrackInsight(
     destination,
     selectedTrack,
     selectedPriority,
+    selectedLevel,
+    activeSubject,
   );
   const familySummary = getFamilySummary(destination, selectedTrack);
-  const universityCards = buildUniversityDecisionCards(destination, selectedTrack);
+  const universityCards = buildUniversityDecisionCards(destination, selectedTrack).slice(
+    0,
+    9,
+  );
   const selectedTrackLabel = getStudyTrack(selectedTrack).label;
   const selectedPriorityLabel = getPriorityOption(selectedPriority).label;
   const scholarships = getScholarshipsForDestination(destination.slug);
   const relatedPosts = communityPosts.filter(
     (post) => post.destinationSlug === destination.slug,
   );
+  const officialSnapshots = getExternalSourceSnapshotsForDestination(
+    destination.slug,
+  ).slice(0, 3);
+  const sourceCards = [...destination.sourceCards, ...getOfficialSourceCardsForDestination(destination.slug)].filter(
+    (card, index, cards) =>
+      cards.findIndex((candidate) => candidate.url === card.url) === index,
+  );
+  const trackBackedUniversityCards = universityCards
+    .map((university) => ({
+      university,
+      trackInsight: getUniversityTrackOfficialInsight(university.name, selectedTrack),
+    }))
+    .filter((item) => item.trackInsight);
+  const bestForLine = `${destination.name} works best for ${selectedTrackLabel.toLowerCase()} students who want a clearer path under the ${selectedPriorityLabel.toLowerCase()} lens.`;
+  const avoidIfLine = `Avoid treating this as an easy answer if the family cannot absorb ${trackInsight.watchOut.toLowerCase()}`;
 
   return (
     <MotionReveal>
@@ -88,9 +122,11 @@ export default async function DestinationDetailPage({
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
         <article data-motion-item data-motion-accent className="reading-panel rounded-[2rem] p-7 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="section-label">Study in {destination.name}</span>
+            <span className="section-label">Country scorecard</span>
             <span className="chip">Last checked {destination.lastVerifiedAt}</span>
             <span className="chip">{selectedTrackLabel}</span>
+            <span className="chip">{selectedLevel}</span>
+            {activeSubject ? <span className="chip">{activeSubject}</span> : null}
           </div>
           <h1 className="display-copy mt-6 text-4xl font-semibold tracking-tight md:text-6xl">
             {destination.name}
@@ -101,6 +137,31 @@ export default async function DestinationDetailPage({
           <p className="mt-4 rounded-[1.5rem] border border-[var(--line)] bg-white px-5 py-4 text-base leading-7 text-[var(--foreground)]">
             {banglaSummaries[destination.slug] ?? destination.banglaSummary}
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={{
+                pathname: `/destinations/${destination.slug}/universities`,
+                query: { track: selectedTrack },
+              }}
+              className="cta-primary cta-sm"
+            >
+              Open university picks
+            </Link>
+            <CountryShortlistButton slug={destination.slug} compact />
+            <Link
+              href={{
+                pathname: "/advisor",
+                query: { track: selectedTrack, priority: selectedPriority },
+              }}
+              className="cta-secondary cta-sm"
+            >
+              Ask advisor about this country
+            </Link>
+            <Link href="/sources-and-method" className="cta-secondary cta-sm">
+              Check sources
+            </Link>
+          </div>
 
           <div className="mt-6 rounded-[1.6rem] border border-[var(--line)] bg-[var(--brand-soft)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -135,28 +196,38 @@ export default async function DestinationDetailPage({
                 </Link>
               ))}
             </div>
+            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
+              {trackBackedUniversityCards.length
+                ? `${trackBackedUniversityCards.length} university picks in this country already have official ${selectedTrackLabel.toLowerCase()} program signals, so this scorecard is backed by more than country-level rules alone.`
+                : `This country still has a useful ${selectedTrackLabel.toLowerCase()} signal, but the official program-proof layer is thinner here than in the strongest destinations.`}
+            </div>
+            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
+              <p>{trackInsight.levelLens}</p>
+              <p className="mt-2 text-[var(--muted)]">{trackInsight.subjectLens}</p>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                Where this path looks strongest
+                Best for
               </h2>
-              <ul className="mt-3 space-y-3 text-sm leading-7 text-[var(--foreground)]">
-                {trackInsight.topSubjects.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                {bestForLine}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                Strongest lanes: {trackInsight.topSubjects.join(", ")}
+              </p>
             </section>
             <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                What the family should understand early
+                Avoid if
               </h2>
               <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-                {trackInsight.familyLens}
+                {avoidIfLine}
               </p>
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                {trackInsight.priorityLens}
+                {trackInsight.familyLens}
               </p>
             </section>
           </div>
@@ -248,9 +319,66 @@ export default async function DestinationDetailPage({
           <section className="mt-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
+                <span className="section-label">Official facts</span>
+                <h2 className="display-copy mt-4 text-3xl font-semibold">
+                  Rules and pathways worth checking before you commit
+                </h2>
+              </div>
+              <Link href="/sources-and-method" className="cta-secondary cta-sm">
+                Open full method page
+              </Link>
+            </div>
+
+            <div className="mt-5 grid gap-4">
+              {officialSnapshots.map((snapshot) => (
+                <article
+                  key={snapshot.id}
+                  className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-semibold">{snapshot.topic}</p>
+                      <p className="text-sm text-[var(--muted)]">
+                        {snapshot.scrapedTitle || snapshot.pageTitle}
+                      </p>
+                    </div>
+                    <span className="chip">Official</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                    {snapshot.whyItMatters}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-sm leading-7 text-[var(--foreground)]">
+                    {snapshot.highlights.map((highlight) => (
+                      <li key={highlight}>- {highlight}</li>
+                    ))}
+                  </ul>
+                  {snapshot.scrapedSnippet ? (
+                    <p className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--muted)]">
+                      {snapshot.scrapedSnippet}
+                    </p>
+                  ) : null}
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href={snapshot.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cta-secondary cta-sm"
+                    >
+                      Open official page
+                    </a>
+                    <span className="chip">Checked {snapshot.lastScrapedAt}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
                 <span className="section-label">University picks</span>
                 <h2 className="display-copy mt-4 text-3xl font-semibold">
-                  Three universities worth opening first for {selectedTrackLabel.toLowerCase()}
+                  Nine universities worth opening first for {selectedTrackLabel.toLowerCase()}
                 </h2>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -269,6 +397,13 @@ export default async function DestinationDetailPage({
 
             <div className="mt-5 grid gap-4">
               {universityCards.map((university) => (
+                (() => {
+                  const trackInsight = getUniversityTrackOfficialInsight(
+                    university.name,
+                    selectedTrack,
+                  );
+
+                  return (
                 <article
                   key={university.name}
                   className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -280,11 +415,21 @@ export default async function DestinationDetailPage({
                         {university.city} - {university.band}
                       </p>
                     </div>
-                    <span className="chip">{university.internationalStudentSignal}</span>
+                    <div className="flex flex-wrap gap-2">
+                      <span className="chip">{university.internationalStudentSignal}</span>
+                      {trackInsight ? (
+                        <span className="chip">Official {getStudyTrack(selectedTrack).shortLabel} signal</span>
+                      ) : null}
+                    </div>
                   </div>
                   <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
                     Strongest for: {university.strongestSubjects.join(", ")}
                   </p>
+                  {trackInsight ? (
+                    <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
+                      {trackInsight.summary}
+                    </div>
+                  ) : null}
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
                     <div className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
                       {university.costLens}
@@ -323,6 +468,8 @@ export default async function DestinationDetailPage({
                     </Link>
                   </div>
                 </article>
+                  );
+                })()
               ))}
             </div>
           </section>
@@ -357,7 +504,7 @@ export default async function DestinationDetailPage({
           <section data-motion-item className="reading-panel rounded-[2rem] p-6">
             <h2 className="display-copy text-2xl font-semibold">Source cards</h2>
             <div className="mt-5 flex flex-col gap-3">
-              {destination.sourceCards.map((source) => (
+              {sourceCards.slice(0, 6).map((source) => (
                 <a
                   key={source.url}
                   href={source.url}
@@ -374,6 +521,33 @@ export default async function DestinationDetailPage({
                   </p>
                 </a>
               ))}
+            </div>
+          </section>
+
+          <section data-motion-item className="reading-panel rounded-[2rem] p-6">
+            <h2 className="display-copy text-2xl font-semibold">
+              Support tools
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+              Use these once this country already looks plausible. They should
+              help you pressure-test the path, not replace the scorecard.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href={{
+                  pathname: "/advisor",
+                  query: { track: selectedTrack, priority: selectedPriority },
+                }}
+                className="cta-secondary cta-sm"
+              >
+                Open advisor
+              </Link>
+              <Link href="/community" className="cta-secondary cta-sm">
+                Browse community
+              </Link>
+              <Link href="/consultancies" className="cta-secondary cta-sm">
+                Review consultancies
+              </Link>
             </div>
           </section>
 

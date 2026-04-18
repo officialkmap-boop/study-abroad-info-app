@@ -61,6 +61,10 @@ export type ScholarshipListing = {
   deadline: string;
   englishRequirement: string;
   fitSignal: string;
+  summary: string;
+  details: string[];
+  watchOut: string;
+  whatToPrepare: string;
   officialUrl: string;
   lastVerifiedAt: string;
 };
@@ -1305,6 +1309,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Varies by scheme and intake",
     englishRequirement: "Program dependent",
     fitSignal: "Strong academics, clear study plan, and early preparation",
+    summary:
+      "DAAD is one of the few scholarship routes that can materially change the Germany plan, especially for master's and research-led applicants.",
+    details: [
+      "Typical master's funding is built around a monthly stipend, and many schemes also include travel support and insurance.",
+      "DAAD is strongest for students who already have a coherent academic story, not for applicants still randomly browsing programs.",
+      "The official calls matter a lot because benefits, subject focus, and deadline windows change by scheme.",
+    ],
+    watchOut:
+      "Students often overestimate how many DAAD routes fit them. You should only go deeper if your subject, level, and timeline already look aligned.",
+    whatToPrepare:
+      "Prepare a focused study plan, strong academic documents, and a shortlist of target programs before opening the official call in detail.",
     officialUrl: "https://www.daad.de/en/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1318,6 +1333,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "University-specific",
     englishRequirement: "Program dependent",
     fitSignal: "Applicants with a focused shortlist and strong profile fit",
+    summary:
+      "This is the right bucket for students who may not win a flagship scholarship but still need smaller awards, fee waivers, or excellence grants to make Germany believable.",
+    details: [
+      "Many German universities do not offer huge tuition scholarships because public tuition is already low, but partial support and excellence awards still exist.",
+      "These awards often reward strong grades, motivation, or a clean program fit rather than broad leadership storytelling.",
+      "They matter most when city cost or blocked-fund pressure is the real gap, not tuition alone.",
+    ],
+    watchOut:
+      "Do not assume every university has meaningful cash support. Some listings sound generous but only cover a narrow slice of costs.",
+    whatToPrepare:
+      "Check the university's international office, funding pages, and the exact program page before spending time on the application.",
     officialUrl: "https://www.daad.de/en/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1331,6 +1357,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Usually tied to application calendar",
     englishRequirement: "Institution-specific",
     fitSignal: "Strong grades and early filing",
+    summary:
+      "Canadian entrance awards are useful, but they rarely turn an unaffordable Canada plan into a cheap one on their own.",
+    details: [
+      "Most entrance scholarships are university-specific and often reward grades, leadership, or early application strength.",
+      "These awards are especially relevant for undergraduate applicants, where even modest tuition relief can reshape the first-year total.",
+      "The real decision is whether the award meaningfully changes the city-and-living-cost story, not just whether the scholarship sounds impressive.",
+    ],
+    watchOut:
+      "Students often celebrate the scholarship headline and forget that Toronto- or Vancouver-level living costs can still dominate the budget.",
+    whatToPrepare:
+      "Prepare grades, activity proof, and your full university application early, because many entrance awards are automatic or deadline-sensitive.",
     officialUrl: "https://www.educanada.ca/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1344,6 +1381,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Annual cycle",
     englishRequirement: "Check current official requirements",
     fitSignal: "Leadership story and a coherent study plan",
+    summary:
+      "Chevening is one of the few UK routes worth serious attention if the student has a strong leadership and career story, because it can fully transform the money equation.",
+    details: [
+      "Chevening is designed around fully funded eligible master's study plus access to professional and cultural networks in the UK.",
+      "It is much more than a grade-only award. The profile, leadership signal, and post-study purpose usually matter heavily.",
+      "For the right applicant, it makes even premium UK universities worth deeper review.",
+    ],
+    watchOut:
+      "This is highly competitive and not a casual backup plan. If the leadership and career narrative are weak, the official site is still worth reading only after an honest profile check.",
+    whatToPrepare:
+      "Prepare your leadership story, university choices, references, and a clear explanation of why this UK degree fits your long-term plan.",
     officialUrl: "https://study-uk.britishcouncil.org/scholarships-funding",
     lastVerifiedAt: snapshotDate,
   },
@@ -1357,6 +1405,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Scheme dependent",
     englishRequirement: "Provider-specific",
     fitSignal: "Applicants with strong fit and disciplined documentation",
+    summary:
+      "Australia Awards is one of the few scholarship routes that can make Australia realistic at scale, but it is selective and development-focused.",
+    details: [
+      "The official benefits typically include tuition, travel, health cover, establishment support, and a living-expense contribution.",
+      "Australia Awards is strongest for applicants from eligible countries who can show leadership and a development-oriented reason for studying.",
+      "University scholarships then matter as a second layer if the student misses the main government route.",
+    ],
+    watchOut:
+      "This is not a casual tuition discount. It usually comes with country eligibility rules, return expectations, and a stronger public-interest profile than many students assume.",
+    whatToPrepare:
+      "Confirm country eligibility first, then gather your academic documents, leadership evidence, and a very clear reason for why this degree matters.",
     officialUrl: "https://www.studyaustralia.gov.au/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1370,6 +1429,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Department-specific",
     englishRequirement: "Institution-specific",
     fitSignal: "Research fit and professor/program alignment",
+    summary:
+      "For the US, the real scholarship story is usually funded research entry, not broad merit money. This is where PhD and serious research master's applicants should focus first.",
+    details: [
+      "Funding often comes through assistantships, tuition waivers, or department-backed packages tied to research fit.",
+      "This route is strongest when the student already knows the field, the likely labs, and the faculty fit.",
+      "A well-funded admit can make the US far more realistic than any partial merit award on a high-cost taught program.",
+    ],
+    watchOut:
+      "If the applicant is still only university-shopping and has not narrowed the research fit, this route is not ready yet.",
+    whatToPrepare:
+      "Prepare a research-focused shortlist, faculty-alignment notes, statement of purpose, and proof that your background fits the program's actual work.",
     officialUrl: "https://educationusa.state.gov/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1383,6 +1453,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Official annual cycle",
     englishRequirement: "Program or scholarship specific",
     fitSignal: "Strong academic profile and disciplined preparation",
+    summary:
+      "GKS is one of the most important Korea routes because it can cover the major cost pillars that usually scare families away from Seoul or other Korean cities.",
+    details: [
+      "The Korean government frames GKS around tuition, airfare, Korean-language training, and monthly living support.",
+      "There are undergraduate and graduate quotas, but the route is structured and competitive rather than casual.",
+      "For a Bangladesh-based student, GKS is worth serious effort if Korea already looks like a genuine destination fit.",
+    ],
+    watchOut:
+      "Students often see the scholarship name before they read the quota, timeline, and nomination logic. Do not go deep unless you are ready to follow the process carefully.",
+    whatToPrepare:
+      "Prepare transcripts, identity and nationality documents, recommendation materials, and a disciplined application timeline before the call opens.",
     officialUrl: "https://www.studyinkorea.go.kr/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1396,6 +1477,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Scheme-specific annual cycle",
     englishRequirement: "Program specific",
     fitSignal: "High-fit applicants who track deadlines closely",
+    summary:
+      "The Swedish Institute route is one of the few scholarship paths that can seriously change the Sweden decision for Bangladesh-based master's applicants.",
+    details: [
+      "The SI Scholarship for Global Professionals covers full tuition, a monthly living allowance, and a one-time travel grant.",
+      "It is targeted at eligible-country applicants who can show work experience and leadership, not only grades.",
+      "This means Sweden becomes much more realistic for a narrower but very relevant group of applicants.",
+    ],
+    watchOut:
+      "Many students like Sweden but are not actually a fit for SI. If you do not have the required profile and eligible-country route, do not mistake the scholarship for a generic option.",
+    whatToPrepare:
+      "Check eligibility first, then prepare your work-experience proof, leadership evidence, and University Admissions timeline before diving into the official call.",
     officialUrl: "https://studyinsweden.se/",
     lastVerifiedAt: snapshotDate,
   },
@@ -1409,6 +1501,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Official embassy or university calendar",
     englishRequirement: "Program dependent",
     fitSignal: "Applicants who can prepare early and follow official routes precisely",
+    summary:
+      "MEXT is one of the clearest Japan scholarship routes because it can cover tuition, provide a monthly allowance, and often include round-trip travel support.",
+    details: [
+      "The official MEXT overview shows different scholarship types for undergraduate, research, teacher training, and other routes.",
+      "Tuition is exempted, and the scholarship includes monthly support and usually airfare depending on the route.",
+      "This makes MEXT worth serious attention for students who already know they want Japan and can handle a structured process.",
+    ],
+    watchOut:
+      "MEXT is not one scholarship for everyone. The application path, exam, age limit, and eligibility change by route, so you should only go deeper once your degree level is clear.",
+    whatToPrepare:
+      "Prepare a level-specific plan first: undergraduate, research, or other route, then gather embassy- or university-track documents accordingly.",
     officialUrl:
       "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
     lastVerifiedAt: snapshotDate,
@@ -1423,6 +1526,17 @@ export const scholarshipListings: ScholarshipListing[] = [
     deadline: "Provider-specific",
     englishRequirement: "Program-specific",
     fitSignal: "Applicants who compare scholarship path and city cost together",
+    summary:
+      "China's scholarship story is broad enough to matter, but it only becomes useful when the student matches the right scholarship category to the right university and city.",
+    details: [
+      "Chinese scholarship routes often cover tuition and accommodation, and some also include a monthly living allowance and medical insurance.",
+      "The stronger opportunity is not only the scholarship itself but the way a scholarship can make a city like Beijing, Shanghai, or Xiamen financially workable.",
+      "This route is especially worth checking for students who already see China as a serious subject-and-budget match.",
+    ],
+    watchOut:
+      "China has many funding channels and categories. Do not go deep unless you are ready to compare the provider, city, teaching language, and real living-cost trade-off together.",
+    whatToPrepare:
+      "Prepare a shortlist by city and program language first, then check whether the scholarship meaningfully changes the full annual budget.",
     officialUrl: "https://apply.studyinchina.edu.cn/",
     lastVerifiedAt: snapshotDate,
   },

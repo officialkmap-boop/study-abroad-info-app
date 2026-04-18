@@ -4,6 +4,12 @@ import { notFound } from "next/navigation";
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
+import { getExternalSourceSnapshotsForDestination } from "@/lib/external-source-snapshots.server";
+import { getUniversityCommunityInsight } from "@/lib/university-community-insights";
+import { getUniversityOfficialInsight } from "@/lib/university-official-insights";
+import { getUniversityScholarshipInsight } from "@/lib/university-scholarship-insights";
+import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
+import { getScholarshipsForDestination } from "@/lib/site-data";
 import { getUniversityBySlug, getUniversityProfiles } from "@/lib/university-data";
 
 type PageProps = {
@@ -50,6 +56,20 @@ export default async function UniversityDetailPage({
     notFound();
   }
 
+  const officialSnapshots = getExternalSourceSnapshotsForDestination(
+    university.destinationSlug,
+  ).slice(0, 2);
+  const scholarshipRoutes = getScholarshipsForDestination(
+    university.destinationSlug,
+  ).slice(0, 2);
+  const scholarshipInsight = getUniversityScholarshipInsight(university.name);
+  const communityInsight = getUniversityCommunityInsight(university.name);
+  const officialUniversityInsight = getUniversityOfficialInsight(university.name);
+  const officialTrackInsight = getUniversityTrackOfficialInsight(
+    university.name,
+    track,
+  );
+
   return (
     <MotionReveal>
       <section className="page-shell py-12 md:py-16">
@@ -73,6 +93,15 @@ export default async function UniversityDetailPage({
             Back to country page
           </Link>
           <UniversityShortlistButton slug={university.slug} compact />
+          <Link
+            href={{
+              pathname: "/advisor",
+              query: { track },
+            }}
+            className="cta-secondary cta-sm"
+          >
+            Ask advisor
+          </Link>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -91,7 +120,25 @@ export default async function UniversityDetailPage({
             </p>
             <p className="hero-subcopy mt-5">{university.verdict}</p>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-4">
+              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+                <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  First-year cost
+                </h2>
+                <p className="mt-3 text-sm leading-7">{university.totalCostLabel}</p>
+              </section>
+              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+                <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  Work signal
+                </h2>
+                <p className="mt-3 text-sm leading-7">{university.legalWorkSnapshot}</p>
+              </section>
+              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+                <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  Outcome signal
+                </h2>
+                <p className="mt-3 text-sm leading-7">{university.prPathLabel}</p>
+              </section>
               <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Best for
@@ -104,14 +151,15 @@ export default async function UniversityDetailPage({
                 </h2>
                 <p className="mt-3 text-sm leading-7">{university.avoidIf}</p>
               </section>
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                  International environment
-                </h2>
-                <p className="mt-3 text-sm leading-7">
-                  {university.internationalStudentSignal}
-                </p>
-              </section>
+            </div>
+
+            <div className="mt-5 rounded-[1.6rem] border border-[var(--line)] bg-[var(--brand-soft)] p-5">
+              <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                International environment
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                {university.internationalStudentSignal}
+              </p>
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -119,6 +167,19 @@ export default async function UniversityDetailPage({
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Ranking and reputation lens
                 </h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="accent-pill">{university.rankingSnapshotLabel}</span>
+                  {university.rankingFallbackLabel ? (
+                    <span className="chip">{university.rankingFallbackLabel}</span>
+                  ) : null}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {university.rankingBadges.map((badge) => (
+                    <span key={badge} className="chip">
+                      {badge}
+                    </span>
+                  ))}
+                </div>
                 <p className="mt-3 text-sm leading-7">{university.rankingLens}</p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                   {university.rankingLabel}
@@ -164,8 +225,221 @@ export default async function UniversityDetailPage({
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                   {university.scholarshipCompetitiveness}
                 </p>
+                <div className="mt-5 rounded-[1.2rem] border border-[var(--line)] bg-[var(--sand)] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    What scholarship really means here
+                  </p>
+                  <p className="mt-2 text-sm leading-7">{university.scholarshipRealityHeadline}</p>
+                </div>
+                <div className="mt-5 grid gap-3 md:grid-cols-3">
+                  {university.scholarshipPlaybook.map((step) => (
+                    <div
+                      key={step}
+                      className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]"
+                    >
+                      {step}
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 space-y-3">
+                  {scholarshipRoutes.map((scholarship) => (
+                    <article
+                      key={scholarship.slug}
+                      className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="font-semibold">{scholarship.name}</p>
+                        <span className="chip">{scholarship.coverage}</span>
+                      </div>
+                      <p className="mt-3 text-sm leading-7">{scholarship.summary}</p>
+                      <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                        Best when: {scholarship.fitSignal}
+                      </p>
+                      <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                        Prepare first: {scholarship.whatToPrepare}
+                      </p>
+                      <p className="mt-3 text-sm leading-7 text-[var(--danger)]">
+                        Watch-out: {scholarship.watchOut}
+                      </p>
+                      <a
+                        href={scholarship.officialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cta-secondary cta-sm mt-4 inline-flex"
+                      >
+                        Open official scholarship route
+                      </a>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {university.scholarshipSourceCards.map((source) => (
+                    <a
+                      key={source.url}
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cta-secondary cta-sm"
+                    >
+                      Open {source.label}
+                    </a>
+                  ))}
+                </div>
+                {scholarshipInsight ? (
+                  <div className="mt-5 rounded-[1.2rem] border border-[var(--line)] bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="font-semibold">{scholarshipInsight.title}</p>
+                      <span className="chip">Official</span>
+                    </div>
+                    <p className="mt-3 text-sm leading-7">{scholarshipInsight.summary}</p>
+                    <div className="mt-4 grid gap-3 md:grid-cols-3">
+                      {scholarshipInsight.highlights.map((highlight) => (
+                        <div
+                          key={highlight}
+                          className="rounded-[1.1rem] border border-[var(--line)] bg-[var(--sand)] px-4 py-4 text-sm leading-7"
+                        >
+                          {highlight}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {scholarshipInsight.sourceCards.map((source) => (
+                        <a
+                          key={source.url}
+                          href={source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="cta-secondary cta-sm"
+                        >
+                          Open {source.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                <Link href="/scholarships" className="cta-secondary cta-sm mt-5 inline-flex">
+                  Open scholarship finder
+                </Link>
               </section>
             </div>
+
+            <section className="mt-8 rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Location and city reality
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                    {university.cityHook}
+                  </p>
+                </div>
+                <span className="chip">{university.locationLine}</span>
+              </div>
+              <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <article className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Weather
+                  </p>
+                  <p className="mt-2 text-sm leading-7">{university.weatherSummary}</p>
+                </article>
+                <article className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    City is known for
+                  </p>
+                  <p className="mt-2 text-sm leading-7">{university.cityKnownFor}</p>
+                </article>
+                <article className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Part-time market
+                  </p>
+                  <p className="mt-2 text-sm leading-7">{university.cityWorkMarket}</p>
+                </article>
+                <article className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Legal hourly range
+                  </p>
+                  <p className="mt-2 text-sm leading-7">{university.hourlyPaySnapshot}</p>
+                </article>
+              </div>
+            </section>
+
+            {officialUniversityInsight ? (
+              <section className="mt-8 rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      Official university signal
+                    </h2>
+                    <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                      {officialUniversityInsight.summary}
+                    </p>
+                  </div>
+                  <span className="chip">{officialUniversityInsight.title}</span>
+                </div>
+                <div className="mt-5 grid gap-3 md:grid-cols-3">
+                  {officialUniversityInsight.highlights.map((highlight) => (
+                    <div
+                      key={highlight}
+                      className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]"
+                    >
+                      {highlight}
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {officialUniversityInsight.sourceCards.map((source) => (
+                    <a
+                      key={source.url}
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cta-secondary cta-sm"
+                    >
+                      Open {source.label}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {officialTrackInsight ? (
+              <section className="mt-8 rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      Official {selectedTrack.shortLabel} signal
+                    </h2>
+                    <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                      {officialTrackInsight.summary}
+                    </p>
+                  </div>
+                  <span className="chip">{officialTrackInsight.title}</span>
+                </div>
+                <div className="mt-5 grid gap-3 md:grid-cols-3">
+                  {officialTrackInsight.highlights.map((highlight) => (
+                    <div
+                      key={highlight}
+                      className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]"
+                    >
+                      {highlight}
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {officialTrackInsight.sourceCards.map((source) => (
+                    <a
+                      key={source.url}
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cta-secondary cta-sm"
+                    >
+                      Open {source.label}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
@@ -228,6 +502,50 @@ export default async function UniversityDetailPage({
               </section>
             </div>
 
+            <section className="mt-8 rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Official country rules
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                    These are the country-level rules and pathways that still affect
+                    this university decision even if the program itself looks strong.
+                  </p>
+                </div>
+                <Link href="/sources-and-method" className="cta-secondary cta-sm">
+                  Source method
+                </Link>
+              </div>
+              <div className="mt-5 grid gap-4 md:grid-cols-2">
+                {officialSnapshots.map((snapshot) => (
+                  <article
+                    key={snapshot.id}
+                    className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="font-semibold">{snapshot.topic}</p>
+                      <span className="chip">Official</span>
+                    </div>
+                    <p className="mt-3 text-sm leading-7">{snapshot.whyItMatters}</p>
+                    <ul className="mt-4 space-y-2 text-sm leading-7 text-[var(--foreground)]">
+                      {snapshot.highlights.map((highlight) => (
+                        <li key={highlight}>- {highlight}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href={snapshot.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cta-secondary cta-sm mt-5 inline-flex"
+                    >
+                      Open official page
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </section>
+
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -287,6 +605,76 @@ export default async function UniversityDetailPage({
           <aside className="space-y-6">
             <section className="reading-panel rounded-[2rem] p-6" data-motion-item>
               <h2 className="display-copy text-2xl font-semibold">
+                What students usually say
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                {university.communityPulse}
+              </p>
+              {communityInsight ? (
+                <div className="mt-5 rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="font-semibold">{communityInsight.title}</p>
+                    <span className="chip">Public discussion</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-7">{communityInsight.summary}</p>
+                  <div className="mt-4 space-y-3">
+                    {communityInsight.highlights.map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-[1.1rem] border border-[var(--line)] bg-[var(--sand)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]"
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 space-y-3">
+                    {communityInsight.sourceCards.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block rounded-[1.1rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4"
+                      >
+                        <p className="font-semibold">{source.label}</p>
+                        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                          {source.note}
+                        </p>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              <div className="mt-5 space-y-3">
+                {university.communityHighlights.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--foreground)]"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 space-y-3">
+                {university.communitySourceCards.map((source) => (
+                  <a
+                    key={source.url}
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block rounded-[1.4rem] border border-[var(--line)] bg-white p-4"
+                  >
+                    <p className="font-semibold">{source.label}</p>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                      {source.note}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            <section className="reading-panel rounded-[2rem] p-6" data-motion-item>
+              <h2 className="display-copy text-2xl font-semibold">
                 Shortlist action
               </h2>
               <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
@@ -304,6 +692,33 @@ export default async function UniversityDetailPage({
                   className="cta-secondary cta-sm"
                 >
                   Open shortlist page
+                </Link>
+              </div>
+            </section>
+
+            <section className="reading-panel rounded-[2rem] p-6" data-motion-item>
+              <h2 className="display-copy text-2xl font-semibold">
+                Support tools
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                Once this university still looks believable after the cost and
+                work sections, use these tools to pressure-test the decision.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href={{
+                    pathname: "/advisor",
+                    query: { track },
+                  }}
+                  className="cta-secondary cta-sm"
+                >
+                  Open advisor
+                </Link>
+                <Link href="/community" className="cta-secondary cta-sm">
+                  Read student evidence
+                </Link>
+                <Link href="/consultancies" className="cta-secondary cta-sm">
+                  Review consultancies
                 </Link>
               </div>
             </section>

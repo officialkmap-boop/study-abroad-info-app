@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
+import type { DestinationProfile, SourceRecord } from "@/lib/site-data";
 
 export type ExternalSourceSnapshot = {
   id: string;
@@ -20,7 +19,7 @@ export type ExternalSourceSnapshot = {
 
 const scrapedAt = "April 17, 2026";
 
-type ScrapeArtifact = {
+export type ScrapeArtifact = {
   generatedAt: string;
   count: number;
   results: Array<{
@@ -32,11 +31,17 @@ type ScrapeArtifact = {
   }>;
 };
 
-const scrapedSnapshotsPath = path.resolve(
-  process.cwd(),
-  "data",
-  "external-source-snapshots.scraped.json",
-);
+const destinationCountryNames: Record<DestinationProfile["slug"], string> = {
+  germany: "Germany",
+  canada: "Canada",
+  uk: "United Kingdom",
+  australia: "Australia",
+  usa: "United States",
+  "south-korea": "South Korea",
+  sweden: "Sweden",
+  japan: "Japan",
+  china: "China",
+};
 
 const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
   {
@@ -72,6 +77,22 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "de-prospects-after",
+    country: "Germany",
+    topic: "Post-study work and stay options",
+    pageTitle: "Prospects after graduation",
+    url: "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/prospects-after",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Germany becomes much more attractive when the student can see the post-study bridge clearly instead of treating graduation like the end of the legal story.",
+    highlights: [
+      "Third-country graduates can receive a residence permit for up to 18 months to look for qualified employment after completing their studies.",
+      "Graduates with a suitable job offer can move toward a residence permit for qualified employment or an EU Blue Card.",
+      "The page also frames doctoral study as a serious next step for students who want research-led career depth.",
+    ],
+  },
+  {
     id: "se-fees-costs",
     country: "Sweden",
     topic: "Fees and monthly living budget",
@@ -101,6 +122,22 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
       "Students staying over three months need a residence permit before arrival.",
       "You must first be admitted and pay the first tuition instalment before the permit process can move forward.",
       "Stays over one year usually require registration in the Swedish Population Register.",
+    ],
+  },
+  {
+    id: "se-look-for-work",
+    country: "Sweden",
+    topic: "Permit to stay after graduation",
+    pageTitle: "Look for work after completing your studies in Sweden",
+    url: "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Sweden feels more realistic when students understand there is an official bridge for job search after graduation, but that it still comes with money and documentation requirements.",
+    highlights: [
+      "Students who completed a higher-education program in Sweden can apply for a permit to look for work or explore starting a business.",
+      "The permit can be granted for up to one year, but never longer than the passport validity allows.",
+      "Applicants need to show enough money to support themselves during the permit period, and family members can apply at the same time.",
     ],
   },
   {
@@ -152,6 +189,22 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "uk-graduate-visa",
+    country: "United Kingdom",
+    topic: "Graduate visa and work rights after study",
+    pageTitle: "Graduate visa",
+    url: "https://www.gov.uk/graduate-visa",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "The UK story is much easier to judge when students can separate the one-year masters appeal from the actual post-study stay window and cost.",
+    highlights: [
+      "Students can apply for a Graduate visa after an eligible course if their university has confirmed successful completion.",
+      "The visa lasts for 2 years if applied for on or before 31 December 2026, then 18 months after 1 January 2027, while PhD graduates receive 3 years.",
+      "Graduate visa holders can work in most jobs, look for work, and be self-employed, but they cannot extend this visa directly.",
+    ],
+  },
+  {
     id: "ca-off-campus",
     country: "Canada",
     topic: "Off-campus work and post-study working path",
@@ -184,6 +237,22 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "ca-pgwp",
+    country: "Canada",
+    topic: "Post-graduation work permit",
+    pageTitle: "Post-graduation work permit",
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Canada remains compelling because the work-after-study path is visible, but the rules now matter more than old word-of-mouth assumptions.",
+    highlights: [
+      "Graduates of eligible designated learning institutions may qualify for a post-graduation work permit.",
+      "The PGWP page points students toward work experience that can later help with permanent-residence pathways.",
+      "The official route now matters even more because some applicants face newer language or field-of-study requirements depending on their program and permit timing.",
+    ],
+  },
+  {
     id: "au-gs",
     country: "Australia",
     topic: "Genuine Student requirement and work restrictions",
@@ -213,6 +282,22 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
       "Visa conditions can limit the type of work, the hours, and the job itself.",
       "The government reminds students that minimum pay rates and payslips apply.",
       "Visitor visas do not allow work, and illegal work is clearly treated as a compliance issue.",
+    ],
+  },
+  {
+    id: "au-graduate-visa",
+    country: "Australia",
+    topic: "Temporary Graduate visa after study",
+    pageTitle: "Changes to the Temporary Graduate visa program",
+    url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/changes",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Australia is easier to judge honestly when students can see the real post-study stay window instead of relying on outdated migration talk.",
+    highlights: [
+      "The Temporary Graduate route now has updated age and stream rules that changed from 1 July 2024 onward.",
+      "Post-Higher Education applicants can stay for different periods depending on qualification level, with longer windows for some doctoral or specific-country cases.",
+      "The post-study route still exists, but students need to read the current stream rules carefully before treating Australia as an automatic stay option.",
     ],
   },
   {
@@ -313,48 +398,47 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
   },
 ];
 
-function readScrapeArtifact(): ScrapeArtifact | null {
-  if (!existsSync(scrapedSnapshotsPath)) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(readFileSync(scrapedSnapshotsPath, "utf8")) as ScrapeArtifact;
-  } catch {
-    return null;
-  }
+export function getExternalSourceSnapshots() {
+  return seedExternalSourceSnapshots;
 }
 
-function mergeScrapedSnapshotData() {
-  const artifact = readScrapeArtifact();
-  if (!artifact) {
-    return seedExternalSourceSnapshots;
+export function getExternalSourceSnapshotsForDestination(
+  destinationSlug: DestinationProfile["slug"],
+) {
+  const country = destinationCountryNames[destinationSlug];
+
+  if (!country) {
+    return [];
   }
 
-  const scrapedById = new Map(artifact.results.map((result) => [result.id, result]));
+  return getExternalSourceSnapshots().filter((snapshot) => snapshot.country === country);
+}
 
-  return seedExternalSourceSnapshots.map((snapshot) => {
-    const scraped = scrapedById.get(snapshot.id);
-    if (!scraped) {
-      return snapshot;
+function dedupeSourceCards(cards: SourceRecord[]) {
+  const seen = new Set<string>();
+
+  return cards.filter((card) => {
+    if (seen.has(card.url)) {
+      return false;
     }
 
-    return {
-      ...snapshot,
-      scrapeStatus: scraped.status,
-      scrapedTitle: scraped.title || snapshot.pageTitle,
-      scrapedDescription: scraped.description || "",
-      scrapedSnippet: scraped.snippet || "",
-      latestScrapeGeneratedAt: artifact.generatedAt,
-      lastScrapedAt: artifact.generatedAt,
-    };
+    seen.add(card.url);
+    return true;
   });
 }
 
-export function getExternalSourceSnapshots() {
-  return mergeScrapedSnapshotData();
-}
+export function getOfficialSourceCardsForDestination(
+  destinationSlug: DestinationProfile["slug"],
+) {
+  const snapshots = getExternalSourceSnapshotsForDestination(destinationSlug);
 
-export function getExternalSourceScrapeArtifact() {
-  return readScrapeArtifact();
+  return dedupeSourceCards(
+    snapshots.map((snapshot) => ({
+      label: snapshot.scrapedTitle || snapshot.pageTitle,
+      url: snapshot.url,
+      type: "Official" as const,
+      note: snapshot.scrapedDescription || snapshot.whyItMatters,
+      lastVerifiedAt: snapshot.lastScrapedAt,
+    })),
+  );
 }

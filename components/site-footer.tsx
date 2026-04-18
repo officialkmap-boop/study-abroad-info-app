@@ -3,18 +3,28 @@ import Link from "next/link";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--line)] py-8">
-      <div className="page-shell flex flex-col gap-4 text-sm text-[var(--muted)] md:flex-row md:items-center md:justify-between">
-        <div className="space-y-1">
+      <div className="page-shell grid gap-6 text-sm text-[var(--muted)] lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+        <div className="space-y-2">
           <p className="font-semibold text-[var(--foreground)]">Nexa Abroad</p>
           <p>
-            Subject-first study planning, destination research, cost checking,
-            student evidence, and consultancy discovery for Bangladeshi students.
+            A decision-first study-abroad workspace for Bangladeshi students and
+            families comparing countries, universities, costs, and realistic next
+            steps.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-4">
-          <Link href="/start">Start</Link>
-          <Link href="/subjects">Subjects</Link>
+
+        <nav className="flex flex-wrap gap-4 lg:flex-col lg:gap-2">
+          <Link href="/">Start</Link>
+          <Link href="/destinations">Countries</Link>
           <Link href="/universities">Universities</Link>
+          <Link href="/shortlist">Shortlist</Link>
+          <Link href="/subjects">Subjects</Link>
+          <Link href="/community">Community</Link>
+          <Link href="/consultancies">Consultancies</Link>
+          <Link href="/advisor">Advisor</Link>
+        </nav>
+
+        <nav className="flex flex-wrap gap-4 lg:flex-col lg:gap-2">
           <Link href="/sources-and-method">Sources & method</Link>
           <Link href="/report">Report an issue</Link>
           <Link href="/privacy">Privacy</Link>

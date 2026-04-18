@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   buildUniversityShortlist,
-  parseUniversityShortlist,
+  parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
 } from "@/lib/university-shortlist";
@@ -14,7 +14,9 @@ type UniversityShortlistButtonProps = {
 };
 
 function readSavedSlugs() {
-  return parseUniversityShortlist(window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY));
+  return parseUniversityShortlistEntries(
+    window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY),
+  );
 }
 
 export function UniversityShortlistButton({
@@ -25,7 +27,7 @@ export function UniversityShortlistButton({
 
   useEffect(() => {
     const sync = () => {
-      setSaved(readSavedSlugs().includes(slug));
+      setSaved(readSavedSlugs().some((item) => item.slug === slug));
     };
 
     sync();
@@ -43,12 +45,12 @@ export function UniversityShortlistButton({
     const next = buildUniversityShortlist(
       current,
       slug,
-      current.includes(slug) ? "remove" : "add",
+      current.some((item) => item.slug === slug) ? "remove" : "add",
     );
 
     window.localStorage.setItem(UNIVERSITY_SHORTLIST_KEY, JSON.stringify(next));
     window.dispatchEvent(new Event(UNIVERSITY_SHORTLIST_EVENT));
-    setSaved(next.includes(slug));
+    setSaved(next.some((item) => item.slug === slug));
   };
 
   return (

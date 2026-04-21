@@ -14,14 +14,14 @@ export default function TermsPage() {
             before making a final legal or financial decision.
           </p>
           <p className="leading-8">
-            Community evidence is shown to help students understand lived
+            Student evidence is shown to help students understand lived
             experience, but it should not be treated as official policy unless a
             source card says so.
           </p>
           <p className="leading-8">
-            Consultancy profiles may include verification state, claim state,
-            and evidence-backed notes. That visibility does not guarantee a
-            business outcome, and users should do their own final checks.
+            Curated evidence notes and advisor guidance may help narrow a decision,
+            but users should still do their own final checks before spending money
+            or committing to a route.
           </p>
         </div>
       </article>

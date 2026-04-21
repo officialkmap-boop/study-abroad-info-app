@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { MotionReveal } from "@/components/motion-reveal";
+import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
 import { getConsultancyBySlug } from "@/lib/site-data";
 
 type PageProps = {
@@ -7,6 +8,10 @@ type PageProps = {
 };
 
 export default async function ConsultancyDetailPage({ params }: PageProps) {
+  if (!isConsultancyDirectoryEnabled()) {
+    notFound();
+  }
+
   const { slug } = await params;
   const consultancy = getConsultancyBySlug(slug);
 

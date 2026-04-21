@@ -1,5 +1,7 @@
+import { notFound } from "next/navigation";
 import { ConsultancyBrowser } from "@/components/consultancy-browser";
 import { MotionReveal } from "@/components/motion-reveal";
+import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
 import { consultancyProfiles } from "@/lib/site-data";
 
 export const metadata = {
@@ -7,6 +9,10 @@ export const metadata = {
 };
 
 export default function ConsultanciesPage() {
+  if (!isConsultancyDirectoryEnabled()) {
+    notFound();
+  }
+
   return (
     <MotionReveal>
       <section className="page-shell py-12 md:py-16">

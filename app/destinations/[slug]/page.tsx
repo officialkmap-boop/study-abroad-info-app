@@ -14,7 +14,6 @@ import {
   normalizeTrack,
 } from "@/lib/decision-data";
 import { MotionReveal } from "@/components/motion-reveal";
-import { banglaSummaries } from "@/lib/launch-ops";
 import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import {
   communityPosts,
@@ -120,7 +119,7 @@ export default async function DestinationDetailPage({
         </Link>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-        <article data-motion-item data-motion-accent className="reading-panel rounded-[2rem] p-7 md:p-10">
+        <article data-motion-item data-motion-accent className="signal-panel rounded-[2rem] p-7 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
             <span className="section-label">Country scorecard</span>
             <span className="chip">Last checked {destination.lastVerifiedAt}</span>
@@ -134,8 +133,8 @@ export default async function DestinationDetailPage({
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
             {destination.overview}
           </p>
-          <p className="mt-4 rounded-[1.5rem] border border-[var(--line)] bg-white px-5 py-4 text-base leading-7 text-[var(--foreground)]">
-            {banglaSummaries[destination.slug] ?? destination.banglaSummary}
+          <p className="mt-4 rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,255,255,0.78)] px-5 py-4 text-base leading-7 text-[var(--foreground)]">
+            {destination.banglaSummary}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -163,7 +162,7 @@ export default async function DestinationDetailPage({
             </Link>
           </div>
 
-          <div className="mt-6 rounded-[1.6rem] border border-[var(--line)] bg-[var(--brand-soft)] p-5">
+          <div className="mt-6 rounded-[1.6rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -196,19 +195,19 @@ export default async function DestinationDetailPage({
                 </Link>
               ))}
             </div>
-            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
+            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-[rgba(255,255,255,0.78)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
               {trackBackedUniversityCards.length
                 ? `${trackBackedUniversityCards.length} university picks in this country already have official ${selectedTrackLabel.toLowerCase()} program signals, so this scorecard is backed by more than country-level rules alone.`
                 : `This country still has a useful ${selectedTrackLabel.toLowerCase()} signal, but the official program-proof layer is thinner here than in the strongest destinations.`}
             </div>
-            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-white px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
+            <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-[rgba(255,255,255,0.78)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
               <p>{trackInsight.levelLens}</p>
               <p className="mt-2 text-[var(--muted)]">{trackInsight.subjectLens}</p>
             </div>
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+            <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Best for
               </h2>
@@ -219,7 +218,7 @@ export default async function DestinationDetailPage({
                 Strongest lanes: {trackInsight.topSubjects.join(", ")}
               </p>
             </section>
-            <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+            <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Avoid if
               </h2>
@@ -233,19 +232,19 @@ export default async function DestinationDetailPage({
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+            <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Tuition
               </h2>
               <p className="mt-3 text-sm leading-7">{destination.tuitionBand}</p>
             </section>
-            <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+            <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Living cost
               </h2>
               <p className="mt-3 text-sm leading-7">{destination.livingBand}</p>
             </section>
-            <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+            <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Annual BDT range
               </h2>
@@ -543,10 +542,7 @@ export default async function DestinationDetailPage({
                 Open advisor
               </Link>
               <Link href="/community" className="cta-secondary cta-sm">
-                Browse community
-              </Link>
-              <Link href="/consultancies" className="cta-secondary cta-sm">
-                Review consultancies
+                Read student evidence
               </Link>
             </div>
           </section>
@@ -554,7 +550,7 @@ export default async function DestinationDetailPage({
           {relatedPosts.length ? (
             <section data-motion-item className="reading-panel rounded-[2rem] p-6">
               <h2 className="display-copy text-2xl font-semibold">
-                Related community posts
+                Related student evidence
               </h2>
               <div className="mt-5 space-y-3">
                 {relatedPosts.map((post) => (

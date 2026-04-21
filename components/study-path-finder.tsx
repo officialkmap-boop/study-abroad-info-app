@@ -63,20 +63,20 @@ export function StudyPathFinder({ destinations }: StudyPathFinderProps) {
   };
 
   return (
-    <div className="editorial-panel rounded-[2rem] border border-[var(--line-strong)] p-5 shadow-[0_24px_60px_rgba(18,24,18,0.08)] md:p-6">
-      <div>
+    <div className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-7">
+      <div className="reading-measure-wide">
         <span className="section-label">Start with your path</span>
-        <h2 className="display-copy mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+        <h2 className="display-copy mt-4 text-[1.9rem] font-semibold leading-[1.08] md:mt-5 md:text-[2.55rem]">
           Build a shortlist before another tab steals your attention.
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-8 text-[var(--muted)]">
+        <p className="mt-4 text-[0.98rem] leading-7 text-[var(--muted)] md:mt-5 md:text-base md:leading-8">
           Tell the app what you want to study, what your family can realistically
           carry, and what matters most. We will turn that into a first shortlist
           you can actually discuss.
         </p>
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="mt-6 grid gap-3 md:mt-8 md:gap-4 md:grid-cols-2 xl:grid-cols-5">
         <label className="space-y-2">
           <span className="text-sm font-semibold text-[var(--ink-soft)]">
             Study level
@@ -166,48 +166,65 @@ export function StudyPathFinder({ destinations }: StudyPathFinderProps) {
         </label>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2 md:mt-5">
         <span className="chip">{level}</span>
         <span className="chip">{selectedTrack.shortLabel}</span>
         {activeSubject ? <span className="chip">{activeSubject}</span> : null}
         <span className="chip">{selectedPriority.label}</span>
       </div>
 
-      <div className="mt-6 grid gap-4 xl:grid-cols-3">
-        {shortlist.map(({ destination, insight, fitsBudget, withinBudget }) => (
+      <div className="mt-6 grid gap-3 md:mt-8 md:gap-4">
+        {shortlist.map(({ destination, insight, fitsBudget, withinBudget }, index) => (
           <article
             key={destination.slug}
-            className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--surface-strong)] p-5"
+            className="leaderboard-row rounded-[1.35rem] p-4 sm:p-5 md:rounded-[1.7rem] md:p-6"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="chip">{insight.fitBand}</span>
-              <span className="text-sm font-semibold text-[var(--muted)]">
+            <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-start lg:justify-between">
+              <div className="flex items-start gap-3 sm:gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] text-sm font-semibold text-[var(--brand)] sm:h-11 sm:w-11">
+                  #{index + 1}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="display-copy text-[1.7rem] font-semibold leading-[1.08] sm:text-2xl">
+                      {destination.name}
+                    </h3>
+                    <span className="chip">{insight.fitBand}</span>
+                  </div>
+                  <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--foreground)] sm:mt-3 sm:leading-8">
+                    {insight.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-[1.1rem] border border-[var(--line)] bg-[rgba(255,255,255,0.72)] px-4 py-3 text-sm font-semibold text-[var(--muted)] sm:self-start lg:min-w-[220px]">
                 {withinBudget
                   ? "Inside budget"
                   : fitsBudget
                     ? "Needs careful planning"
                     : "Budget stretch"}
-              </span>
+              </div>
             </div>
-            <h3 className="display-copy mt-4 text-2xl font-semibold">
-              {destination.name}
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-              {insight.summary}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              Best subject lanes: {insight.topSubjects.join(", ")}
-            </p>
-            <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
-              {insight.decisionReasons.slice(0, 2).map((reason) => (
-                <p key={reason}>- {reason}</p>
-              ))}
+
+            <div className="mt-4 grid gap-3 xl:mt-5 xl:gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+              <div className="rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.7)] px-4 py-4 text-sm leading-8 text-[var(--foreground)]">
+                {insight.decisionReasons.slice(0, 2).map((reason) => (
+                  <p key={reason}>- {reason}</p>
+                ))}
+              </div>
+
+              <div className="space-y-3">
+                <div className="rounded-[1.2rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
+                  BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
+                  {destination.annualCostBDT.annualHigh.toLocaleString()} per year
+                </div>
+                <p className="text-sm leading-7 text-[var(--muted)]">
+                  Best subject lanes: {insight.topSubjects.join(", ")}
+                </p>
+              </div>
             </div>
-            <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
-              BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-              {destination.annualCostBDT.annualHigh.toLocaleString()} per year
-            </div>
-            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+
+            <p className="mt-4 max-w-4xl text-sm leading-7 text-[var(--muted)] sm:mt-5 sm:leading-8">
               {withinBudget
                 ? "This one stays inside the selected budget lens."
                 : fitsBudget
@@ -218,14 +235,14 @@ export function StudyPathFinder({ destinations }: StudyPathFinderProps) {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-5">
-        <p className="max-w-2xl text-sm leading-7 text-[var(--muted)]">
+      <div className="mt-6 flex flex-col gap-4 border-t border-[var(--line)] pt-5 sm:mt-8 sm:pt-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+        <p className="max-w-2xl text-sm leading-8 text-[var(--muted)]">
           These are first-look countries, not the final answer. The next screen
           should help you understand why they surfaced, what the family risk is,
           and which universities are worth opening first.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href={shortlistHref} className="cta-primary cta-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href={shortlistHref} className="cta-primary cta-sm w-full sm:w-auto">
             Build my shortlist
           </Link>
           <Link
@@ -233,7 +250,7 @@ export function StudyPathFinder({ destinations }: StudyPathFinderProps) {
               pathname: "/destinations",
               query: { level, track, priority, budget, subject: activeSubject },
             }}
-            className="cta-secondary cta-sm"
+            className="cta-secondary cta-sm w-full sm:w-auto"
           >
             Browse all countries
           </Link>

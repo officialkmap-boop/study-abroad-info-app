@@ -30,19 +30,19 @@ export default async function UniversitiesPage({
 
   return (
     <MotionReveal>
-      <section className="page-shell py-12 md:py-16">
+      <section className="page-shell py-14 md:py-18">
         <div className="max-w-4xl" data-motion-item data-motion-accent>
           <span className="section-label">Universities</span>
-          <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
+          <h1 className="display-copy mt-6 max-w-4xl text-4xl font-semibold leading-[1.06] md:text-[3.8rem]">
             Compare universities across countries without losing the subject lens.
           </h1>
-          <p className="hero-subcopy mt-5">
+          <p className="hero-subcopy mt-6">
             This page is built for the moment when the student already knows the
             subject lane and now needs to ask a harder question: which university
             options still look sensible after cost, work, and family pressure are
             placed on the table together?
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-7 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
             <span className="chip">Cross-country comparison</span>
             <span className="chip">
@@ -54,7 +54,7 @@ export default async function UniversitiesPage({
           </div>
         </div>
 
-        <div className="mt-10" data-motion-item>
+        <div className="mt-12" data-motion-item>
           <UniversityBrowser universities={universities} track={track} />
         </div>
       </section>

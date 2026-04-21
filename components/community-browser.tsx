@@ -115,9 +115,9 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="chip">{filtered.length} post matches</span>
-          <span className="chip">{promotedCount} promoted into evidence</span>
-          <span className="chip">Public read, structured posting</span>
+          <span className="chip">{filtered.length} evidence notes</span>
+          <span className="chip">{promotedCount} promoted into destination evidence</span>
+          <span className="chip">Curated, read-only launch layer</span>
         </div>
       </section>
 
@@ -153,7 +153,7 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
 
           {filtered.length === 0 ? (
             <div className="reading-panel rounded-[2rem] p-6 text-[var(--muted)]">
-              No community posts match the current filters.
+              No evidence notes match the current filters.
             </div>
           ) : null}
         </div>
@@ -172,7 +172,7 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
 
           <section className="reading-panel rounded-[2rem] p-6">
             <h2 className="display-copy text-2xl font-semibold">
-              Posting model
+              Evidence types
             </h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {postTypes

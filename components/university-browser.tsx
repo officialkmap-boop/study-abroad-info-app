@@ -157,8 +157,8 @@ export function UniversityBrowser({
   };
 
   return (
-    <div className="space-y-6">
-      <section className="reading-panel rounded-[2rem] p-5 md:p-6">
+    <div className="space-y-8">
+      <section className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-7">
         <div
           className={`grid gap-4 ${
             showDestinationFilter
@@ -230,7 +230,7 @@ export function UniversityBrowser({
           ) : null}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2 md:mt-5">
           <span className="chip">{filtered.length} university options</span>
           <span className="chip">{trackReadySlugs.size} officially backed for {selectedTrack.shortLabel.toLowerCase()}</span>
           <span className="chip">{trackReadyDestinations.size} countries already have subject-proof</span>
@@ -239,13 +239,13 @@ export function UniversityBrowser({
           <span className="chip">Official subject-backed options rise first</span>
           <span className="chip">{savedSlugs.length} saved for family review</span>
           {savedSlugs.length ? (
-            <Link href="/shortlist" className="cta-secondary cta-sm">
+            <Link href="/shortlist" className="cta-secondary cta-sm w-full sm:w-auto">
               Open saved shortlist
             </Link>
           ) : null}
         </div>
 
-        <div className="mt-4 rounded-[1.4rem] border border-[var(--line)] bg-white/85 p-4 text-sm leading-7 text-[var(--muted)]">
+        <div className="mt-4 rounded-[1.25rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4 text-sm leading-7 text-[var(--muted)] md:mt-5 md:rounded-[1.5rem] md:p-5 md:leading-8">
           <strong className="font-semibold text-[var(--foreground)]">
             What this proof filter means:
           </strong>{" "}
@@ -256,15 +256,15 @@ export function UniversityBrowser({
       </section>
 
       {compareItems.length >= 2 ? (
-        <section className="reading-panel rounded-[2rem] p-5 md:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-7">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div>
               <span className="section-label">Compare universities</span>
-              <h2 className="display-copy mt-4 text-3xl font-semibold">
+              <h2 className="display-copy mt-5 text-3xl font-semibold leading-[1.1]">
                 Put the serious options on one screen before you decide
               </h2>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 href={{
                   pathname: "/compare/universities",
@@ -273,25 +273,25 @@ export function UniversityBrowser({
                     slugs: selectedSlugs.join(","),
                   },
                 }}
-                className="cta-primary cta-sm"
+                className="cta-primary cta-sm w-full sm:w-auto"
               >
                 Open compare page
               </Link>
               <button
                 type="button"
                 onClick={() => setSelectedSlugs([])}
-                className="cta-secondary cta-sm"
+                className="cta-secondary cta-sm w-full sm:w-auto"
               >
                 Clear compare
               </button>
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 lg:mt-7 lg:gap-5 lg:grid-cols-3">
             {compareItems.map((university) => (
               <article
                 key={university.slug}
-                className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5"
+                className="leaderboard-row rounded-[1.25rem] p-4 sm:p-5 md:rounded-[1.5rem]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="display-copy text-2xl font-semibold">
@@ -302,8 +302,8 @@ export function UniversityBrowser({
                 <p className="mt-2 text-sm text-[var(--muted)]">
                   {university.destinationName} - {university.city}
                 </p>
-                <p className="mt-4 text-sm leading-7">{university.totalCostLabel}</p>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                <p className="mt-4 text-sm leading-8">{university.totalCostLabel}</p>
+                <p className="mt-3 text-sm leading-8 text-[var(--muted)]">
                   {university.outcomeLens}
                 </p>
               </article>
@@ -312,8 +312,8 @@ export function UniversityBrowser({
         </section>
       ) : null}
 
-      <div className="grid gap-4 xl:grid-cols-2">
-        {filtered.map((university) => {
+      <div className="grid gap-4 md:gap-5 xl:grid-cols-2">
+        {filtered.map((university, index) => {
           const trackInsight = getUniversityTrackOfficialInsight(
             university.name,
             selectedTrack.slug,
@@ -322,67 +322,121 @@ export function UniversityBrowser({
           return (
             <article
               key={university.slug}
-              className="reading-panel rounded-[1.9rem] p-6"
+              className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[1.95rem] md:p-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="display-copy text-2xl font-semibold">
-                    {university.name}
-                  </h2>
-                  <p className="text-sm text-[var(--muted)]">
-                    {university.city} - {university.band}
-                  </p>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1.2rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] text-sm font-semibold text-[var(--brand)]">
+                    #{index + 1}
+                  </div>
+                  <div>
+                    <p className="kicker-stat">Current shortlist rank</p>
+                    <h2 className="display-copy text-[1.7rem] font-semibold leading-[1.08] sm:text-2xl">
+                      {university.name}
+                    </h2>
+                    <p className="text-sm text-[var(--muted)]">
+                      {university.city} - {university.destinationName} - {university.band}
+                    </p>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="chip">{university.institutionType}</span>
-                  <span className="chip">
-                    {university.internationalStudentSignal}
-                  </span>
-                  {trackInsight ? (
-                    <span className="chip">
-                      Official {selectedTrack.shortLabel} signal
-                    </span>
+                  <span className="chip">{university.rankingSnapshotLabel}</span>
+                  {university.rankingFallbackLabel ? (
+                    <span className="chip">{university.rankingFallbackLabel}</span>
                   ) : null}
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-7">{university.verdict}</p>
-              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                {university.rankingLabel}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                Strongest for: {university.strongestSubjects.join(", ")}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                {university.totalCostLabel}
-              </p>
+              <div className="mt-5 grid gap-4 xl:mt-6 xl:gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+                <div>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="chip">{university.institutionType}</span>
+                    <span className="chip">
+                      {university.internationalStudentSignal}
+                    </span>
+                    {trackInsight ? (
+                      <span className="chip">
+                        Official {selectedTrack.shortLabel} signal
+                      </span>
+                    ) : null}
+                  </div>
 
-              {trackInsight ? (
-                <div className="mt-4 rounded-[1.35rem] border border-[var(--line)] bg-white/90 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                    Why this looks strong for{" "}
-                    {selectedTrack.shortLabel.toLowerCase()}
+                  <p className="mt-4 text-sm leading-8">{university.verdict}</p>
+                  <div className="mt-4 rounded-[1.3rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
+                      Ranking board
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {university.rankingBadges.slice(0, 3).map((badge) => (
+                        <span key={badge} className="chip">
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-sm leading-8">
+                      {university.rankingBenchmarkHeadline}
+                    </p>
+                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
+                      {university.rankingSourceLine}
+                    </p>
+                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
+                      {university.rankingLabel}
+                    </p>
+                  </div>
+
+                  <p className="mt-5 text-sm leading-8 text-[var(--muted)]">
+                    Strongest for: {university.strongestSubjects.join(", ")}
                   </p>
-                  <p className="mt-2 text-sm leading-7">
-                    {trackInsight.summary}
+                  <p className="mt-3 text-sm leading-8 text-[var(--muted)]">
+                    {university.totalCostLabel}
                   </p>
                 </div>
-              ) : (
-                <div className="mt-4 rounded-[1.35rem] border border-dashed border-[var(--line)] bg-white/65 p-4 text-sm leading-7 text-[var(--muted)]">
-                  This option is still in the mix for cost, brand, or country
-                  logic, but it does not yet have a university-level official{" "}
-                  {selectedTrack.shortLabel.toLowerCase()} signal in the current
-                  research layer.
-                </div>
-              )}
 
-              <div className="mt-5 flex flex-wrap gap-3">
+                <div className="space-y-4">
+                  <div className="rounded-[1.3rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                      Location and city reality
+                    </p>
+                    <p className="mt-2 text-sm leading-8">{university.locationLine}</p>
+                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
+                      {university.weatherSummary}
+                    </p>
+                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
+                      {university.cityKnownFor}
+                    </p>
+                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
+                      {university.cityWorkMarket}
+                    </p>
+                  </div>
+
+                  {trackInsight ? (
+                    <div className="rounded-[1.35rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--brand)]">
+                        Why this looks strong for{" "}
+                        {selectedTrack.shortLabel.toLowerCase()}
+                      </p>
+                      <p className="mt-2 text-sm leading-8">
+                        {trackInsight.summary}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="rounded-[1.35rem] border border-dashed border-[var(--line)] bg-[rgba(255,255,255,0.68)] p-4 text-sm leading-8 text-[var(--muted)]">
+                      This option is still in the mix for cost, brand, or country
+                      logic, but it does not yet have a university-level official{" "}
+                      {selectedTrack.shortLabel.toLowerCase()} signal in the current
+                      research layer.
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href={{
                     pathname: `/universities/${university.slug}`,
                     query: { track },
                   }}
-                  className="cta-primary cta-sm"
+                  className="cta-primary cta-sm w-full sm:w-auto"
                 >
                   Open university page
                 </Link>
@@ -391,14 +445,14 @@ export function UniversityBrowser({
                     pathname: `/destinations/${university.destinationSlug}`,
                     query: { track },
                   }}
-                  className="cta-secondary cta-sm"
+                  className="cta-secondary cta-sm w-full sm:w-auto"
                 >
                   Open country page
                 </Link>
                 <button
                   type="button"
                   onClick={() => toggleCompare(university.slug)}
-                  className="cta-secondary cta-sm"
+                  className="cta-secondary cta-sm w-full sm:w-auto"
                 >
                   {selectedSlugs.includes(university.slug)
                     ? "Remove from compare"

@@ -10,7 +10,7 @@ export default function ContentPolicyPage() {
         <div className="mt-6 space-y-5 text-[var(--muted)]">
           <p className="leading-8">
             Official facts, scholarship details, and process rules should be
-            source-backed. Community evidence may describe lived experience, but
+            source-backed. Student evidence may describe lived experience, but
             it should never be presented as an official rule without
             verification.
           </p>
@@ -19,7 +19,7 @@ export default function ContentPolicyPage() {
             unsupported allegations, and copied content that cannot be verified.
           </p>
           <p className="leading-8">
-            Consultancy complaints need usable detail to remain visible.
+            Complaints or correction requests need usable detail to remain visible.
             Destination pages may show reviewed evidence only after moderation
             and freshness checks.
           </p>

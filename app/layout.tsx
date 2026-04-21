@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Sora } from "next/font/google";
+import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const display = Sora({
+const display = Inter({
   variable: "--font-display",
   subsets: ["latin"],
 });
 
-const body = Hind_Siliguri({
+const body = Inter({
   variable: "--font-body",
-  subsets: ["latin", "bengali"],
+  subsets: ["latin"],
+});
+
+const bengali = Noto_Sans_Bengali({
+  variable: "--font-bengali",
+  subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
 });
 
@@ -21,28 +26,27 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nexa Abroad",
-    template: "%s | Nexa Abroad",
+    default: "StudyJatra",
+    template: "%s | StudyJatra",
   },
   description:
     "A Bangladesh-first platform that helps students compare subjects, countries, universities, costs, work rules, and realistic next steps.",
   keywords: [
     "study abroad from Bangladesh",
     "Bangladesh scholarship search",
-    "study abroad consultancies Bangladesh",
     "Germany Canada UK Sweden Japan Korea China study guide",
   ],
   openGraph: {
-    title: "Nexa Abroad",
+    title: "StudyJatra",
     description:
-      "Compare subjects, destinations, scholarships, costs, consultancy profiles, and grounded student evidence in one Bangladesh-first research platform.",
+      "Compare subjects, destinations, scholarships, costs, and grounded student evidence in one Bangladesh-first research platform.",
     url: siteUrl,
-    siteName: "Nexa Abroad",
+    siteName: "StudyJatra",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nexa Abroad",
+    title: "StudyJatra",
     description:
       "A Bangladesh-first platform for subject-first study planning, scholarships, and grounded source-backed decisions.",
   },
@@ -56,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${bengali.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full">
         <div className="relative flex min-h-full flex-col">

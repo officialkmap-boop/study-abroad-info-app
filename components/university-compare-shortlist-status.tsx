@@ -7,6 +7,7 @@ import {
   UNIVERSITY_SHORTLIST_KEY,
   universityShortlistStatusOptions,
 } from "@/lib/university-shortlist";
+import { syncUniversityShortlist } from "@/lib/shortlist-sync";
 
 type UniversityCompareShortlistStatusProps = {
   mode?: "summary" | "card";
@@ -33,6 +34,17 @@ export function UniversityCompareShortlistStatus({
     };
 
     sync();
+    void (async () => {
+      const result = await syncUniversityShortlist(readEntries());
+      if (result.authenticated && result.synced) {
+        window.localStorage.setItem(
+          UNIVERSITY_SHORTLIST_KEY,
+          JSON.stringify(result.entries),
+        );
+        window.dispatchEvent(new Event(UNIVERSITY_SHORTLIST_EVENT));
+        setEntries(result.entries);
+      }
+    })();
     window.addEventListener(UNIVERSITY_SHORTLIST_EVENT, sync);
     window.addEventListener("storage", sync);
 

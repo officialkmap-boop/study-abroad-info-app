@@ -17,7 +17,7 @@ export default function SourcesAndMethodPage() {
           <div data-motion-item data-motion-accent>
             <span className="section-label">Sources & method</span>
             <h1 className="display-copy mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              How Nexa Abroad handles facts, freshness, and community evidence.
+              How StudyJatra handles facts, freshness, and community evidence.
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
               Students should know where each decision-supporting detail comes from,

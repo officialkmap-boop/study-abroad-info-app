@@ -7,6 +7,7 @@ import {
   COUNTRY_SHORTLIST_KEY,
   parseCountryShortlistEntries,
 } from "@/lib/country-shortlist";
+import { syncCountryShortlist } from "@/lib/shortlist-sync";
 
 type CountryCompareShortlistStatusProps = {
   mode?: "summary" | "card";
@@ -33,6 +34,14 @@ export function CountryCompareShortlistStatus({
     };
 
     sync();
+    void (async () => {
+      const result = await syncCountryShortlist(readEntries());
+      if (result.authenticated && result.synced) {
+        window.localStorage.setItem(COUNTRY_SHORTLIST_KEY, JSON.stringify(result.entries));
+        window.dispatchEvent(new Event(COUNTRY_SHORTLIST_EVENT));
+        setEntries(result.entries);
+      }
+    })();
     window.addEventListener(COUNTRY_SHORTLIST_EVENT, sync);
     window.addEventListener("storage", sync);
 

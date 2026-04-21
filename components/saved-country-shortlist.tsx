@@ -18,6 +18,7 @@ import {
   type CountryShortlistStatus,
   updateCountryShortlistStatus,
 } from "@/lib/country-shortlist";
+import { syncCountryShortlist } from "@/lib/shortlist-sync";
 import type { DestinationProfile } from "@/lib/site-data";
 
 type SavedCountryShortlistProps = {
@@ -33,6 +34,11 @@ function readSavedEntries() {
   return parseCountryShortlistEntries(
     window.localStorage.getItem(COUNTRY_SHORTLIST_KEY),
   );
+}
+
+function writeEntries(entries: ReturnType<typeof readSavedEntries>) {
+  window.localStorage.setItem(COUNTRY_SHORTLIST_KEY, JSON.stringify(entries));
+  window.dispatchEvent(new Event(COUNTRY_SHORTLIST_EVENT));
 }
 
 export function SavedCountryShortlist({
@@ -51,6 +57,13 @@ export function SavedCountryShortlist({
     };
 
     sync();
+    void (async () => {
+      const result = await syncCountryShortlist(readSavedEntries());
+      if (result.authenticated && result.synced) {
+        writeEntries(result.entries);
+        setSavedEntries(result.entries);
+      }
+    })();
     window.addEventListener(COUNTRY_SHORTLIST_EVENT, sync);
     window.addEventListener("storage", sync);
 
@@ -60,11 +73,16 @@ export function SavedCountryShortlist({
     };
   }, []);
 
-  const updateStatus = (slug: string, status: CountryShortlistStatus) => {
+  const updateStatus = async (slug: string, status: CountryShortlistStatus) => {
     const next = updateCountryShortlistStatus(savedEntries, slug, status);
-    window.localStorage.setItem(COUNTRY_SHORTLIST_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(COUNTRY_SHORTLIST_EVENT));
+    writeEntries(next);
     setSavedEntries(next);
+
+    const result = await syncCountryShortlist(next);
+    if (result.authenticated && result.synced) {
+      writeEntries(result.entries);
+      setSavedEntries(result.entries);
+    }
   };
 
   const savedDestinations = savedEntries
@@ -143,7 +161,13 @@ export function SavedCountryShortlist({
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
         {savedDestinations.map(({ destination, entry }) => {
-          const insight = getCountryTrackInsight(destination, track, priority);
+          const insight = getCountryTrackInsight(
+            destination,
+            track,
+            priority,
+            level,
+            subject,
+          );
           const family = getFamilySummary(destination, track);
           const selectedStatus =
             countryShortlistStatusOptions.find((option) => option.value === entry.status) ??

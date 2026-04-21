@@ -31,15 +31,19 @@ export default function ReportPage() {
           <div data-motion-item data-motion-accent>
             <span className="section-label">Report</span>
             <h1 className="display-copy mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              Report an issue with a fact, post, or consultancy profile.
+              Report an issue with a fact, source note, or evidence summary.
             </h1>
             <p className="mt-4 text-lg leading-8 text-[var(--muted)]">
               Use this form when something looks outdated, incorrect, misleading, or
-              unsafe. Reports help improve the review queue.
+              unsafe. Reports help us identify what needs another review pass.
             </p>
           </div>
 
           <div data-motion-item className="reading-panel mt-8 rounded-[2rem] p-6">
+            <p className="mb-4 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--muted)]">
+              Reports are still in preview on this deployment. You can flag issues
+              here, but the persistent moderation inbox is not live yet.
+            </p>
             <label className="block space-y-2">
               <span className="text-sm font-semibold text-[var(--muted)]">
                 Reason

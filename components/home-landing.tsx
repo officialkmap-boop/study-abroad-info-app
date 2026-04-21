@@ -9,7 +9,6 @@ import { StudyPathFinder } from "@/components/study-path-finder";
 import { getTopTracks } from "@/lib/decision-data";
 import type {
   CommunityPost,
-  ConsultancyProfile,
   DestinationProfile,
   ScholarshipListing,
 } from "@/lib/site-data";
@@ -20,14 +19,12 @@ type HomeLandingProps = {
   destinations: DestinationProfile[];
   scholarships: ScholarshipListing[];
   communityPosts: CommunityPost[];
-  consultancyProfiles: ConsultancyProfile[];
 };
 
 export function HomeLanding({
   destinations,
   scholarships,
   communityPosts,
-  consultancyProfiles,
 }: HomeLandingProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const universityCount = destinations.reduce(
@@ -98,22 +95,26 @@ export function HomeLanding({
     <section ref={containerRef} className="relative overflow-hidden">
       <div
         data-ambient-orb="left"
-        className="signal-orb left-[-6rem] top-[6rem] bg-[rgba(23,89,74,0.34)]"
+        className="signal-orb left-[-6rem] top-[6rem] bg-[rgba(183,101,40,0.18)]"
       />
       <div
         data-ambient-orb="right"
-        className="signal-orb right-[-4rem] top-[14rem] bg-[rgba(200,138,40,0.18)]"
+        className="signal-orb right-[-4rem] top-[14rem] bg-[rgba(197,139,79,0.14)]"
       />
       <div className="grid-fade" />
 
-      <div className="page-shell py-12 md:py-16">
-        <section className="reading-panel relative overflow-hidden rounded-[2.5rem] px-6 py-8 md:px-10 md:py-12">
-          <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
-            <div>
+      <div className="page-shell py-8 md:py-20">
+        <section className="signal-panel relative overflow-hidden rounded-[2rem] px-4 py-6 sm:px-5 sm:py-7 md:rounded-[2.75rem] md:px-12 md:py-14">
+          <div className="grid gap-7 md:gap-10 xl:grid-cols-[0.84fr_1.16fr] xl:items-start xl:gap-12">
+            <div className="reading-measure-wide">
               <div data-hero-badge className="section-label">
                 Built for Bangladeshi students and the families funding the decision
               </div>
-              <h1 className="display-copy mt-6 text-balance text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl">
+              <h1 className="display-copy mt-5 max-w-[12ch] text-balance text-[clamp(2.45rem,9.5vw,5rem)] font-semibold leading-[0.98] sm:mt-7">
+                <span className="sr-only">
+                  Start with your subject, your budget, and what happens after graduation.
+                </span>
+                <span aria-hidden="true">
                 <span data-hero-word className="inline-block">
                   Start
                 </span>{" "}
@@ -130,15 +131,16 @@ export function HomeLanding({
                 <span data-hero-word className="inline-block text-[var(--brand)]">
                   and what happens after graduation.
                 </span>
+                </span>
               </h1>
-              <p data-hero-copy className="hero-subcopy mt-6">
-                Nexa Abroad helps you choose a study path without guessing from
+              <p data-hero-copy className="hero-subcopy mt-4 sm:mt-6">
+                StudyJatra helps you choose a study path without guessing from
                 rankings alone. Pick a subject lane, compare countries honestly,
                 inspect the universities that actually fit, and pressure-test the
                 full money story before you invest more time or hope.
               </p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
                 {[
                   [`${destinations.length}`, "country scorecards live"],
                   [`${universityCount}`, "universities in the decision set"],
@@ -148,10 +150,11 @@ export function HomeLanding({
                   <article
                     key={label}
                     data-hero-stat
-                    className="glass-panel rounded-[1.75rem] p-5"
+                    className="signal-metric rounded-[1.35rem] p-4 sm:rounded-[1.75rem] sm:p-5"
                   >
-                    <p className="display-copy text-4xl font-semibold">{value}</p>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                    <p className="kicker-stat">Live signal</p>
+                    <p className="display-copy mt-2 text-[2rem] font-semibold sm:mt-3 sm:text-4xl">{value}</p>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3 sm:leading-7">
                       {label}
                     </p>
                   </article>
@@ -159,13 +162,13 @@ export function HomeLanding({
               </div>
             </div>
 
-            <div data-hero-stat>
+            <div data-hero-stat className="min-w-0">
               <StudyPathFinder destinations={destinations} />
             </div>
           </div>
         </section>
 
-        <section className="mt-10 grid gap-5 md:grid-cols-3">
+        <section className="mt-10 grid gap-4 md:mt-14 md:gap-6 md:grid-cols-3">
           {[
             {
               title: "Start from your real path",
@@ -177,27 +180,29 @@ export function HomeLanding({
             },
             {
               title: "Use sources without drowning in them",
-              text: "Official rules, student evidence, and consultancy checks should support the decision in separate lanes. That keeps the product useful instead of noisy.",
+              text: "Official rules, curated student evidence, and clear ranking or cost signals should sit in separate lanes. That keeps the product useful instead of noisy.",
             },
           ].map((item) => (
             <article
               key={item.title}
               data-reveal
-              className="reading-panel rounded-[2rem] p-6"
+              className="leaderboard-row rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
             >
-              <h2 className="display-copy text-2xl font-semibold">{item.title}</h2>
-              <p className="mt-3 leading-7 text-[var(--muted)]">{item.text}</p>
+              <h2 className="display-copy text-[1.45rem] font-semibold leading-[1.15] md:text-[1.65rem]">
+                {item.title}
+              </h2>
+              <p className="mt-3 leading-7 text-[var(--muted)] md:mt-4 md:leading-8">{item.text}</p>
             </article>
           ))}
         </section>
 
-        <section className="mt-16 grid gap-5 lg:grid-cols-[0.6fr_0.4fr]">
-          <article className="reading-panel rounded-[2rem] p-6 md:p-8" data-reveal>
+        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6 lg:grid-cols-[0.6fr_0.4fr]">
+          <article className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8" data-reveal>
             <span className="section-label">How to use it</span>
-            <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
+            <h2 className="display-copy mt-5 max-w-3xl text-4xl font-semibold leading-[1.08]">
               One clear path, not a dozen disconnected tabs
             </h2>
-            <div className="mt-6 space-y-4">
+            <div className="mt-5 space-y-3 md:mt-7 md:space-y-4">
               {[
                 "Pick your study level, subject lane, and budget before you read anything long.",
                 "Get a shortlist of countries with a reason for each one, not a wall of random options.",
@@ -211,40 +216,40 @@ export function HomeLanding({
             </div>
           </article>
 
-          <article className="reading-panel rounded-[2rem] p-6 md:p-8" data-reveal>
+          <article className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8" data-reveal>
             <span className="section-label">What this should save you from</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
-              You should not need to restart the whole search after every click
+            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
+              You should not need to restart the search after every click
             </h2>
-            <p className="mt-4 leading-7 text-[var(--muted)]">
+            <p className="mt-5 reading-measure leading-8 text-[var(--muted)]">
               The point is not endless browsing. The point is a smaller, stronger
               set of decisions: which country fits, which universities deserve the
               attention, and where the family should be careful before committing.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/shortlist" className="cta-primary cta-sm">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
+              <Link href="/shortlist" className="cta-primary cta-sm w-full sm:w-auto">
                 Build my shortlist
               </Link>
-              <Link href="/sources-and-method" className="cta-secondary cta-sm">
+              <Link href="/sources-and-method" className="cta-secondary cta-sm w-full sm:w-auto">
                 See sources and method
               </Link>
             </div>
           </article>
         </section>
 
-        <section className="mt-16">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <section className="mt-12 md:mt-20">
+          <div className="mb-5 flex flex-col items-start gap-4 md:mb-6 md:flex-row md:flex-wrap md:items-end md:justify-between">
             <div>
               <span className="section-label">Country scorecards</span>
-              <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
+              <h2 className="display-copy mt-5 max-w-3xl text-4xl font-semibold leading-[1.08]">
                 Country pages that answer the questions families actually ask
               </h2>
             </div>
-            <Link href="/destinations" className="cta-secondary cta-sm">
+            <Link href="/destinations" className="cta-secondary cta-sm w-full sm:w-auto">
               See the full destination shortlist
             </Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3">
             {destinations.slice(0, 6).map((destination) => (
               <Link
                 key={destination.slug}
@@ -253,7 +258,7 @@ export function HomeLanding({
                   query: { track: getTopTracks(destination.slug)[0]?.slug },
                 }}
                 data-reveal
-                className="reading-panel panel-link rounded-[2rem] p-6"
+                className="leaderboard-row panel-link rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="chip">{destination.region}</span>
@@ -261,10 +266,10 @@ export function HomeLanding({
                     Verified {destination.lastVerifiedAt}
                   </span>
                 </div>
-                <h3 className="display-copy mt-4 text-3xl font-semibold">
+                <h3 className="display-copy mt-5 text-3xl font-semibold leading-[1.12]">
                   {destination.name}
                 </h3>
-                <p className="mt-3 text-base leading-7 text-[var(--muted)]">
+                <p className="mt-4 text-base leading-8 text-[var(--muted)]">
                   {destination.overview}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -274,7 +279,7 @@ export function HomeLanding({
                     </span>
                   ))}
                 </div>
-                <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
                   Subject fit, budget pressure, legal work reality, and what the
                   student can reasonably do after graduation sit on one page.
                 </p>
@@ -283,13 +288,13 @@ export function HomeLanding({
           </div>
         </section>
 
-        <section className="mt-16 grid gap-5 lg:grid-cols-[0.58fr_0.42fr]">
-          <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
+        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6 lg:grid-cols-[0.58fr_0.42fr]">
+          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
             <span className="section-label">Scholarships</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
+            <h2 className="display-copy mt-5 max-w-2xl text-3xl font-semibold leading-[1.12]">
               Scholarships matter when they change the decision, not when they only look good on a brochure.
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            <p className="mt-5 reading-measure text-sm leading-8 text-[var(--muted)]">
               We surface the routes that are actually worth checking first, so
               students do not waste time on every shiny scholarship headline.
             </p>
@@ -297,7 +302,7 @@ export function HomeLanding({
               {scholarships.slice(0, 5).map((scholarship) => (
                 <div
                   key={scholarship.slug}
-                  className="rounded-[1.4rem] border border-[var(--line)] bg-white px-4 py-4"
+                  className="leaderboard-row rounded-[1.4rem] px-4 py-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold">{scholarship.name}</p>
@@ -311,12 +316,12 @@ export function HomeLanding({
             </div>
           </article>
 
-          <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
+          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
             <span className="section-label">Student evidence</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
+            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
               What students say once the brochure story ends
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            <p className="mt-5 reading-measure text-sm leading-8 text-[var(--muted)]">
               These are the field notes that help with housing, budgeting, and
               expectation-setting, not random panic threads.
             </p>
@@ -325,7 +330,7 @@ export function HomeLanding({
                 <Link
                   key={post.id}
                   href={`/community/${post.slug}`}
-                  className="block rounded-[1.4rem] border border-[var(--line)] bg-white px-4 py-4"
+                  className="leaderboard-row block rounded-[1.4rem] px-4 py-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold">{post.title}</p>
@@ -340,53 +345,24 @@ export function HomeLanding({
           </article>
         </section>
 
-        <section className="mt-16 grid gap-5 lg:grid-cols-[0.46fr_0.54fr]">
-          <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
-            <span className="section-label">Consultancy checks</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Check the public profile before you trust the sales call
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-              The goal is not to shame consultancies. It is to give students one
-              place to judge whether the service looks informed, transparent, and
-              worth the fee.
-            </p>
-            <div className="mt-6 space-y-4">
-              {consultancyProfiles.slice(0, 3).map((consultancy) => (
-                <Link
-                  key={consultancy.slug}
-                  href={`/consultancies/${consultancy.slug}`}
-                  className="block rounded-[1.4rem] border border-[var(--line)] bg-white px-4 py-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold">{consultancy.name}</p>
-                    <span className="chip">{consultancy.verificationStatus}</span>
-                  </div>
-                  <p className="mt-2 text-sm text-[var(--muted)]">
-                    {consultancy.city} - {consultancy.countriesServed.join(", ")}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </article>
-
-          <article data-reveal className="reading-panel rounded-[2rem] p-6 md:p-8">
+        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6">
+          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
             <span className="section-label">Advisor</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
+            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
               Ask a calmer question once you already have a shortlist
             </h2>
-            <p className="mt-4 leading-7 text-[var(--muted)]">
+            <p className="mt-5 reading-measure leading-8 text-[var(--muted)]">
               Use the advisor when you want help reducing the noise. It should
               help you compare options, spot the weak path early, and decide
               what to check next. It is support for the research workflow, not a
               replacement for source reading.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
               <span className="chip">Which countries fit my subject and budget?</span>
               <span className="chip">Compare Germany vs Sweden for engineering</span>
               <span className="chip">What should my family check next?</span>
             </div>
-            <Link href="/advisor" className="cta-primary mt-8">
+            <Link href="/advisor" className="cta-primary mt-7 w-full sm:mt-9 sm:w-auto">
               Open advisor
             </Link>
           </article>

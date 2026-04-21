@@ -1,6 +1,5 @@
 import { HomeLanding } from "@/components/home-landing";
 import {
-  consultancyProfiles,
   communityPosts,
   destinationProfiles,
   scholarshipListings,
@@ -9,7 +8,6 @@ import {
 export default function Home() {
   return (
     <HomeLanding
-      consultancyProfiles={consultancyProfiles}
       communityPosts={communityPosts}
       destinations={destinationProfiles}
       scholarships={scholarshipListings}

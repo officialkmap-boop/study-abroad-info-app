@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nexa Abroad",
-    short_name: "Nexa Abroad",
+    name: "StudyJatra",
+    short_name: "StudyJatra",
     description:
-      "Bangladesh-first destination research, scholarship discovery, cost planning, consultancy comparison, and source-backed student guidance.",
+      "Bangladesh-first destination research, scholarship discovery, cost planning, and source-backed student guidance.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f4ee",

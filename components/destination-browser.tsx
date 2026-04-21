@@ -24,6 +24,7 @@ type DestinationBrowserProps = {
   initialBudget?: number;
   initialLevel?: StudyLevel;
   initialPriority?: PrioritySlug;
+  initialSubject?: string;
   initialTrack?: StudyTrackSlug;
 };
 
@@ -40,6 +41,7 @@ export function DestinationBrowser({
   initialBudget = 0,
   initialLevel = "Masters",
   initialPriority = "affordability",
+  initialSubject = "",
   initialTrack = "business",
 }: DestinationBrowserProps) {
   const scopeRef = useRef<HTMLDivElement | null>(null);
@@ -47,11 +49,17 @@ export function DestinationBrowser({
   const [region, setRegion] = useState("All regions");
   const [budget, setBudget] = useState(initialBudget);
   const [track, setTrack] = useState<StudyTrackSlug>(initialTrack);
+  const [subject, setSubject] = useState(initialSubject);
   const [level, setLevel] = useState<StudyLevel>(initialLevel);
   const [priority, setPriority] = useState<PrioritySlug>(initialPriority);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
   const deferredQuery = useDeferredValue(query);
+  const activeTrack = useMemo(
+    () => studyTracks.find((option) => option.slug === track) ?? studyTracks[0],
+    [track],
+  );
+  const availableSubjects = activeTrack.subjectExamples;
 
   const regions = useMemo(
     () => ["All regions", ...new Set(destinations.map((item) => item.region))],
@@ -63,7 +71,13 @@ export function DestinationBrowser({
 
     return destinations
       .map((destination) => {
-        const insight = getCountryTrackInsight(destination, track, priority, level);
+        const insight = getCountryTrackInsight(
+          destination,
+          track,
+          priority,
+          level,
+          subject,
+        );
         const fitsBudget =
           budget === 0 || destination.annualCostBDT.annualLow <= budget;
         const withinBudget =
@@ -92,7 +106,7 @@ export function DestinationBrowser({
       })
       .filter((item) => item.visible)
       .sort((left, right) => right.score - left.score);
-  }, [budget, deferredQuery, destinations, level, priority, region, track]);
+  }, [budget, deferredQuery, destinations, level, priority, region, subject, track]);
 
   const compareItems = useMemo(
     () =>
@@ -122,7 +136,7 @@ export function DestinationBrowser({
     },
     {
       scope: scopeRef,
-      dependencies: [deferredQuery, region, budget, track, level, priority, selectedSlugs.join("|")],
+      dependencies: [deferredQuery, region, budget, track, subject, level, priority, selectedSlugs.join("|")],
       revertOnUpdate: true,
     },
   );
@@ -178,9 +192,16 @@ export function DestinationBrowser({
             </span>
             <select
               value={track}
-              onChange={(event) =>
-                setTrack(event.target.value as StudyTrackSlug)
-              }
+              onChange={(event) => {
+                const nextTrack = event.target.value as StudyTrackSlug;
+                const nextSubjects =
+                  studyTracks.find((option) => option.slug === nextTrack)
+                    ?.subjectExamples ?? [];
+                setTrack(nextTrack);
+                setSubject((current) =>
+                  nextSubjects.includes(current) ? current : "",
+                );
+              }}
               className="soft-field"
             >
               {studyTracks.map((option) => (
@@ -211,7 +232,25 @@ export function DestinationBrowser({
           </label>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-[0.9fr_0.9fr_0.7fr]">
+        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-[0.9fr_0.9fr_0.9fr_0.7fr]">
+          <label className="space-y-2">
+            <span className="text-sm font-semibold text-[var(--muted)]">
+              Exact subject
+            </span>
+            <select
+              value={subject}
+              onChange={(event) => setSubject(event.target.value)}
+              className="soft-field"
+            >
+              <option value="">Track-level ranking</option>
+              {availableSubjects.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--muted)]">
               Region
@@ -258,6 +297,7 @@ export function DestinationBrowser({
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="chip">{filtered.length} shortlist matches</span>
           <span className="chip">Select up to 3 to compare</span>
+          {subject ? <span className="chip">Exact subject: {subject}</span> : null}
           <span className="chip">Use country pages to review law, work, and outcome reality</span>
         </div>
       </section>
@@ -280,6 +320,7 @@ export function DestinationBrowser({
                     level,
                     priority,
                     slugs: selectedSlugs.join(","),
+                    ...(subject ? { subject } : {}),
                     track,
                   },
                 }}
@@ -422,7 +463,13 @@ export function DestinationBrowser({
                 <Link
                   href={{
                     pathname: `/destinations/${destination.slug}`,
-                    query: { track, level, priority, budget },
+                    query: {
+                      track,
+                      level,
+                      priority,
+                      ...(budget > 0 ? { budget } : {}),
+                      ...(subject ? { subject } : {}),
+                    },
                   }}
                   className="cta-primary cta-sm"
                 >

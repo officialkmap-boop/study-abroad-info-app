@@ -1,5 +1,6 @@
 import { DestinationBrowser } from "@/components/destination-browser";
 import {
+  getStudyTrack,
   normalizeLevel,
   normalizePriority,
   normalizeTrack,
@@ -18,6 +19,7 @@ type DestinationsPageProps = {
     budget?: string;
     level?: string;
     priority?: string;
+    subject?: string;
     track?: string;
   }>;
 };
@@ -27,6 +29,12 @@ export default async function DestinationsPage({
 }: DestinationsPageProps) {
   const resolvedSearchParams = await searchParams;
   const budget = Number(resolvedSearchParams?.budget ?? "0");
+  const normalizedTrack = normalizeTrack(resolvedSearchParams?.track);
+  const initialSubject = getStudyTrack(normalizedTrack).subjectExamples.includes(
+    resolvedSearchParams?.subject ?? "",
+  )
+    ? resolvedSearchParams?.subject
+    : undefined;
 
   return (
     <MotionReveal>
@@ -49,7 +57,8 @@ export default async function DestinationsPage({
             initialBudget={Number.isNaN(budget) ? 0 : budget}
             initialLevel={normalizeLevel(resolvedSearchParams?.level)}
             initialPriority={normalizePriority(resolvedSearchParams?.priority)}
-            initialTrack={normalizeTrack(resolvedSearchParams?.track)}
+            initialSubject={initialSubject}
+            initialTrack={normalizedTrack}
           />
         </div>
       </section>

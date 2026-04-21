@@ -199,7 +199,7 @@ export function ShortlistWorkspace({
   return (
     <div ref={scopeRef} className="space-y-10">
       <section
-        className="reading-panel rounded-[2.3rem] p-7 md:p-10"
+        className="signal-panel rounded-[1.7rem] p-4 sm:p-5 md:rounded-[2.3rem] md:p-10"
         data-shortlist-section
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -210,17 +210,17 @@ export function ShortlistWorkspace({
           {activeSubject ? <span className="chip">{activeSubject}</span> : null}
         </div>
 
-        <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
+        <h1 className="display-copy mt-4 text-[2.15rem] font-semibold tracking-tight leading-[1.02] md:mt-5 md:text-6xl">
           A shortlist that should help you decide, not just browse.
         </h1>
-        <p className="hero-subcopy mt-5">
+        <p className="hero-subcopy mt-4 md:mt-5">
           This is the main working surface. Edit the study profile here, see why
           countries surfaced, compare the serious options side by side, and move
           into university pages only where the money and outcome story still feel
           honest.
         </p>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-6 grid gap-3 md:mt-8 md:gap-4 md:grid-cols-2 xl:grid-cols-5">
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
               Study level
@@ -308,8 +308,8 @@ export function ShortlistWorkspace({
           </label>
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          <div className="editorial-note">
+        <div className="mt-6 grid gap-3 lg:mt-8 lg:gap-4 lg:grid-cols-3">
+          <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
               Why these countries surfaced
             </p>
@@ -318,7 +318,7 @@ export function ShortlistWorkspace({
               still makes sense, then apply your chosen priority lens.
             </p>
           </div>
-          <div className="editorial-note">
+          <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
               Current budget lens
             </p>
@@ -327,7 +327,7 @@ export function ShortlistWorkspace({
               treated as the whole decision.
             </p>
           </div>
-          <div className="editorial-note">
+          <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
               Exact subject note
             </p>
@@ -339,8 +339,8 @@ export function ShortlistWorkspace({
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/destinations" className="cta-secondary cta-sm">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-8">
+          <Link href="/destinations" className="cta-secondary cta-sm w-full sm:w-auto">
             Browse all countries
           </Link>
           <Link
@@ -348,7 +348,7 @@ export function ShortlistWorkspace({
               pathname: "/universities",
               query: { track },
             }}
-            className="cta-secondary cta-sm"
+            className="cta-secondary cta-sm w-full sm:w-auto"
           >
             Browse all universities
           </Link>
@@ -357,17 +357,17 @@ export function ShortlistWorkspace({
 
       {compareItems.length >= 2 ? (
         <section
-          className="reading-panel rounded-[2rem] p-6 md:p-8"
+          className="signal-panel rounded-[2rem] p-6 md:p-8"
           data-shortlist-section
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div>
               <span className="section-label">Country compare</span>
               <h2 className="display-copy mt-4 text-3xl font-semibold">
                 Put the serious country options on one screen
               </h2>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 href={{
                   pathname: "/compare/countries",
@@ -380,14 +380,14 @@ export function ShortlistWorkspace({
                     track,
                   },
                 }}
-                className="cta-primary cta-sm"
+                className="cta-primary cta-sm w-full sm:w-auto"
               >
                 Open compare page
               </Link>
               <button
                 type="button"
                 onClick={() => setSelectedSlugs([])}
-                className="cta-secondary cta-sm"
+                className="cta-secondary cta-sm w-full sm:w-auto"
               >
                 Clear compare
               </button>
@@ -398,7 +398,7 @@ export function ShortlistWorkspace({
             {compareItems.map(({ destination, insight, withinBudget, fitsBudget }) => (
               <article
                 key={destination.slug}
-                className="rounded-[1.7rem] border border-[var(--line)] bg-white p-5"
+                className="leaderboard-row rounded-[1.7rem] p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="display-copy text-2xl font-semibold">
@@ -423,7 +423,7 @@ export function ShortlistWorkspace({
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                   Best lanes: {insight.topSubjects.join(", ")}
                 </p>
-                <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
+                <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
                   {insight.decisionReasons.slice(0, 2).map((reason) => (
                     <p key={reason}>- {reason}</p>
                   ))}
@@ -459,7 +459,7 @@ export function ShortlistWorkspace({
           <span className="chip">{topDestinations.length} strong first-look countries</span>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2 xl:grid-cols-3">
           {shortlistTrackCoverage.map(
             ({
               destination,
@@ -472,7 +472,7 @@ export function ShortlistWorkspace({
             <article
               key={destination.slug}
               data-country-card
-              className="reading-panel rounded-[2rem] p-6"
+              className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="chip">{insight.fitBand}</span>
@@ -485,15 +485,15 @@ export function ShortlistWorkspace({
                 </span>
               </div>
 
-              <h3 className="display-copy mt-5 text-3xl font-semibold">
+              <h3 className="display-copy mt-4 text-[2rem] font-semibold sm:mt-5 sm:text-3xl">
                 {destination.name}
               </h3>
-              <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+              <p className="mt-2 text-sm leading-7 text-[var(--foreground)] sm:mt-3">
                 {insight.summary}
               </p>
 
               <div className="mt-4 grid gap-3">
-                <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                     First-year cost lens
                   </p>
@@ -502,7 +502,7 @@ export function ShortlistWorkspace({
                     {destination.annualCostBDT.annualHigh.toLocaleString()}
                   </p>
                 </div>
-                <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                     Strongest lanes
                   </p>
@@ -510,7 +510,7 @@ export function ShortlistWorkspace({
                     {insight.topSubjects.join(", ")}
                   </p>
                 </div>
-                <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                     What matters under this lens
                   </p>
@@ -522,7 +522,7 @@ export function ShortlistWorkspace({
                     {insight.levelLens}
                   </p>
                 </div>
-                <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                <div className="rounded-[1.4rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                     Official {selectedTrack.shortLabel} proof
                   </p>
@@ -543,13 +543,13 @@ export function ShortlistWorkspace({
                 {insight.watchOut}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:flex-wrap">
                 <Link
                   href={{
                     pathname: `/destinations/${destination.slug}`,
                     query: { budget, level, priority, subject: activeSubject, track },
                   }}
-                  className="cta-primary cta-sm"
+                  className="cta-primary cta-sm w-full sm:w-auto"
                 >
                   Open country scorecard
                 </Link>
@@ -557,7 +557,7 @@ export function ShortlistWorkspace({
                 <button
                   type="button"
                   onClick={() => toggleCompare(destination.slug)}
-                  className="cta-secondary cta-sm"
+                  className="cta-secondary cta-sm w-full sm:w-auto"
                 >
                   {selectedSlugs.includes(destination.slug)
                     ? "Remove from compare"
@@ -589,11 +589,11 @@ export function ShortlistWorkspace({
           </h2>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-4 lg:gap-5 lg:grid-cols-3">
           {topFamilies.map(({ destination, summary }) => (
             <article
               key={destination.slug}
-              className="reading-panel rounded-[1.9rem] p-6"
+              className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[1.9rem] md:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="display-copy text-2xl font-semibold">
@@ -628,7 +628,7 @@ export function ShortlistWorkspace({
           {universityHighlights.map((item) => (
             <article
               key={`${item.country}-${item.name}`}
-              className="reading-panel rounded-[1.7rem] p-5"
+              className="leaderboard-row rounded-[1.35rem] p-4 sm:p-5 md:rounded-[1.7rem]"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -648,7 +648,7 @@ export function ShortlistWorkspace({
                 Strongest for: {item.strongestSubjects.join(", ")}
               </p>
               {item.trackInsight ? (
-                <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
+                <div className="mt-3 rounded-[1.2rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
                   {item.trackInsight.summary}
                 </div>
               ) : null}
@@ -658,7 +658,7 @@ export function ShortlistWorkspace({
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                 {item.outcomeLens}
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:flex-wrap">
                 <Link
                   href={{
                     pathname: `/universities/${item.destinationSlug}-${item.name
@@ -667,7 +667,7 @@ export function ShortlistWorkspace({
                       .replace(/^-+|-+$/g, "")}`,
                     query: { track },
                   }}
-                  className="cta-primary cta-sm"
+                  className="cta-primary cta-sm w-full sm:w-auto"
                 >
                   Open university page
                 </Link>
@@ -682,7 +682,7 @@ export function ShortlistWorkspace({
       </section>
 
       <section
-        className="reading-panel rounded-[2rem] p-6 md:p-8"
+        className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-8"
         data-shortlist-section
       >
         <div className="max-w-3xl">
@@ -691,20 +691,17 @@ export function ShortlistWorkspace({
             Use these only after the shortlist starts making sense
           </h2>
           <p className="mt-4 text-base leading-8 text-[var(--muted)]">
-            Community, consultancies, and the advisor should support the
-            decision, not replace it. Once the shortlist feels honest, these
-            pages help you pressure-test it.
+            Student evidence and the advisor should support the decision, not
+            replace it. Once the shortlist feels honest, these tools help you
+            pressure-test it.
           </p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/advisor" className="cta-secondary cta-sm">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/advisor" className="cta-secondary cta-sm w-full sm:w-auto">
             Ask the advisor
           </Link>
-          <Link href="/community" className="cta-secondary cta-sm">
+          <Link href="/community" className="cta-secondary cta-sm w-full sm:w-auto">
             Read student evidence
-          </Link>
-          <Link href="/consultancies" className="cta-secondary cta-sm">
-            Check consultancies
           </Link>
         </div>
       </section>

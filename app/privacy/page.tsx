@@ -9,7 +9,7 @@ export default function PrivacyPage() {
         </h1>
         <div className="mt-6 space-y-5 text-[var(--muted)]">
           <p className="leading-8">
-            Nexa Abroad should collect only the information needed to support
+            StudyJatra should collect only the information needed to support
             accounts, moderation, user reports, and bounded advisor requests.
           </p>
           <p className="leading-8">
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           </p>
           <p className="leading-8">
             Sensitive personal data should not be required for browsing the main
-            destination, scholarship, or consultancy pages.
+            destination, scholarship, or evidence pages.
           </p>
         </div>
       </article>

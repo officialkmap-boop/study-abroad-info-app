@@ -7,6 +7,7 @@ import {
   COUNTRY_SHORTLIST_KEY,
   parseCountryShortlistEntries,
 } from "@/lib/country-shortlist";
+import { syncCountryShortlist } from "@/lib/shortlist-sync";
 
 type CountryShortlistButtonProps = {
   slug: string;
@@ -17,6 +18,11 @@ function readSavedSlugs() {
   return parseCountryShortlistEntries(
     window.localStorage.getItem(COUNTRY_SHORTLIST_KEY),
   );
+}
+
+function writeEntries(entries: ReturnType<typeof readSavedSlugs>) {
+  window.localStorage.setItem(COUNTRY_SHORTLIST_KEY, JSON.stringify(entries));
+  window.dispatchEvent(new Event(COUNTRY_SHORTLIST_EVENT));
 }
 
 export function CountryShortlistButton({
@@ -31,6 +37,12 @@ export function CountryShortlistButton({
     };
 
     sync();
+    void (async () => {
+      const result = await syncCountryShortlist(readSavedSlugs());
+      if (result.authenticated && result.synced) {
+        writeEntries(result.entries);
+      }
+    })();
     window.addEventListener(COUNTRY_SHORTLIST_EVENT, sync);
     window.addEventListener("storage", sync);
 
@@ -40,7 +52,7 @@ export function CountryShortlistButton({
     };
   }, [slug]);
 
-  const toggleSaved = () => {
+  const toggleSaved = async () => {
     const current = readSavedSlugs();
     const next = buildCountryShortlist(
       current,
@@ -48,9 +60,14 @@ export function CountryShortlistButton({
       current.some((item) => item.slug === slug) ? "remove" : "add",
     );
 
-    window.localStorage.setItem(COUNTRY_SHORTLIST_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(COUNTRY_SHORTLIST_EVENT));
+    writeEntries(next);
     setSaved(next.some((item) => item.slug === slug));
+
+    const result = await syncCountryShortlist(next);
+    if (result.authenticated && result.synced) {
+      writeEntries(result.entries);
+      setSaved(result.entries.some((item) => item.slug === slug));
+    }
   };
 
   return (

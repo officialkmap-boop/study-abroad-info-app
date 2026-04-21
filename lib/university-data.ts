@@ -41,6 +41,8 @@ export type UniversityProfile = {
   rankingLabel: string;
   rankingSnapshotLabel: string;
   rankingFallbackLabel?: string;
+  rankingSourceLine: string;
+  rankingBenchmarkHeadline: string;
   rankingBadges: string[];
   programStrength: string;
   verdict: string;
@@ -1003,6 +1005,15 @@ function buildUniversityProfile(
       rankingSnapshot?.qsGlobal && rankingSnapshot?.theGlobal
         ? `THE ${rankingSnapshot.theGlobal}`
         : undefined,
+    rankingSourceLine: rankingSnapshot?.qsGlobal
+      ? rankingSnapshot?.theGlobal
+        ? "QS is shown first. THE is kept beside it as the fallback global check."
+        : "QS is shown first because the current strongest global snapshot is locked there."
+      : rankingSnapshot?.theGlobal
+        ? "THE is shown here because a stable QS number is not yet locked in the current research layer."
+        : "This page is leaning more on subject and benchmark reputation than on one stable global ranking number.",
+    rankingBenchmarkHeadline:
+      rankingSnapshot?.benchmarkBadges[0] ?? programStrength,
     rankingBadges:
       rankingSnapshot?.benchmarkBadges ??
       [

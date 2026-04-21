@@ -17,7 +17,10 @@ type AdvisorPayload = {
   citations?: Array<{ label: string; url: string }>;
   confidence?: string;
   lastVerified?: string;
+  mode?: string;
+  notice?: string;
   remainingQuestions?: number;
+  requestId?: string;
   error?: string;
 };
 
@@ -101,6 +104,10 @@ export function AdvisorPanel() {
           Use this for shortlist help, country comparison, or the next move your
           family should check. The response stays tied to the same destination,
           scholarship, and source cards shown across the rest of the app.
+        </p>
+        <p className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--muted)]">
+          Advisor responses are still in preview. They are useful for narrowing
+          the next step, but request history and usage limits are not account-backed yet.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -232,7 +239,21 @@ export function AdvisorPanel() {
                 {answer.lastVerified ? (
                   <span className="chip">Last verified: {answer.lastVerified}</span>
                 ) : null}
+                {answer.mode ? (
+                  <span className="chip">Mode: {answer.mode}</span>
+                ) : null}
+                {answer.requestId ? (
+                  <span className="chip">Request ID: {answer.requestId.slice(0, 8)}</span>
+                ) : null}
               </div>
+              {answer.notice ? (
+                <p
+                  data-advisor-block
+                  className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--muted)]"
+                >
+                  {answer.notice}
+                </p>
+              ) : null}
               {answer.citations?.length ? (
                 <div data-advisor-block>
                   <p className="text-sm font-semibold text-[var(--foreground)]">
@@ -263,6 +284,10 @@ export function AdvisorPanel() {
               <p data-advisor-block>
                 Treat the answer as a first-pass shortlist review, then open the
                 cited source cards before you make a final call.
+              </p>
+              <p data-advisor-block>
+                This feature is still a preview layer, so it should reduce noise,
+                not replace your own reading of the destination and university pages.
               </p>
             </div>
           )}

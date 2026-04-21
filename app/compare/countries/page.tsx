@@ -94,7 +94,7 @@ export default async function CompareCountriesPage({
   return (
     <MotionReveal>
       <section className="page-shell py-12 md:py-16">
-        <div className="flex flex-wrap gap-3" data-motion-item>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-motion-item>
           <Link
             href={{
               pathname: "/shortlist",
@@ -106,7 +106,7 @@ export default async function CompareCountriesPage({
                 track,
               },
             }}
-            className="cta-secondary cta-sm"
+            className="cta-secondary cta-sm w-full sm:w-auto"
           >
             Back to shortlist
           </Link>
@@ -121,7 +121,7 @@ export default async function CompareCountriesPage({
                 track,
               },
             }}
-            className="cta-secondary cta-sm"
+            className="cta-secondary cta-sm w-full sm:w-auto"
           >
             Back to countries
           </Link>
@@ -154,7 +154,7 @@ export default async function CompareCountriesPage({
               className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]"
               data-motion-item
             >
-              <article className="reading-panel rounded-[2rem] p-6">
+              <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">How to read this</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
                   Start with country truth, not university excitement.
@@ -172,7 +172,7 @@ export default async function CompareCountriesPage({
                 />
               </article>
 
-              <article className="rounded-[2rem] border border-[var(--line)] bg-white p-6">
+              <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                   Compare with discipline
                 </p>
@@ -185,7 +185,7 @@ export default async function CompareCountriesPage({
               </article>
             </section>
 
-            <div className="mt-10 grid gap-5 xl:grid-cols-3" data-motion-item>
+            <div className="mt-10 grid gap-4 md:gap-5 xl:grid-cols-3" data-motion-item>
               {comparedCountries.map(
                 ({
                   destination,
@@ -200,7 +200,7 @@ export default async function CompareCountriesPage({
                 }) => (
                   <article
                     key={destination.slug}
-                    className="reading-panel rounded-[2rem] p-6"
+                    className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
@@ -221,8 +221,8 @@ export default async function CompareCountriesPage({
                       </div>
                     </div>
 
-                    <div className="mt-5 space-y-4 text-sm">
-                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                    <div className="mt-4 space-y-3 text-sm md:mt-5 md:space-y-4">
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Best for
                         </p>
@@ -232,7 +232,7 @@ export default async function CompareCountriesPage({
                         </p>
                       </div>
 
-                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Scholarship practicality
                         </p>
@@ -251,7 +251,7 @@ export default async function CompareCountriesPage({
                         ) : null}
                       </div>
 
-                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Cost and housing pressure
                         </p>
@@ -267,7 +267,7 @@ export default async function CompareCountriesPage({
                         </p>
                       </div>
 
-                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Work and long-term reality
                         </p>
@@ -280,7 +280,7 @@ export default async function CompareCountriesPage({
                         </p>
                       </div>
 
-                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                      <div className="rounded-[1.4rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Student reality
                         </p>
@@ -295,13 +295,13 @@ export default async function CompareCountriesPage({
                           </>
                         ) : (
                           <p className="mt-2 leading-7 text-[var(--muted)]">
-                            Community evidence is still thinner here, so read the destination page carefully before treating the country as settled.
+                            Student evidence is still thinner here, so read the destination page carefully before treating the country as settled.
                           </p>
                         )}
                       </div>
 
                       {officialSnapshots[0] ? (
-                        <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                        <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                           <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                             Official fact to verify next
                           </p>
@@ -322,7 +322,7 @@ export default async function CompareCountriesPage({
                       </div>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap gap-3">
+                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Link
                         href={{
                           pathname: `/destinations/${destination.slug}`,
@@ -334,7 +334,7 @@ export default async function CompareCountriesPage({
                             track,
                           },
                         }}
-                        className="cta-primary cta-sm"
+                        className="cta-primary cta-sm w-full sm:w-auto"
                       >
                         Open country page
                       </Link>
@@ -349,7 +349,7 @@ export default async function CompareCountriesPage({
                             track,
                           },
                         }}
-                        className="cta-secondary cta-sm"
+                        className="cta-secondary cta-sm w-full sm:w-auto"
                       >
                         Open university picks
                       </Link>
@@ -360,7 +360,7 @@ export default async function CompareCountriesPage({
             </div>
           </>
         ) : (
-          <section className="mt-10 reading-panel rounded-[2rem] p-6" data-motion-item>
+          <section className="mt-10 signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6" data-motion-item>
             <h2 className="display-copy text-2xl font-semibold">
               No countries selected yet
             </h2>
@@ -379,7 +379,7 @@ export default async function CompareCountriesPage({
                   track,
                 },
               }}
-              className="cta-primary mt-6"
+              className="cta-primary mt-6 w-full sm:w-auto"
             >
               Open shortlist workspace
             </Link>

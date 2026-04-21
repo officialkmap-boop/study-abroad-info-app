@@ -17,7 +17,8 @@ export default async function CommunityPostPage({ params }: PageProps) {
     <section className="page-shell py-12 md:py-16">
       <article className="reading-panel mx-auto max-w-4xl rounded-[2rem] p-7 md:p-10">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="section-label">{post.type}</span>
+          <span className="section-label">Student evidence</span>
+          <span className="chip">{post.type}</span>
           <span className="chip">{post.destinationName}</span>
           <span className="chip">{post.moderationStatus}</span>
         </div>
@@ -25,7 +26,7 @@ export default async function CommunityPostPage({ params }: PageProps) {
           {post.title}
         </h1>
         <p className="mt-4 text-sm text-[var(--muted)]">
-          Posted by {post.authorHandle} - {post.createdAt}
+          Curated evidence note from a public thread - {post.createdAt}
         </p>
         <p className="mt-6 text-lg leading-8 text-[var(--foreground)]">
           {post.excerpt}
@@ -35,7 +36,8 @@ export default async function CommunityPostPage({ params }: PageProps) {
         </p>
         <div className="mt-8 rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
           <p className="text-sm leading-7 text-[var(--muted)]">
-            Reviewed for destination evidence: {post.promotedToEvidence ? "Yes" : "Not yet"}
+            Source trail: {post.authorHandle} · reviewed for destination evidence:{" "}
+            {post.promotedToEvidence ? "Yes" : "Not yet"}
           </p>
         </div>
       </article>

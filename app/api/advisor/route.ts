@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { getDhakaDay, getRequestFingerprint } from "@/lib/request-identity";
 import {
   destinationProfiles,
   scholarshipListings,
   type DestinationProfile,
   type ScholarshipListing,
 } from "@/lib/site-data";
+import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 
 type AdvisorRequest = {
   question?: string;
@@ -23,21 +25,6 @@ type Citation = {
 const model = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
 const DAILY_CAP = 3;
 const previewUsage = new Map<string, { day: string; count: number }>();
-
-function getClientKey(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const userAgent = request.headers.get("user-agent") ?? "unknown";
-  return `${forwardedFor ?? "local"}:${userAgent.slice(0, 80)}`;
-}
-
-function getDhakaDay() {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Dhaka",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
 
 function getBudgetCeiling(rawBudget?: string) {
   if (!rawBudget) {
@@ -236,6 +223,7 @@ function buildCitations(
 
 export async function POST(request: Request) {
   const { question, profile } = (await request.json()) as AdvisorRequest;
+  const requestId = crypto.randomUUID();
 
   if (!question?.trim()) {
     return NextResponse.json(
@@ -244,16 +232,37 @@ export async function POST(request: Request) {
     );
   }
 
-  const clientKey = getClientKey(request);
+  const clientKey = getRequestFingerprint(request);
   const today = getDhakaDay();
-  const usage = previewUsage.get(clientKey);
+  const supabase = getSupabaseAdminClient();
+  let persistedUsageCount = 0;
 
-  if (usage && usage.day === today && usage.count >= DAILY_CAP) {
+  if (supabase) {
+    const { data } = await supabase
+      .from("advisor_usage")
+      .select("count")
+      .eq("fingerprint_key", clientKey)
+      .eq("day", today)
+      .maybeSingle();
+
+    persistedUsageCount = data?.count ?? 0;
+  }
+
+  const usage = previewUsage.get(clientKey);
+  const currentUsageCount = supabase
+    ? persistedUsageCount
+    : usage && usage.day === today
+      ? usage.count
+      : 0;
+
+  if (currentUsageCount >= DAILY_CAP) {
     return NextResponse.json(
       {
         error:
-          "The daily preview limit has been reached for this device. Try again tomorrow or connect a logged-in production account.",
+          "The daily preview limit has been reached for this device. Try again tomorrow.",
         remainingQuestions: 0,
+        requestId,
+        mode: "preview",
       },
       { status: 429 },
     );
@@ -299,7 +308,7 @@ export async function POST(request: Request) {
       )
       .join("\n");
 
-    const systemPrompt = `You are Nexa Abroad, a grounded study-abroad assistant for Bangladeshi students.
+    const systemPrompt = `You are StudyJatra, a grounded study-abroad assistant for Bangladeshi students.
 Use only the supplied context.
 Do not invent visa rules, deadlines, or scholarships.
 Return plain text with these headings exactly:
@@ -348,7 +357,36 @@ ${scholarshipContext}`;
   }
 
   const nextCount = usage && usage.day === today ? usage.count + 1 : 1;
-  previewUsage.set(clientKey, { day: today, count: nextCount });
+  const nextPersistedCount = currentUsageCount + 1;
+  const mode = process.env.GROQ_API_KEY ? "model-preview" : "heuristic-preview";
+
+  if (supabase) {
+    await supabase.from("advisor_usage").upsert(
+      {
+        fingerprint_key: clientKey,
+        day: today,
+        count: nextPersistedCount,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "fingerprint_key,day" },
+    );
+
+    await supabase.from("advisor_requests").insert({
+      id: requestId,
+      question: question.trim(),
+      profile_json: profile ?? {},
+      answer,
+      confidence:
+        shortlistedDestinations.length >= 3
+          ? "medium"
+          : "low - expand the dataset before relying on this answer",
+      citations_json: citations,
+      mode,
+      fingerprint_key: clientKey,
+    });
+  } else {
+    previewUsage.set(clientKey, { day: today, count: nextCount });
+  }
 
   return NextResponse.json({
     answer,
@@ -356,6 +394,14 @@ ${scholarshipContext}`;
     confidence:
       shortlistedDestinations.length >= 3 ? "medium" : "low - expand the dataset before relying on this answer",
     lastVerified,
-    remainingQuestions: Math.max(0, DAILY_CAP - nextCount),
+    mode,
+    notice: supabase
+      ? "Stored server-side for launch support. Account-based history and device sync are still coming next."
+      : "Preview mode: advisor history and usage are not synced across devices or accounts yet.",
+    remainingQuestions: Math.max(
+      0,
+      DAILY_CAP - (supabase ? nextPersistedCount : nextCount),
+    ),
+    requestId,
   });
 }

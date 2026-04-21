@@ -33,6 +33,24 @@ The command writes the refreshed results to:
 If PowerShell blocks `npm`, use `npm.cmd` as shown above instead of the `npm`
 shortcut.
 
+## Persistence setup
+
+The launch-ready persistence layer expects Supabase environment variables in
+`.env.local` or Vercel project settings:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+Apply the starter schema in:
+
+`supabase/migrations/20260419_launch_foundation.sql`
+
+Without those values, reports and advisor usage fall back to preview mode
+instead of persistent storage.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

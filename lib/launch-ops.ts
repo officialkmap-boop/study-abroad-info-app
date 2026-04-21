@@ -289,6 +289,21 @@ export const requiredEnvKeys: EnvKey[] = [
     requiredForLaunch: true,
   },
   {
+    key: "NEXT_PUBLIC_SUPABASE_URL",
+    purpose: "Supabase project URL for auth, reports, advisor usage, and shortlist persistence.",
+    requiredForLaunch: true,
+  },
+  {
+    key: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    purpose: "Supabase browser key for account-backed sync and sign-in flows.",
+    requiredForLaunch: true,
+  },
+  {
+    key: "SUPABASE_SERVICE_ROLE_KEY",
+    purpose: "Server-side persistence for reports, advisor usage, and launch operations.",
+    requiredForLaunch: true,
+  },
+  {
     key: "GROQ_API_KEY",
     purpose: "Bounded advisor generation when live model access is enabled.",
     requiredForLaunch: false,

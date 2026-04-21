@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getUniversityProfiles } from "@/lib/university-data";
+import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
 import {
   communityPosts,
   consultancyProfiles,
@@ -9,6 +10,7 @@ import { studyTracks } from "@/lib/decision-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const consultancyDirectoryEnabled = isConsultancyDirectoryEnabled();
 
   const staticRoutes = [
     "",
@@ -22,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/scholarships",
     "/cost-planner",
     "/community",
-    "/consultancies",
     "/advisor",
     "/sources-and-method",
     "/report",
@@ -71,6 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...destinationUniversityRoutes,
     ...universityRoutes,
     ...communityRoutes,
-    ...consultancyRoutes,
+    ...(consultancyDirectoryEnabled ? consultancyRoutes : []),
   ];
 }

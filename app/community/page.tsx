@@ -3,7 +3,7 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { communityPosts } from "@/lib/site-data";
 
 export const metadata = {
-  title: "Community",
+  title: "Student evidence",
 };
 
 export default function CommunityPage() {
@@ -12,15 +12,14 @@ export default function CommunityPage() {
       <section className="page-shell py-12 md:py-16">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div data-motion-item data-motion-accent className="reading-panel rounded-[2rem] p-7 md:p-10">
-            <span className="section-label">Community</span>
+            <span className="section-label">Student evidence</span>
             <h1 className="display-copy mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              Read what other students are seeing, without losing the facts.
+              Read lived student signals without mistaking them for official policy.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--ink-soft)]">
-              The community stays public-read so students can learn fast, but each
-              post still follows a structured format. That makes it easier to spot
-              patterns, compare stories, and separate experience from official
-              rules.
+              This is a curated evidence shelf, not a live public forum. We keep
+              student threads readable so families can learn from repeat patterns,
+              but we still separate lived experience from official rules.
             </p>
 
             <div className="mt-8" data-motion-item>

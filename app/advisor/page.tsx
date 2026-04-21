@@ -19,6 +19,10 @@ export default function AdvisorPage() {
             point you toward the right countries, universities, and official
             sources, not replace them.
           </p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)]">
+            This is still a preview assistant. The answers are useful for narrowing
+            the next step, but history and limits are not yet synced to a real account system.
+          </p>
         </div>
         <div data-motion-item>
           <AdvisorPanel />

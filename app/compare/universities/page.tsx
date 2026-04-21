@@ -42,13 +42,13 @@ export default async function CompareUniversitiesPage({
   return (
     <MotionReveal>
       <section className="page-shell py-12 md:py-16">
-        <div className="flex flex-wrap gap-3" data-motion-item>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-motion-item>
           <Link
             href={{
               pathname: "/universities",
               query: { track },
             }}
-            className="cta-secondary cta-sm"
+            className="cta-secondary cta-sm w-full sm:w-auto"
           >
             Back to universities
           </Link>
@@ -79,7 +79,7 @@ export default async function CompareUniversitiesPage({
               className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]"
               data-motion-item
             >
-              <article className="reading-panel rounded-[2rem] p-6">
+              <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">Track read</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
                   Read the shortlist through the subject, not just the logo.
@@ -112,7 +112,7 @@ export default async function CompareUniversitiesPage({
                 />
               </article>
 
-              <article className="rounded-[2rem] border border-[var(--line)] bg-white p-6">
+              <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                   Compare with discipline
                 </p>
@@ -126,11 +126,11 @@ export default async function CompareUniversitiesPage({
               </article>
             </section>
 
-            <div className="mt-10 grid gap-5 xl:grid-cols-3" data-motion-item>
+            <div className="mt-10 grid gap-4 md:gap-5 xl:grid-cols-3" data-motion-item>
             {comparedUniversities.map(({ university, trackInsight }) => (
               <article
                 key={university.slug}
-                className="reading-panel rounded-[2rem] p-6"
+                className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -147,8 +147,8 @@ export default async function CompareUniversitiesPage({
                   </div>
                 </div>
 
-                <div className="mt-5 space-y-4 text-sm">
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                <div className="mt-4 space-y-3 text-sm md:mt-5 md:space-y-4">
+                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Best for
                     </p>
@@ -167,12 +167,15 @@ export default async function CompareUniversitiesPage({
                       </ul>
                     </div>
                   ) : null}
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="rank-board rounded-[1.4rem] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Ranking lens
                     </p>
+                    <p className="mt-3 text-2xl font-semibold">{university.rankingSnapshotLabel}</p>
+                    <p className="mt-2 leading-7 text-[var(--muted)]">
+                      {university.rankingSourceLine}
+                    </p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      <span className="chip">{university.rankingSnapshotLabel}</span>
                       {university.rankingFallbackLabel ? (
                         <span className="chip">{university.rankingFallbackLabel}</span>
                       ) : null}
@@ -184,12 +187,13 @@ export default async function CompareUniversitiesPage({
                         </span>
                       ))}
                     </div>
+                    <p className="mt-2 leading-7">{university.rankingBenchmarkHeadline}</p>
                     <p className="mt-2 leading-7">{university.rankingLens}</p>
                     <p className="mt-2 leading-7 text-[var(--muted)]">
                       {university.rankingLabel}
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Cost lens
                     </p>
@@ -198,7 +202,7 @@ export default async function CompareUniversitiesPage({
                       {university.livingCostLabel}
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Scholarship lens
                     </p>
@@ -210,7 +214,7 @@ export default async function CompareUniversitiesPage({
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       City and housing
                     </p>
@@ -222,7 +226,7 @@ export default async function CompareUniversitiesPage({
                       {university.cityWorkMarket}
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Work and outcome
                     </p>
@@ -251,13 +255,13 @@ export default async function CompareUniversitiesPage({
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link
                     href={{
                       pathname: `/universities/${university.slug}`,
                       query: { track },
                     }}
-                    className="cta-primary cta-sm"
+                    className="cta-primary cta-sm w-full sm:w-auto"
                   >
                     Open university page
                   </Link>
@@ -266,7 +270,7 @@ export default async function CompareUniversitiesPage({
                       pathname: `/destinations/${university.destinationSlug}`,
                       query: { track },
                     }}
-                    className="cta-secondary cta-sm"
+                    className="cta-secondary cta-sm w-full sm:w-auto"
                   >
                     Open country page
                   </Link>
@@ -277,7 +281,7 @@ export default async function CompareUniversitiesPage({
           </div>
           </>
         ) : (
-          <section className="mt-10 reading-panel rounded-[2rem] p-6" data-motion-item>
+          <section className="mt-10 reading-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6" data-motion-item>
             <h2 className="display-copy text-2xl font-semibold">
               No universities selected yet
             </h2>
@@ -290,7 +294,7 @@ export default async function CompareUniversitiesPage({
                 pathname: "/universities",
                 query: { track },
               }}
-              className="cta-primary mt-6"
+              className="cta-primary mt-6 w-full sm:w-auto"
             >
               Open university explorer
             </Link>

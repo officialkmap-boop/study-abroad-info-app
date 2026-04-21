@@ -61,3 +61,3155 @@ Import trace:
 
     at <unknown> (Error: ./lib/university-data.ts:21:3)
     at <unknown> (Error: (./lib/university-data.ts:21:3)
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] Uncaught Error: ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  2 | import { Inter, Noto_Sans_Bengali } from "next/font/google";
+  3 | import { SiteFooter } from "@/components/site-footer";
+> 4 | import { SiteHeader } from "@/components/site-header";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import "./globals.css";
+  6 |
+  7 | const display = Inter({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (Error: ./app/layout.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (Error: (./app/layout.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] Uncaught Error: ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  2 | import { Inter, Noto_Sans_Bengali } from "next/font/google";
+  3 | import { SiteFooter } from "@/components/site-footer";
+> 4 | import { SiteHeader } from "@/components/site-header";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import "./globals.css";
+  6 |
+  7 | const display = Inter({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (Error: ./app/layout.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (Error: (./app/layout.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+⨯ ./app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/site-header'
+  [90m2 |[0m [36mimport[0m { [33mInter[0m, [33mNoto_Sans_Bengali[0m } [36mfrom[0m [32m"next/font/google"[0m;
+  [90m3 |[0m [36mimport[0m { [33mSiteFooter[0m } [36mfrom[0m [32m"@/components/site-footer"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mSiteHeader[0m } [36mfrom[0m [32m"@/components/site-header"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [32m"./globals.css"[0m;
+  [90m6 |[0m
+  [90m7 |[0m [36mconst[0m display = [33mInter[0m({
+
+Import map: aliased to relative './components/site-header' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] Uncaught Error: ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  1 | import Link from "next/link";
+> 2 | import { MobileNavMenu } from "@/components/mobile-nav-menu";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 | import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
+  4 | import { getSupabaseServerClient } from "@/lib/supabase-server";
+  5 |
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (Error: ./components/site-header.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (Error: (./components/site-header.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[browser] Uncaught Error: ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  1 | import Link from "next/link";
+> 2 | import { MobileNavMenu } from "@/components/mobile-nav-menu";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 | import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
+  4 | import { getSupabaseServerClient } from "@/lib/supabase-server";
+  5 |
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (Error: ./components/site-header.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (Error: (./components/site-header.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+⨯ ./components/site-header.tsx:2:1
+Module not found: Can't resolve '@/components/mobile-nav-menu'
+  [90m1 |[0m [36mimport[0m [33mLink[0m [36mfrom[0m [32m"next/link"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mMobileNavMenu[0m } [36mfrom[0m [32m"@/components/mobile-nav-menu"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m [36mimport[0m { hasSupabaseBrowserEnv } [36mfrom[0m [32m"@/lib/supabase-config"[0m;
+  [90m4 |[0m [36mimport[0m { getSupabaseServerClient } [36mfrom[0m [32m"@/lib/supabase-server"[0m;
+  [90m5 |[0m
+
+Import map: aliased to relative './components/mobile-nav-menu' inside of [project]/
+
+
+Import trace:
+  Server Component:
+    ./components/site-header.tsx
+    ./app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+

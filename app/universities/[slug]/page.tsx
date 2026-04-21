@@ -105,7 +105,7 @@ export default async function UniversityDetailPage({
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="reading-panel rounded-[2.2rem] p-7 md:p-10" data-motion-item data-motion-accent>
+          <article className="signal-panel rounded-[2.2rem] p-7 md:p-10" data-motion-item data-motion-accent>
             <div className="flex flex-wrap items-center gap-3">
               <span className="section-label">{university.destinationName}</span>
               <span className="chip">{university.band}</span>
@@ -120,32 +120,99 @@ export default async function UniversityDetailPage({
             </p>
             <p className="hero-subcopy mt-5">{university.verdict}</p>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-4">
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+            <div className="mt-8 grid gap-4 xl:grid-cols-[1.08fr_0.92fr]">
+              <section className="rank-board rounded-[1.8rem] p-6">
+                <p className="kicker-stat">Ranking board</p>
+                <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="rank-value">{university.rankingSnapshotLabel}</p>
+                    <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
+                      {university.rankingSourceLine}
+                    </p>
+                  </div>
+                  {university.rankingFallbackLabel ? (
+                    <span className="accent-pill">{university.rankingFallbackLabel}</span>
+                  ) : null}
+                </div>
+                <p className="mt-4 text-base leading-8">
+                  {university.rankingBenchmarkHeadline}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {university.rankingBadges.map((badge) => (
+                    <span key={badge} className="chip">
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 text-sm leading-7 text-[var(--foreground)]">
+                  {university.rankingLens}
+                </p>
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                  {university.rankingLabel}
+                </p>
+              </section>
+
+              <section className="leaderboard-row rounded-[1.8rem] p-6">
+                <p className="kicker-stat">Location and city reality</p>
+                <p className="mt-4 text-xl font-semibold">{university.locationLine}</p>
+                <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                  {university.cityHook}
+                </p>
+                <div className="mt-5 grid gap-3 md:grid-cols-2">
+                  <div className="rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      Weather
+                    </p>
+                    <p className="mt-2 text-sm leading-7">{university.weatherSummary}</p>
+                  </div>
+                  <div className="rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      City is known for
+                    </p>
+                    <p className="mt-2 text-sm leading-7">{university.cityKnownFor}</p>
+                  </div>
+                  <div className="rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      Part-time market
+                    </p>
+                    <p className="mt-2 text-sm leading-7">{university.cityWorkMarket}</p>
+                  </div>
+                  <div className="rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                      Legal hourly range
+                    </p>
+                    <p className="mt-2 text-sm leading-7">{university.hourlyPaySnapshot}</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-4 xl:grid-cols-5">
+              <section className="leaderboard-row rounded-[1.5rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   First-year cost
                 </h2>
                 <p className="mt-3 text-sm leading-7">{university.totalCostLabel}</p>
               </section>
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.5rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Work signal
                 </h2>
                 <p className="mt-3 text-sm leading-7">{university.legalWorkSnapshot}</p>
               </section>
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.5rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Outcome signal
                 </h2>
                 <p className="mt-3 text-sm leading-7">{university.prPathLabel}</p>
               </section>
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.5rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Best for
                 </h2>
                 <p className="mt-3 text-sm leading-7">{university.bestFor}</p>
               </section>
-              <section className="rounded-[1.5rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.5rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Avoid if
                 </h2>
@@ -153,7 +220,7 @@ export default async function UniversityDetailPage({
               </section>
             </div>
 
-            <div className="mt-5 rounded-[1.6rem] border border-[var(--line)] bg-[var(--brand-soft)] p-5">
+            <div className="mt-5 rounded-[1.6rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-5">
               <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                 International environment
               </p>
@@ -163,7 +230,7 @@ export default async function UniversityDetailPage({
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.6rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Ranking and reputation lens
                 </h2>
@@ -189,7 +256,7 @@ export default async function UniversityDetailPage({
                 </p>
               </section>
 
-              <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
+              <section className="leaderboard-row rounded-[1.6rem] p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   Cost lens
                 </h2>
@@ -716,9 +783,6 @@ export default async function UniversityDetailPage({
                 </Link>
                 <Link href="/community" className="cta-secondary cta-sm">
                   Read student evidence
-                </Link>
-                <Link href="/consultancies" className="cta-secondary cta-sm">
-                  Review consultancies
                 </Link>
               </div>
             </section>

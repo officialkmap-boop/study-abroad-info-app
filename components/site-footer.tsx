@@ -3,9 +3,9 @@ import Link from "next/link";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--line)] py-8">
-      <div className="page-shell grid gap-6 text-sm text-[var(--muted)] lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+      <div className="page-shell leaderboard-row grid gap-5 rounded-[1.45rem] p-4 text-sm text-[var(--muted)] sm:p-5 md:rounded-[1.8rem] md:p-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
         <div className="space-y-2">
-          <p className="font-semibold text-[var(--foreground)]">Nexa Abroad</p>
+          <p className="font-semibold text-[var(--foreground)]">StudyJatra</p>
           <p>
             A decision-first study-abroad workspace for Bangladeshi students and
             families comparing countries, universities, costs, and realistic next
@@ -13,18 +13,17 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav className="flex flex-wrap gap-4 lg:flex-col lg:gap-2">
+        <nav className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4 lg:flex-col lg:gap-2">
           <Link href="/">Start</Link>
           <Link href="/destinations">Countries</Link>
           <Link href="/universities">Universities</Link>
           <Link href="/shortlist">Shortlist</Link>
           <Link href="/subjects">Subjects</Link>
-          <Link href="/community">Community</Link>
-          <Link href="/consultancies">Consultancies</Link>
+          <Link href="/community">Student evidence</Link>
           <Link href="/advisor">Advisor</Link>
         </nav>
 
-        <nav className="flex flex-wrap gap-4 lg:flex-col lg:gap-2">
+        <nav className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4 lg:flex-col lg:gap-2">
           <Link href="/sources-and-method">Sources & method</Link>
           <Link href="/report">Report an issue</Link>
           <Link href="/privacy">Privacy</Link>

@@ -11,6 +11,7 @@ import {
   type UniversityShortlistStatus,
   updateUniversityShortlistStatus,
 } from "@/lib/university-shortlist";
+import { syncUniversityShortlist } from "@/lib/shortlist-sync";
 import type { UniversityProfile } from "@/lib/university-data";
 
 type SavedUniversityShortlistProps = {
@@ -22,6 +23,11 @@ function readSavedEntries() {
   return parseUniversityShortlistEntries(
     window.localStorage.getItem(UNIVERSITY_SHORTLIST_KEY),
   );
+}
+
+function writeEntries(entries: ReturnType<typeof readSavedEntries>) {
+  window.localStorage.setItem(UNIVERSITY_SHORTLIST_KEY, JSON.stringify(entries));
+  window.dispatchEvent(new Event(UNIVERSITY_SHORTLIST_EVENT));
 }
 
 export function SavedUniversityShortlist({
@@ -36,6 +42,13 @@ export function SavedUniversityShortlist({
     };
 
     sync();
+    void (async () => {
+      const result = await syncUniversityShortlist(readSavedEntries());
+      if (result.authenticated && result.synced) {
+        writeEntries(result.entries);
+        setSavedEntries(result.entries);
+      }
+    })();
     window.addEventListener(UNIVERSITY_SHORTLIST_EVENT, sync);
     window.addEventListener("storage", sync);
 
@@ -45,11 +58,16 @@ export function SavedUniversityShortlist({
     };
   }, []);
 
-  const updateStatus = (slug: string, status: UniversityShortlistStatus) => {
+  const updateStatus = async (slug: string, status: UniversityShortlistStatus) => {
     const next = updateUniversityShortlistStatus(savedEntries, slug, status);
-    window.localStorage.setItem(UNIVERSITY_SHORTLIST_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(UNIVERSITY_SHORTLIST_EVENT));
+    writeEntries(next);
     setSavedEntries(next);
+
+    const result = await syncUniversityShortlist(next);
+    if (result.authenticated && result.synced) {
+      writeEntries(result.entries);
+      setSavedEntries(result.entries);
+    }
   };
 
   const savedUniversities = savedEntries

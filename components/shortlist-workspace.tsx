@@ -10,7 +10,6 @@ import { SavedUniversityShortlist } from "@/components/saved-university-shortlis
 import {
   buildUniversityDecisionCards,
   getFamilySummary,
-  getPriorityOption,
   getRankedDestinationMatches,
   getStudyTrack,
   normalizeLevel,
@@ -23,6 +22,14 @@ import {
   type StudyLevel,
   type StudyTrackSlug,
 } from "@/lib/decision-data";
+import { type Locale } from "@/lib/locale";
+import {
+  getLocalizedLevelLabel,
+  getLocalizedPriorityLabel,
+  getLocalizedSubjectLabel,
+  getLocalizedTrackShortLabel,
+  getMainCopy,
+} from "@/lib/main-copy";
 import type { DestinationProfile } from "@/lib/site-data";
 import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import { getUniversityProfiles } from "@/lib/university-data";
@@ -36,6 +43,7 @@ type ShortlistWorkspaceProps = {
   initialPriority: PrioritySlug;
   initialSubject?: string;
   initialTrack: StudyTrackSlug;
+  locale: Locale;
 };
 
 const budgetOptions = [
@@ -53,8 +61,10 @@ export function ShortlistWorkspace({
   initialPriority,
   initialSubject = "",
   initialTrack,
+  locale,
 }: ShortlistWorkspaceProps) {
   const scopeRef = useRef<HTMLDivElement | null>(null);
+  const copy = getMainCopy(locale);
   const [budget, setBudget] = useState(initialBudget);
   const [level, setLevel] = useState<StudyLevel>(initialLevel);
   const [priority, setPriority] = useState<PrioritySlug>(initialPriority);
@@ -66,7 +76,6 @@ export function ShortlistWorkspace({
   const deferredPriority = useDeferredValue(priority);
   const deferredTrack = useDeferredValue(track);
   const selectedTrack = getStudyTrack(track);
-  const selectedPriority = getPriorityOption(priority);
   const subjectOptions = selectedTrack.subjectExamples;
   const activeSubject = subjectOptions.includes(subject) ? subject : "";
 
@@ -148,8 +157,33 @@ export function ShortlistWorkspace({
     .filter((item): item is (typeof topDestinations)[number] => Boolean(item));
 
   const budgetLabel =
-    budgetOptions.find((option) => option.value === budget)?.label ??
-    "Custom budget lens";
+    locale === "bn"
+      ? budget === 0
+        ? "যেকোনো বাজেট"
+        : budget === 1800000
+          ? "BDT ১৮ লাখের নিচে"
+          : budget === 2500000
+            ? "BDT ২৫ লাখের নিচে"
+            : budget === 3500000
+              ? "BDT ৩৫ লাখের নিচে"
+              : "BDT ৩৫ লাখের ওপরে টানতে হবে"
+      : budgetOptions.find((option) => option.value === budget)?.label ??
+        "Custom budget lens";
+  const localizedBudgetOptions = budgetOptions.map((option) => ({
+    ...option,
+    localizedLabel:
+      locale === "bn"
+        ? option.value === 0
+          ? "যেকোনো বাজেট"
+          : option.value === 1800000
+            ? "BDT ১৮ লাখের নিচে"
+            : option.value === 2500000
+              ? "BDT ২৫ লাখের নিচে"
+              : option.value === 3500000
+                ? "BDT ৩৫ লাখের নিচে"
+                : "BDT ৩৫ লাখের ওপরে টানতে হবে"
+        : option.label,
+  }));
 
   const toggleCompare = (slug: string) => {
     setSelectedSlugs((current) => {
@@ -203,27 +237,26 @@ export function ShortlistWorkspace({
         data-shortlist-section
       >
         <div className="flex flex-wrap items-center gap-3">
-          <span className="section-label">Shortlist workspace</span>
-          <span className="chip">{level}</span>
-          <span className="chip">{selectedTrack.shortLabel}</span>
-          <span className="chip">{selectedPriority.label}</span>
-          {activeSubject ? <span className="chip">{activeSubject}</span> : null}
+          <span className="section-label">{copy.shortlist.eyebrow}</span>
+          <span className="chip">{getLocalizedLevelLabel(level, locale)}</span>
+          <span className="chip">{getLocalizedTrackShortLabel(track, locale)}</span>
+          <span className="chip">{getLocalizedPriorityLabel(priority, locale)}</span>
+          {activeSubject ? (
+            <span className="chip">{getLocalizedSubjectLabel(activeSubject, locale)}</span>
+          ) : null}
         </div>
 
         <h1 className="display-copy mt-4 text-[2.15rem] font-semibold tracking-tight leading-[1.02] md:mt-5 md:text-6xl">
-          A shortlist that should help you decide, not just browse.
+          {copy.shortlist.title}
         </h1>
         <p className="hero-subcopy mt-4 md:mt-5">
-          This is the main working surface. Edit the study profile here, see why
-          countries surfaced, compare the serious options side by side, and move
-          into university pages only where the money and outcome story still feel
-          honest.
+          {copy.shortlist.intro}
         </p>
 
         <div className="mt-6 grid gap-3 md:mt-8 md:gap-4 md:grid-cols-2 xl:grid-cols-5">
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
-              Study level
+              {locale === "bn" ? "স্টাডি লেভেল" : "Study level"}
             </span>
             <select
               value={level}
@@ -231,14 +264,14 @@ export function ShortlistWorkspace({
               className="soft-field"
             >
               {studyLevels.map((option) => (
-                <option key={option}>{option}</option>
+                <option key={option}>{getLocalizedLevelLabel(option, locale)}</option>
               ))}
             </select>
           </label>
 
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
-              Study track
+              {locale === "bn" ? "স্টাডি ট্র্যাক" : "Study track"}
             </span>
             <select
               value={track}
@@ -247,7 +280,9 @@ export function ShortlistWorkspace({
             >
               {studyTracks.map((option) => (
                 <option key={option.slug} value={option.slug}>
-                  {option.label}
+                  {locale === "bn"
+                    ? getLocalizedTrackShortLabel(option.slug, locale)
+                    : option.label}
                 </option>
               ))}
             </select>
@@ -255,17 +290,19 @@ export function ShortlistWorkspace({
 
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
-              Exact subject
+              {locale === "bn" ? "নির্দিষ্ট সাবজেক্ট" : "Exact subject"}
             </span>
             <select
               value={activeSubject}
               onChange={(event) => setSubject(event.target.value)}
               className="soft-field"
             >
-              <option value="">Any subject in this track</option>
+              <option value="">
+                {locale === "bn" ? "এই ট্র্যাকের যেকোনো সাবজেক্ট" : "Any subject in this track"}
+              </option>
               {subjectOptions.map((option) => (
                 <option key={option} value={option}>
-                  {option}
+                  {getLocalizedSubjectLabel(option, locale)}
                 </option>
               ))}
             </select>
@@ -273,7 +310,7 @@ export function ShortlistWorkspace({
 
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
-              What matters most
+              {locale === "bn" ? "সবচেয়ে গুরুত্বপূর্ণ কী" : "What matters most"}
             </span>
             <select
               value={priority}
@@ -284,7 +321,7 @@ export function ShortlistWorkspace({
             >
               {priorityOptions.map((option) => (
                 <option key={option.slug} value={option.slug}>
-                  {option.label}
+                  {getLocalizedPriorityLabel(option.slug, locale)}
                 </option>
               ))}
             </select>
@@ -292,16 +329,16 @@ export function ShortlistWorkspace({
 
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--ink-soft)]">
-              Budget lens
+              {locale === "bn" ? "বাজেট লেন্স" : "Budget lens"}
             </span>
             <select
               value={budget}
               onChange={(event) => setBudget(Number(event.target.value))}
               className="soft-field"
             >
-              {budgetOptions.map((option) => (
+              {localizedBudgetOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {option.localizedLabel}
                 </option>
               ))}
             </select>
@@ -311,16 +348,15 @@ export function ShortlistWorkspace({
         <div className="mt-6 grid gap-3 lg:mt-8 lg:gap-4 lg:grid-cols-3">
           <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-              Why these countries surfaced
+              {copy.shortlist.surfacedTitle}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-              We sort by subject-fit first, then check whether the budget story
-              still makes sense, then apply your chosen priority lens.
+              {copy.shortlist.surfacedBody}
             </p>
           </div>
           <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-              Current budget lens
+              {copy.shortlist.budgetTitle}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
               {budgetLabel}. The app keeps this visible so the ranking never gets
@@ -329,7 +365,7 @@ export function ShortlistWorkspace({
           </div>
           <div className="leaderboard-row rounded-[1.2rem] p-4">
             <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-              Exact subject note
+              {copy.shortlist.subjectTitle}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
               {activeSubject
@@ -575,6 +611,7 @@ export function ShortlistWorkspace({
           destinations={destinations}
           budget={budget}
           level={level}
+          locale={locale}
           priority={priority}
           subject={activeSubject}
           track={track}
@@ -678,7 +715,11 @@ export function ShortlistWorkspace({
       </section>
 
       <section data-shortlist-section>
-        <SavedUniversityShortlist universities={allUniversities} track={track} />
+        <SavedUniversityShortlist
+          universities={allUniversities}
+          track={track}
+          locale={locale}
+        />
       </section>
 
       <section

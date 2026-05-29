@@ -3,6 +3,8 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityCompareShortlistStatus } from "@/components/university-compare-shortlist-status";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
+import { getRequestLocale } from "@/lib/locale.server";
+import { getMainCopy } from "@/lib/main-copy";
 import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import { getUniversitiesBySlugs } from "@/lib/university-data";
 
@@ -22,6 +24,8 @@ type CompareUniversitiesPageProps = {
 export default async function CompareUniversitiesPage({
   searchParams,
 }: CompareUniversitiesPageProps) {
+  const locale = await getRequestLocale();
+  const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
   const selectedTrack = getStudyTrack(track);
@@ -55,14 +59,12 @@ export default async function CompareUniversitiesPage({
         </div>
 
         <div className="mt-6 max-w-4xl" data-motion-item data-motion-accent>
-          <span className="section-label">University compare</span>
+          <span className="section-label">{copy.compareUniversities.eyebrow}</span>
           <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
-            Compare the shortlist before another tab steals your attention.
+            {copy.compareUniversities.title}
           </h1>
           <p className="hero-subcopy mt-5">
-            This view is here for the family conversation. Put the serious options
-            side by side, then ask which one still feels honest once subject fit,
-            first-year cost, work reality, and long-term outcome are read together.
+            {copy.compareUniversities.intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
@@ -82,14 +84,10 @@ export default async function CompareUniversitiesPage({
               <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">Track read</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
-                  Read the shortlist through the subject, not just the logo.
+                  {copy.compareUniversities.readTitle}
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  For {selectedTrack.label.toLowerCase()}, the stronger choice is not
-                  always the loudest global brand. Look for which university gives you
-                  the clearest official program signal, a believable cost story, and a
-                  work or outcome path that still makes sense after the excitement wears
-                  off.
+                  {copy.compareUniversities.readBody}
                 </p>
                 {trackReadyOptions.length ? (
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -114,7 +112,7 @@ export default async function CompareUniversitiesPage({
 
               <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Compare with discipline
+                  {copy.compareUniversities.disciplineTitle}
                 </p>
                 <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--foreground)]">
                   <li>- Ask which option is best for this subject, not just best overall.</li>
@@ -274,7 +272,7 @@ export default async function CompareUniversitiesPage({
                   >
                     Open country page
                   </Link>
-                  <UniversityShortlistButton slug={university.slug} compact />
+                  <UniversityShortlistButton slug={university.slug} compact locale={locale} />
                 </div>
               </article>
             ))}

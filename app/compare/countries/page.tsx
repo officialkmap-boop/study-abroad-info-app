@@ -12,6 +12,8 @@ import {
   normalizePriority,
   normalizeTrack,
 } from "@/lib/decision-data";
+import { getRequestLocale } from "@/lib/locale.server";
+import { getMainCopy } from "@/lib/main-copy";
 import {
   communityPosts,
   destinationProfiles,
@@ -39,6 +41,8 @@ type CompareCountriesPageProps = {
 export default async function CompareCountriesPage({
   searchParams,
 }: CompareCountriesPageProps) {
+  const locale = await getRequestLocale();
+  const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
   const priority = normalizePriority(resolvedSearchParams?.priority);
@@ -128,15 +132,12 @@ export default async function CompareCountriesPage({
         </div>
 
         <div className="mt-6 max-w-4xl" data-motion-item data-motion-accent>
-          <span className="section-label">Country compare</span>
+          <span className="section-label">{copy.compareCountries.eyebrow}</span>
           <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
-            Compare the countries before the university logos pull you too early.
+            {copy.compareCountries.title}
           </h1>
           <p className="hero-subcopy mt-5">
-            This view is for the first hard filter. Put the countries side by side
-            and ask which one still feels honest once {selectedTrack.label.toLowerCase()},
-            scholarship practicality, living pressure, work rules, and family explanation
-            are all read together.
+            {copy.compareCountries.intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
@@ -157,13 +158,10 @@ export default async function CompareCountriesPage({
               <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">How to read this</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
-                  Start with country truth, not university excitement.
+                  {copy.compareCountries.readTitle}
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  For {level.toLowerCase()} {selectedTrack.label.toLowerCase()}, a country only deserves deeper
-                  university browsing if the scholarship path is believable, the living
-                  and housing story is survivable, and the work or long-term outcome logic
-                  still makes sense for a Bangladeshi family.
+                  {copy.compareCountries.readBody}
                 </p>
                 <CountryCompareShortlistStatus
                   mode="summary"
@@ -174,7 +172,7 @@ export default async function CompareCountriesPage({
 
               <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Compare with discipline
+                  {copy.compareCountries.disciplineTitle}
                 </p>
                 <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--foreground)]">
                   <li>- Let subject fit narrow the field first, then let cost and scholarship realism do the cutting.</li>
@@ -338,7 +336,7 @@ export default async function CompareCountriesPage({
                       >
                         Open country page
                       </Link>
-                      <CountryShortlistButton slug={destination.slug} compact />
+                      <CountryShortlistButton slug={destination.slug} compact locale={locale} />
                       <Link
                         href={{
                           pathname: `/destinations/${destination.slug}/universities`,

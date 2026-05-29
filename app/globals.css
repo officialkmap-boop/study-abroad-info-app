@@ -69,7 +69,7 @@ a {
 }
 
 .page-shell {
-  width: min(1320px, calc(100vw - 2rem));
+  width: min(1380px, calc(100vw - 2.25rem));
   margin-inline: auto;
 }
 
@@ -365,6 +365,64 @@ a {
     0 12px 22px rgba(29, 20, 10, 0.04);
 }
 
+.journey-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 251, 246, 0.88));
+  border: 1px solid rgba(57, 48, 39, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 16px 30px rgba(29, 20, 10, 0.05);
+}
+
+.journey-results {
+  background:
+    radial-gradient(circle at top right, rgba(183, 101, 40, 0.08), transparent 18rem),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(255, 249, 242, 0.95));
+  border: 1px solid rgba(57, 48, 39, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 18px 36px rgba(29, 20, 10, 0.05);
+}
+
+.journey-option {
+  display: block;
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 10px 20px rgba(29, 20, 10, 0.04);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.journey-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(183, 101, 40, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 14px 26px rgba(29, 20, 10, 0.06);
+}
+
+.journey-option-wide {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.05rem;
+  text-align: left;
+}
+
+.journey-option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 1.05rem 1.05rem;
+}
+
 .kicker-stat {
   color: var(--brand);
   font-size: 0.72rem;
@@ -478,7 +536,7 @@ a {
   }
 
   .page-shell {
-    width: min(100vw - 1rem, 1320px);
+    width: min(100vw - 1rem, 1380px);
   }
 
   .section-label {
@@ -499,11 +557,16 @@ a {
     min-height: 48px;
     padding-inline: 1rem;
   }
+
+  .mobile-nav-toggle {
+    padding: 0.72rem 0.88rem;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 640px) {
   .page-shell {
-    width: min(100vw - 0.85rem, 1320px);
+    width: min(100vw - 0.85rem, 1380px);
   }
 
   .mobile-nav-panel {
@@ -518,5 +581,15 @@ a {
 
   .editorial-note {
     padding: 0.95rem 0.95rem 1rem;
+  }
+
+  .journey-option-wide,
+  .journey-option-card {
+    padding: 0.95rem 0.95rem 1rem;
+  }
+
+  .journey-shell,
+  .journey-results {
+    border-radius: 1.55rem;
   }
 }

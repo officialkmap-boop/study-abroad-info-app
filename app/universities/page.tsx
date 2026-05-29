@@ -1,6 +1,8 @@
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityBrowser } from "@/components/university-browser";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
+import { getRequestLocale } from "@/lib/locale.server";
+import { getMainCopy } from "@/lib/main-copy";
 import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import { getUniversityProfiles } from "@/lib/university-data";
 
@@ -17,6 +19,8 @@ type UniversitiesPageProps = {
 export default async function UniversitiesPage({
   searchParams,
 }: UniversitiesPageProps) {
+  const locale = await getRequestLocale();
+  const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
   const selectedTrack = getStudyTrack(track);
@@ -32,15 +36,12 @@ export default async function UniversitiesPage({
     <MotionReveal>
       <section className="page-shell py-14 md:py-18">
         <div className="max-w-4xl" data-motion-item data-motion-accent>
-          <span className="section-label">Universities</span>
+          <span className="section-label">{copy.universities.eyebrow}</span>
           <h1 className="display-copy mt-6 max-w-4xl text-4xl font-semibold leading-[1.06] md:text-[3.8rem]">
-            Compare universities across countries without losing the subject lens.
+            {copy.universities.title}
           </h1>
           <p className="hero-subcopy mt-6">
-            This page is built for the moment when the student already knows the
-            subject lane and now needs to ask a harder question: which university
-            options still look sensible after cost, work, and family pressure are
-            placed on the table together?
+            {copy.universities.intro}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>

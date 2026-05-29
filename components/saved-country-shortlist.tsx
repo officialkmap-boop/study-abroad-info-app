@@ -10,6 +10,8 @@ import {
   type StudyLevel,
   type StudyTrackSlug,
 } from "@/lib/decision-data";
+import { type Locale } from "@/lib/locale";
+import { getMainCopy } from "@/lib/main-copy";
 import {
   countryShortlistStatusOptions,
   COUNTRY_SHORTLIST_EVENT,
@@ -25,6 +27,7 @@ type SavedCountryShortlistProps = {
   destinations: DestinationProfile[];
   budget: number;
   level: StudyLevel;
+  locale?: Locale;
   priority: PrioritySlug;
   subject?: string;
   track: StudyTrackSlug;
@@ -45,10 +48,12 @@ export function SavedCountryShortlist({
   destinations,
   budget,
   level,
+  locale = "en",
   priority,
   subject,
   track,
 }: SavedCountryShortlistProps) {
+  const copy = getMainCopy(locale);
   const [savedEntries, setSavedEntries] = useState<ReturnType<typeof readSavedEntries>>([]);
 
   useEffect(() => {
@@ -111,10 +116,12 @@ export function SavedCountryShortlist({
           <div>
             <span className="section-label">Saved country shortlist</span>
             <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Keep the countries you still want to defend at home
+              {locale === "bn"
+                ? "যে দেশগুলো এখনও বাসায় ব্যাখ্যা করা যায়, সেগুলো রেখে দিন"
+                : "Keep the countries you still want to defend at home"}
             </h2>
           </div>
-          <span className="chip">No countries saved yet</span>
+          <span className="chip">{copy.shortlist.savedCountriesEmpty}</span>
         </div>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)]">
           Save countries when the scholarship logic, cost pressure, and long-term
@@ -153,7 +160,7 @@ export function SavedCountryShortlist({
               }}
               className="cta-primary cta-sm"
             >
-              Compare saved countries
+              {locale === "bn" ? "সেভ করা দেশগুলো তুলনা করুন" : "Compare saved countries"}
             </Link>
           ) : null}
         </div>
@@ -241,9 +248,9 @@ export function SavedCountryShortlist({
                   }}
                   className="cta-primary cta-sm"
                 >
-                  Open country scorecard
+                  {locale === "bn" ? "দেশের স্কোরকার্ড খুলুন" : "Open country scorecard"}
                 </Link>
-                <CountryShortlistButton slug={destination.slug} compact />
+                <CountryShortlistButton slug={destination.slug} compact locale={locale} />
               </div>
             </article>
           );

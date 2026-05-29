@@ -5,6 +5,7 @@ import {
   normalizePriority,
   normalizeTrack,
 } from "@/lib/decision-data";
+import { getRequestLocale } from "@/lib/locale.server";
 import { destinationProfiles } from "@/lib/site-data";
 
 export const metadata = {
@@ -28,6 +29,7 @@ export default async function ShortlistPage({
 }: ShortlistPageProps) {
   const resolvedSearchParams = await searchParams;
   const budget = Number(resolvedSearchParams?.budget ?? "2500000");
+  const locale = await getRequestLocale();
 
   return (
     <MotionReveal>
@@ -39,6 +41,7 @@ export default async function ShortlistPage({
           initialPriority={normalizePriority(resolvedSearchParams?.priority)}
           initialSubject={resolvedSearchParams?.subject}
           initialTrack={normalizeTrack(resolvedSearchParams?.track)}
+          locale={locale}
         />
       </section>
     </MotionReveal>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
+import { type Locale } from "@/lib/locale";
+import { getMainCopy } from "@/lib/main-copy";
 import {
   parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
@@ -15,6 +17,7 @@ import { syncUniversityShortlist } from "@/lib/shortlist-sync";
 import type { UniversityProfile } from "@/lib/university-data";
 
 type SavedUniversityShortlistProps = {
+  locale?: Locale;
   universities: UniversityProfile[];
   track: string;
 };
@@ -31,9 +34,11 @@ function writeEntries(entries: ReturnType<typeof readSavedEntries>) {
 }
 
 export function SavedUniversityShortlist({
+  locale = "en",
   universities,
   track,
 }: SavedUniversityShortlistProps) {
+  const copy = getMainCopy(locale);
   const [savedEntries, setSavedEntries] = useState<ReturnType<typeof readSavedEntries>>([]);
 
   useEffect(() => {
@@ -96,10 +101,12 @@ export function SavedUniversityShortlist({
           <div>
             <span className="section-label">Saved university shortlist</span>
             <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Save the options you want to bring into a family discussion
+              {locale === "bn"
+                ? "যে বিশ্ববিদ্যালয়গুলো পরিবারে নিয়ে যেতে চান, সেগুলো সেভ করুন"
+                : "Save the options you want to bring into a family discussion"}
             </h2>
           </div>
-          <span className="chip">No universities saved yet</span>
+          <span className="chip">{copy.shortlist.savedUniversitiesEmpty}</span>
         </div>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)]">
           When a university page feels worth revisiting, save it. Your shortlist
@@ -134,7 +141,9 @@ export function SavedUniversityShortlist({
               }}
               className="cta-primary cta-sm"
             >
-              Compare saved universities
+              {locale === "bn"
+                ? "সেভ করা বিশ্ববিদ্যালয়গুলো তুলনা করুন"
+                : "Compare saved universities"}
             </Link>
           ) : null}
         </div>
@@ -204,9 +213,9 @@ export function SavedUniversityShortlist({
                 }}
                 className="cta-primary cta-sm"
               >
-                Open university page
+                {locale === "bn" ? "বিশ্ববিদ্যালয়ের পেজ খুলুন" : "Open university page"}
               </Link>
-              <UniversityShortlistButton slug={university.slug} compact />
+              <UniversityShortlistButton slug={university.slug} compact locale={locale} />
             </div>
           </article>
           );

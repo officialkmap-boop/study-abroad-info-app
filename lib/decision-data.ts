@@ -19,6 +19,7 @@ export type PrioritySlug =
   | "long-term-stay";
 
 export type StudyTrack = {
+  availableLevels: StudyLevel[];
   slug: StudyTrackSlug;
   label: string;
   shortLabel: string;
@@ -121,6 +122,7 @@ export const studyLevels: StudyLevel[] = [
 
 export const studyTracks: StudyTrack[] = [
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "business",
     label: "Business & Management",
     shortLabel: "Business",
@@ -135,6 +137,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Masters", "PhD", "Other"],
     slug: "mba",
     label: "MBA & Professional Business",
     shortLabel: "MBA",
@@ -143,6 +146,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["MBA", "Business Analytics", "Supply Chain", "Executive MBA"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "computer-science",
     label: "Computer Science & IT",
     shortLabel: "CS & IT",
@@ -151,6 +155,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["CSE", "Software", "AI", "Cybersecurity", "Data Science"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "engineering",
     label: "Engineering",
     shortLabel: "Engineering",
@@ -159,6 +164,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["EEE", "Civil", "Mechanical", "Industrial", "Chemical"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "science-health",
     label: "Science, Health & Biotech",
     shortLabel: "Science & Health",
@@ -173,6 +179,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "social-sciences",
     label: "Social Sciences & Economics",
     shortLabel: "Social Sciences",
@@ -187,6 +194,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "humanities",
     label: "Humanities & Arts",
     shortLabel: "Humanities",
@@ -1396,6 +1404,23 @@ export function normalizeLevel(levelValue?: string): StudyLevel {
 
 export function getStudyTrack(trackValue?: string) {
   return getTrackOrDefault(trackValue);
+}
+
+export function getStudyTracksForLevel(levelValue?: string) {
+  const level = normalizeLevel(levelValue);
+
+  return studyTracks.filter((track) => track.availableLevels.includes(level));
+}
+
+export function isTrackAvailableForLevel(
+  trackValue: StudyTrackSlug | undefined,
+  levelValue?: string,
+) {
+  if (!trackValue) {
+    return false;
+  }
+
+  return getStudyTracksForLevel(levelValue).some((track) => track.slug === trackValue);
 }
 
 export function getPriorityOption(priorityValue?: string) {

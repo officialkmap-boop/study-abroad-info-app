@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getRequestLocale } from "@/lib/locale.server";
 import "./globals.css";
 
 const display = Inter({
@@ -52,19 +53,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getRequestLocale();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${display.variable} ${body.variable} ${bengali.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full">
         <div className="relative flex min-h-full flex-col">
-          <SiteHeader />
+          <SiteHeader locale={locale} />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </div>

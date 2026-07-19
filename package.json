@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build:next && opennextjs-cloudflare build --skipNextBuild && node scripts/prepare-sites-runtime.mjs",
+    "build:next": "next build",
+    "build:sites": "npm run build",
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test tests/**/*.test.ts",

@@ -6,7 +6,9 @@ import {
   normalizeTrack,
 } from "@/lib/decision-data";
 import { getRequestLocale } from "@/lib/locale.server";
-import { destinationProfiles } from "@/lib/site-data";
+import { getValidSelectedDestinationSlugs } from "@/lib/reality-check-links";
+import { normalizeShortlistBudget } from "@/lib/shortlist-links";
+import { getLaunchDestinationProfiles } from "@/lib/site-data";
 
 export const metadata = {
   title: "Shortlist",
@@ -16,9 +18,10 @@ export const metadata = {
 
 type ShortlistPageProps = {
   searchParams?: Promise<{
-    budget?: string;
+    budget?: string | string[];
     level?: string;
     priority?: string;
+    slugs?: string | string[];
     subject?: string;
     track?: string;
   }>;
@@ -28,17 +31,23 @@ export default async function ShortlistPage({
   searchParams,
 }: ShortlistPageProps) {
   const resolvedSearchParams = await searchParams;
-  const budget = Number(resolvedSearchParams?.budget ?? "2500000");
+  const budget = normalizeShortlistBudget(resolvedSearchParams?.budget);
   const locale = await getRequestLocale();
+  const destinations = getLaunchDestinationProfiles();
+  const initialSelectedSlugs = getValidSelectedDestinationSlugs(
+    resolvedSearchParams?.slugs,
+    destinations.map((destination) => destination.slug),
+  );
 
   return (
     <MotionReveal>
       <section className="page-shell py-12 md:py-16">
         <ShortlistWorkspace
-          destinations={destinationProfiles}
-          initialBudget={Number.isNaN(budget) ? 2500000 : budget}
+          destinations={destinations}
+          initialBudget={budget}
           initialLevel={normalizeLevel(resolvedSearchParams?.level)}
           initialPriority={normalizePriority(resolvedSearchParams?.priority)}
+          initialSelectedSlugs={initialSelectedSlugs}
           initialSubject={resolvedSearchParams?.subject}
           initialTrack={normalizeTrack(resolvedSearchParams?.track)}
           locale={locale}

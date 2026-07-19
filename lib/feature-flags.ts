@@ -3,5 +3,5 @@ export function isConsultancyDirectoryEnabled() {
 }
 
 export function isInternalOpsEnabled() {
-  return process.env.ENABLE_INTERNAL_OPS === "true";
+  return process.env.NODE_ENV !== "production" && process.env.ENABLE_INTERNAL_OPS === "true";
 }

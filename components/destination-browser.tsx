@@ -78,35 +78,25 @@ export function DestinationBrowser({
           level,
           subject,
         );
-        const fitsBudget =
-          budget === 0 || destination.annualCostBDT.annualLow <= budget;
-        const withinBudget =
-          budget > 0 && destination.annualCostBDT.annualHigh <= budget;
+        const fitsBudget = false;
+        const withinBudget = false;
         const qMatch =
           !q ||
           destination.name.toLowerCase().includes(q) ||
           destination.overview.toLowerCase().includes(q) ||
-          insight.topSubjects.some((subject) => subject.toLowerCase().includes(q)) ||
           destination.tags.some((tag) => tag.toLowerCase().includes(q));
         const regionMatch =
           region === "All regions" || destination.region === region;
-        const score =
-          insight.score * 10 +
-          (withinBudget ? 5 : fitsBudget ? 2 : 0) +
-          (destination.annualCostBDT.annualLow <= 2200000 ? 2 : 0);
-
         return {
           destination,
           insight,
           fitsBudget,
           withinBudget,
-          score,
-          visible: qMatch && regionMatch && (budget === 0 || fitsBudget),
+          visible: qMatch && regionMatch,
         };
       })
-      .filter((item) => item.visible)
-      .sort((left, right) => right.score - left.score);
-  }, [budget, deferredQuery, destinations, level, priority, region, subject, track]);
+      .filter((item) => item.visible);
+  }, [deferredQuery, destinations, level, priority, region, subject, track]);
 
   const compareItems = useMemo(
     () =>
@@ -124,14 +114,21 @@ export function DestinationBrowser({
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-destination-card]", {
-          y: 20,
-          autoAlpha: 0,
-          duration: 0.55,
-          stagger: 0.05,
-          ease: "power2.out",
-          clearProps: "opacity,visibility,transform",
-        });
+        const destinationCards = gsap.utils.toArray<HTMLElement>(
+          "[data-destination-card]",
+          scopeRef.current,
+        );
+
+        if (destinationCards.length) {
+          gsap.from(destinationCards, {
+            y: 20,
+            autoAlpha: 0,
+            duration: 0.55,
+            stagger: 0.05,
+            ease: "power2.out",
+            clearProps: "opacity,visibility,transform",
+          });
+        }
       });
     },
     {
@@ -242,7 +239,7 @@ export function DestinationBrowser({
               onChange={(event) => setSubject(event.target.value)}
               className="soft-field"
             >
-              <option value="">Track-level ranking</option>
+              <option value="">Any subject in this track</option>
               {availableSubjects.map((option) => (
                 <option key={option} value={option}>
                   {option}
@@ -288,17 +285,17 @@ export function DestinationBrowser({
               Working lens
             </p>
             <p className="mt-2 text-sm leading-7 text-[var(--foreground)]">
-              We are matching by subject fit first, then checking whether the
-              budget story still makes sense for a Bangladeshi family.
+              Filter the launch destinations by your subject and region, then verify
+              the current programme, cost, scholarship, and policy evidence yourself.
             </p>
           </div>
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="chip">{filtered.length} shortlist matches</span>
+          <span className="chip">{filtered.length} launch routes shown</span>
           <span className="chip">Select up to 3 to compare</span>
           {subject ? <span className="chip">Exact subject: {subject}</span> : null}
-          <span className="chip">Use country pages to review law, work, and outcome reality</span>
+          <span className="chip">Use country pages to open current programme, cost, scholarship, and policy sources</span>
         </div>
       </section>
 
@@ -339,7 +336,7 @@ export function DestinationBrowser({
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            {compareItems.map(({ destination, insight, withinBudget }) => (
+            {compareItems.map(({ destination, insight }) => (
               <article
                 key={destination.slug}
                 className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -360,21 +357,19 @@ export function DestinationBrowser({
                       Budget lens
                     </p>
                     <p className="mt-2 font-semibold">
-                      BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                      {destination.annualCostBDT.annualHigh.toLocaleString()}
+                      Build a verified-input BDT plan
                     </p>
                     <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
-                      {withinBudget
-                        ? "Could fit the current family budget band with discipline."
-                        : "Likely needs a stronger budget or scholarship story."}
+                      Generic BDT ranges are withheld until their source inputs have
+                      completed human review. Use the cost planner before deciding.
                     </p>
                   </div>
                   <div>
                     <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-                      Best subject lanes
+                      Programme review
                     </p>
                     <p className="mt-2 leading-7">
-                      {insight.topSubjects.join(", ")}
+                      {insight.subjectLens}
                     </p>
                   </div>
                   <div>
@@ -406,7 +401,7 @@ export function DestinationBrowser({
       />
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map(({ destination, insight, withinBudget, fitsBudget }) => {
+        {filtered.map(({ destination, insight }) => {
           const isSelected = selectedSlugs.includes(destination.slug);
 
           return (
@@ -418,7 +413,7 @@ export function DestinationBrowser({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="chip">{destination.region}</span>
                 <span className="text-sm font-semibold text-[var(--muted)]">
-                  {destination.lastVerifiedAt}
+                  Research route
                 </span>
               </div>
               <h2 className="display-copy mt-5 text-3xl font-semibold">
@@ -431,10 +426,10 @@ export function DestinationBrowser({
               <div className="mt-4 grid gap-3">
                 <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-                    Best subjects to inspect first
+                    Programme review
                   </p>
                   <p className="mt-2 text-sm leading-7">
-                    {insight.topSubjects.join(", ")}
+                    {insight.subjectLens}
                   </p>
                 </div>
                 <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
@@ -442,15 +437,11 @@ export function DestinationBrowser({
                     Budget view
                   </p>
                   <p className="mt-2 font-semibold">
-                    BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                    {destination.annualCostBDT.annualHigh.toLocaleString()}
+                    Build a verified-input BDT plan
                   </p>
                   <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    {withinBudget
-                      ? "Comfortably inside the selected budget lens."
-                      : fitsBudget
-                        ? "Possible, but only with real discipline."
-                        : "Likely beyond the selected budget lens."}
+                    Enter current programme and city inputs in the cost planner before
+                    treating this as affordable.
                   </p>
                 </div>
               </div>

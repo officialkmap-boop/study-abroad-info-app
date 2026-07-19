@@ -68,7 +68,7 @@ export function SavedUniversityShortlist({
     writeEntries(next);
     setSavedEntries(next);
 
-    const result = await syncUniversityShortlist(next);
+    const result = await syncUniversityShortlist(next, "replace");
     if (result.authenticated && result.synced) {
       writeEntries(result.entries);
       setSavedEntries(result.entries);

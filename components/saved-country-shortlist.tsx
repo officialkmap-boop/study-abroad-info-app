@@ -83,7 +83,7 @@ export function SavedCountryShortlist({
     writeEntries(next);
     setSavedEntries(next);
 
-    const result = await syncCountryShortlist(next);
+    const result = await syncCountryShortlist(next, "replace");
     if (result.authenticated && result.synced) {
       writeEntries(result.entries);
       setSavedEntries(result.entries);
@@ -197,8 +197,8 @@ export function SavedCountryShortlist({
 
               <p className="mt-4 text-sm leading-7">{insight.summary}</p>
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                {destination.annualCostBDT.annualHigh.toLocaleString()} yearly
+                Add current programme and city costs in the verified-input planner
+                before treating this saved country as affordable.
               </p>
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                 {insight.scholarshipLens}
@@ -248,7 +248,7 @@ export function SavedCountryShortlist({
                   }}
                   className="cta-primary cta-sm"
                 >
-                  {locale === "bn" ? "দেশের স্কোরকার্ড খুলুন" : "Open country scorecard"}
+                  {locale === "bn" ? "দেশের গবেষণা পাতা খুলুন" : "Open country research page"}
                 </Link>
                 <CountryShortlistButton slug={destination.slug} compact locale={locale} />
               </div>

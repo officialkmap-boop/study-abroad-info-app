@@ -8,7 +8,7 @@ import {
 import { getRequestLocale } from "@/lib/locale.server";
 import { getMainCopy } from "@/lib/main-copy";
 import { MotionReveal } from "@/components/motion-reveal";
-import { destinationProfiles } from "@/lib/site-data";
+import { getLaunchDestinationProfiles } from "@/lib/site-data";
 
 export const metadata = {
   title: "Destinations",
@@ -55,7 +55,7 @@ export default async function DestinationsPage({
 
         <div data-motion-item>
           <DestinationBrowser
-            destinations={destinationProfiles}
+            destinations={getLaunchDestinationProfiles()}
             initialBudget={Number.isNaN(budget) ? 0 : budget}
             initialLevel={normalizeLevel(resolvedSearchParams?.level)}
             initialPriority={normalizePriority(resolvedSearchParams?.priority)}

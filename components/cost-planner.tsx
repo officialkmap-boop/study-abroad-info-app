@@ -2,183 +2,230 @@
 
 import { useMemo, useState } from "react";
 import {
-  getCountryTrackInsight,
-  studyTracks,
-  type StudyTrackSlug,
-} from "@/lib/decision-data";
+  calculateFirstYearBdt,
+  getFundingDifference,
+  readBdtAmount,
+} from "@/lib/cost-plan";
+import type { OfficialResearchRoute } from "@/lib/public-source-snapshot";
 import type { DestinationProfile } from "@/lib/site-data";
 
-type CostPlannerProps = {
-  destinations: DestinationProfile[];
+type CostResearchRoute = Pick<
+  OfficialResearchRoute,
+  "label" | "reviewStatus" | "url"
+>;
+
+type CostPlannerDestination = Pick<DestinationProfile, "name" | "slug"> & {
+  sourceCards: CostResearchRoute[];
+  programmeSearchSources: CostResearchRoute[];
 };
 
-export function CostPlanner({ destinations }: CostPlannerProps) {
-  const [budget, setBudget] = useState(2500000);
-  const [track, setTrack] = useState<StudyTrackSlug>("business");
-  const [scenario, setScenario] = useState<"minimum" | "realistic" | "comfortable">(
-    "realistic",
+type CostPlannerProps = {
+  destinations: CostPlannerDestination[];
+  initialDestinationSlug?: string;
+  initialFamilyBudget?: number;
+};
+
+function formatBDT(value: number) {
+  return `BDT ${value.toLocaleString("en-BD")}`;
+}
+
+export function CostPlanner({
+  destinations,
+  initialDestinationSlug,
+  initialFamilyBudget,
+}: CostPlannerProps) {
+  const hasInitialDestination = destinations.some(
+    (destination) => destination.slug === initialDestinationSlug,
+  );
+  const [destinationSlug, setDestinationSlug] = useState(
+    hasInitialDestination ? initialDestinationSlug! : "",
+  );
+  const [tuition, setTuition] = useState("");
+  const [living, setLiving] = useState("");
+  const [setup, setSetup] = useState("");
+  const [familyBudget, setFamilyBudget] = useState(
+    initialFamilyBudget ? String(initialFamilyBudget) : "",
   );
 
-  const sorted = useMemo(() => {
-    const scenarioMultiplier =
-      scenario === "minimum" ? 0.94 : scenario === "comfortable" ? 1.12 : 1;
-
-    return [...destinations]
-      .map((destination) => {
-        const insight = getCountryTrackInsight(destination, track, "affordability");
-        const scenarioLow = Math.round(
-          destination.annualCostBDT.annualLow * scenarioMultiplier,
-        );
-        const scenarioHigh = Math.round(
-          destination.annualCostBDT.annualHigh * scenarioMultiplier,
-        );
-
-        return {
-          destination,
-          insight,
-          scenarioLow,
-          scenarioHigh,
-        };
-      })
-      .sort((a, b) => a.scenarioLow - b.scenarioLow);
-  }, [destinations, scenario, track]);
+  const selectedDestination = destinations.find(
+    (destination) => destination.slug === destinationSlug,
+  );
+  const total = useMemo(
+    () => calculateFirstYearBdt({ tuition, living, setup }),
+    [living, setup, tuition],
+  );
+  const budget = readBdtAmount(familyBudget);
+  const fundingDifference = getFundingDifference(total, budget);
+  const hasInputs = total > 0;
 
   return (
     <div className="space-y-6">
       <section className="reading-panel rounded-[2rem] p-6">
-        <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <span className="section-label">Budget lens</span>
-            <h2 className="display-copy mt-4 text-3xl font-semibold">
-              Start with what your family can realistically carry for this subject path.
-            </h2>
-            <p className="mt-4 leading-7 text-[var(--muted)]">
-              This page is meant to calm the shortlist down. Pick the subject
-              lane first, then pressure-test whether the total BDT story still
-              makes sense.
-            </p>
-          </div>
-          <div className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
-            <div className="grid gap-4 md:grid-cols-2">
-              <label className="block text-sm font-semibold text-[var(--muted)]">
-                Study track
-                <select
-                  value={track}
-                  onChange={(event) =>
-                    setTrack(event.target.value as StudyTrackSlug)
-                  }
-                  className="soft-field mt-2"
-                >
-                  {studyTracks.map((option) => (
-                    <option key={option.slug} value={option.slug}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm font-semibold text-[var(--muted)]">
-                Budget scenario
-                <select
-                  value={scenario}
-                  onChange={(event) =>
-                    setScenario(
-                      event.target.value as
-                        | "minimum"
-                        | "realistic"
-                        | "comfortable",
-                    )
-                  }
-                  className="soft-field mt-2"
-                >
-                  <option value="minimum">Minimum survival budget</option>
-                  <option value="realistic">Realistic student budget</option>
-                  <option value="comfortable">Comfortable city budget</option>
-                </select>
-              </label>
-            </div>
+        <span className="section-label">Your verified-input plan</span>
+        <h2 className="display-copy mt-4 text-3xl font-semibold">
+          Build a first-year BDT total from the numbers you can verify today.
+        </h2>
+        <p className="mt-4 max-w-3xl leading-7 text-[var(--muted)]">
+          StudyJatra does not publish a generic BDT range while its source inputs
+          are awaiting human review. Enter the current programme fee and city
+          costs you have checked instead. This calculator never treats expected
+          part-time income or a possible scholarship as guaranteed funding.
+        </p>
 
-            <label className="mt-4 block text-sm font-semibold text-[var(--muted)]">
-              Annual budget (BDT)
-            </label>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Destination
+            <select
+              value={destinationSlug}
+              onChange={(event) => setDestinationSlug(event.target.value)}
+              className="soft-field mt-2"
+            >
+              <option value="">Choose a destination</option>
+              {destinations.map((destination) => (
+                <option key={destination.slug} value={destination.slug}>
+                  {destination.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Family funding available for year one (BDT)
             <input
-              type="range"
-              min={800000}
-              max={5000000}
-              step={100000}
-              value={budget}
-              onChange={(event) => setBudget(Number(event.target.value))}
-              className="mt-4 w-full"
+              inputMode="numeric"
+              min="0"
+              onChange={(event) => setFamilyBudget(event.target.value)}
+              placeholder="For example: 2500000"
+              type="number"
+              value={familyBudget}
+              className="soft-field mt-2"
             />
-            <div className="mt-3 flex items-center justify-between gap-4">
-              <p className="display-copy text-3xl font-semibold">
-                BDT {budget.toLocaleString()}
-              </p>
-              <p className="text-sm text-[var(--muted)]">
-                FX snapshot: {destinations[0]?.annualCostBDT.snapshotDate}
-              </p>
-            </div>
-          </div>
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Current programme tuition and mandatory fees (BDT)
+            <input
+              inputMode="numeric"
+              min="0"
+              onChange={(event) => setTuition(event.target.value)}
+              placeholder="Enter a current official/programme quote"
+              type="number"
+              value={tuition}
+              className="soft-field mt-2"
+            />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            12-month housing and living plan (BDT)
+            <input
+              inputMode="numeric"
+              min="0"
+              onChange={(event) => setLiving(event.target.value)}
+              placeholder="Enter a city-level planning amount"
+              type="number"
+              value={living}
+              className="soft-field mt-2"
+            />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)] md:col-span-2">
+            Insurance, visa, travel, deposit, and other setup costs (BDT)
+            <input
+              inputMode="numeric"
+              min="0"
+              onChange={(event) => setSetup(event.target.value)}
+              placeholder="Enter only costs you can explain to your family"
+              type="number"
+              value={setup}
+              className="soft-field mt-2"
+            />
+          </label>
         </div>
       </section>
 
-      <div className="grid gap-4">
-        {sorted.map(({ destination, insight, scenarioLow, scenarioHigh }) => {
-          const withinBudget = budget >= scenarioLow;
-          return (
-            <article
-              key={destination.slug}
-              className="reading-panel rounded-[2rem] p-5 md:p-6"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="chip">{destination.name}</span>
-                    <span className="chip">{destination.region}</span>
-                  </div>
-                  <h3 className="display-copy mt-4 text-2xl font-semibold">
-                    BDT {scenarioLow.toLocaleString()} -{" "}
-                    {scenarioHigh.toLocaleString()}
-                  </h3>
-                </div>
-                <span
-                  className={`rounded-full px-4 py-2 text-sm font-semibold ${
-                    withinBudget
-                      ? "accent-pill"
-                      : "border border-[var(--line)] bg-white text-[var(--foreground)]"
-                  }`}
-                >
-                  {withinBudget ? "Inside your current budget band" : "Likely above your current budget band"}
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                {insight.summary}
-              </p>
-              <div className="mt-4 grid gap-3 md:grid-cols-3">
-                <div className="rounded-[1.2rem] border border-[var(--line)] bg-white p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Best subject lanes
-                  </p>
-                  <p className="mt-2 text-sm leading-6">
-                    {insight.topSubjects.join(", ")}
-                  </p>
-                </div>
-                <div className="rounded-[1.2rem] border border-[var(--line)] bg-white p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Family lens
-                  </p>
-                  <p className="mt-2 text-sm leading-6">{insight.familyLens}</p>
-                </div>
-                <div className="rounded-[1.2rem] border border-[var(--line)] bg-white p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Watch-out
-                  </p>
-                  <p className="mt-2 text-sm leading-6">{insight.watchOut}</p>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <section className="signal-panel rounded-[2rem] p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+          First-year plan
+        </p>
+        <p className="display-copy mt-3 text-4xl font-semibold">
+          {hasInputs ? formatBDT(total) : "Add verified inputs"}
+        </p>
+        <p className="mt-3 max-w-2xl leading-7 text-[var(--foreground)]">
+          {hasInputs
+            ? "This total is arithmetic over the values you entered, not a StudyJatra cost claim."
+            : "Start with a programme fee quote and a city-level living estimate; leave unknown values blank until you can verify them."}
+        </p>
+        {fundingDifference !== null ? (
+          <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            {fundingDifference >= 0
+              ? `${formatBDT(fundingDifference)} remains before a contingency buffer.`
+              : `${formatBDT(Math.abs(fundingDifference))} is still unfunded before a contingency buffer.`}
+          </p>
+        ) : null}
+      </section>
+
+      <section className="rounded-[2rem] border border-[var(--line)] bg-white p-6">
+        <h2 className="display-copy text-2xl font-semibold">Official sources to open before entering a figure</h2>
+        <p className="mt-3 leading-7 text-[var(--muted)]">
+          These links passed an automated availability check. A research-only label
+          means the page content still awaits human review and supports navigation,
+          not a StudyJatra claim. Use your chosen university&apos;s current fee page and
+          an attributable city-level cost source before entering a figure.
+        </p>
+        {selectedDestination?.sourceCards.length ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {selectedDestination.sourceCards.map((source) => (
+              <a
+                key={source.url}
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="cta-secondary cta-sm"
+              >
+                {source.label} · {source.reviewStatus === "human-reviewed"
+                  ? "human reviewed"
+                  : "research only"} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            {selectedDestination
+              ? "No successful, current official source route is available for this destination."
+              : "Choose a destination to see its checked official research routes."}
+          </p>
+        )}
+      </section>
+
+      <section className="rounded-[2rem] border border-[var(--line)] bg-white p-6">
+        <h2 className="display-copy text-2xl font-semibold">
+          Official programme and fee search
+        </h2>
+        <p className="mt-3 leading-7 text-[var(--muted)]">
+          Start with a currently checked national or admissions directory, then open
+          the individual university&apos;s current programme page before entering tuition
+          or mandatory fees.
+        </p>
+        {selectedDestination?.programmeSearchSources.length ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {selectedDestination.programmeSearchSources.map((source) => (
+              <a
+                key={source.url}
+                href={source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="cta-secondary cta-sm"
+              >
+                {source.label} · {source.reviewStatus === "human-reviewed"
+                  ? "human reviewed"
+                  : "research only"} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+            {selectedDestination
+              ? `No successful, current official programme-search route is available for ${selectedDestination.name}.`
+              : "Choose a destination to see its official programme-search routes."}
+          </p>
+        )}
+      </section>
     </div>
   );
 }

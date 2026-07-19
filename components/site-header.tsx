@@ -13,12 +13,11 @@ type SiteHeaderProps = {
 export async function SiteHeader({ locale }: SiteHeaderProps) {
   const copy = getMainCopy(locale);
   const navItems = [
-    { href: "/", label: copy.nav.start },
+    { href: "/reality-check", label: locale === "bn" ? "রিয়েলিটি চেক" : "Reality Check" },
     { href: "/destinations", label: copy.nav.countries },
-    { href: "/universities", label: copy.nav.universities },
     { href: "/scholarships", label: copy.nav.scholarships },
     { href: "/cost-planner", label: copy.nav.costs },
-    { href: "/shortlist", label: copy.nav.shortlist },
+    { href: "/sources-and-method", label: locale === "bn" ? "সোর্স" : "Sources" },
   ];
   const authEnabled = hasSupabaseBrowserEnv();
   let userEmail: string | null = null;
@@ -73,8 +72,8 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
                 </Link>
               )
             ) : null}
-            <Link href="/shortlist" className="cta-primary cta-sm">
-              {copy.header.buildShortlist}
+            <Link href="/reality-check" className="cta-primary cta-sm">
+              {locale === "bn" ? "শুরু করুন" : "Start check"}
             </Link>
           </div>
 

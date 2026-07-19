@@ -6,7 +6,11 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return value === "en" || value === "bn";
 }
 
-export function formatBDT(value: number, locale: Locale) {
+export function formatBDT(value: number | null, locale: Locale) {
+  if (value === null) {
+    return locale === "bn" ? "খরচের যাচাই দরকার" : "cost review required";
+  }
+
   return new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(
     value,
   );

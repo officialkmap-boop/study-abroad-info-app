@@ -31,16 +31,18 @@ export const metadata: Metadata = {
     template: "%s | StudyJatra",
   },
   description:
-    "A Bangladesh-first platform that helps students compare subjects, countries, universities, costs, work rules, and realistic next steps.",
+    "A Bangladesh-first study abroad Reality Check with verified-input BDT planning, scholarship dependency, official sources, and family-ready next steps.",
   keywords: [
     "study abroad from Bangladesh",
     "Bangladesh scholarship search",
-    "Germany Canada UK Sweden Japan Korea China study guide",
+    "study abroad reality check Bangladesh",
+    "study abroad cost Bangladesh BDT",
+    "Bangladesh scholarship and university guide",
   ],
   openGraph: {
     title: "StudyJatra",
     description:
-      "Compare subjects, destinations, scholarships, costs, and grounded student evidence in one Bangladesh-first research platform.",
+      "Build a source-backed cost plan, assess scholarship dependency, and understand risk before you apply abroad.",
     url: siteUrl,
     siteName: "StudyJatra",
     type: "website",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "StudyJatra",
     description:
-      "A Bangladesh-first platform for subject-first study planning, scholarships, and grounded source-backed decisions.",
+      "A Bangladesh-first Reality Check for source-backed study abroad decisions.",
   },
 };
 

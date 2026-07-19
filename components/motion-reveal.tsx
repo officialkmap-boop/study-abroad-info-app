@@ -19,22 +19,35 @@ export function MotionReveal({ children, className }: MotionRevealProps) {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-motion-item]", {
-          y: 28,
-          autoAlpha: 0,
-          duration: 0.72,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "opacity,visibility,transform",
-        });
+        const motionItems = gsap.utils.toArray<HTMLElement>(
+          "[data-motion-item]",
+          scope.current,
+        );
+        const motionAccents = gsap.utils.toArray<HTMLElement>(
+          "[data-motion-accent]",
+          scope.current,
+        );
 
-        gsap.from("[data-motion-accent]", {
-          scale: 0.97,
-          autoAlpha: 0,
-          duration: 0.9,
-          ease: "power2.out",
-          clearProps: "opacity,visibility,transform",
-        });
+        if (motionItems.length) {
+          gsap.from(motionItems, {
+            y: 28,
+            autoAlpha: 0,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "opacity,visibility,transform",
+          });
+        }
+
+        if (motionAccents.length) {
+          gsap.from(motionAccents, {
+            scale: 0.97,
+            autoAlpha: 0,
+            duration: 0.9,
+            ease: "power2.out",
+            clearProps: "opacity,visibility,transform",
+          });
+        }
       });
     },
     { scope },

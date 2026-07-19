@@ -164,6 +164,10 @@ const priorityLabels = repairMojibake<Record<
 });
 
 const fitBandLabels = repairMojibake<Record<string, Record<Locale, string>>>({
+  "Programme review required": {
+    en: "Programme review required",
+    bn: "প্রোগ্রাম যাচাই প্রয়োজন",
+  },
   "Strong fit": {
     en: "Strong fit",
     bn: "খুব ভালো ফিট",
@@ -371,7 +375,7 @@ const mainCopy = repairMojibake<Record<Locale, MainCopy>>({
       shortlist: "Shortlist",
     },
     header: {
-      tagline: "Real country and university matches",
+      tagline: "Official-source decision planning",
       buildShortlist: "Build my shortlist",
       signIn: "Sign in",
       signOut: "Sign out",
@@ -405,19 +409,19 @@ const mainCopy = repairMojibake<Record<Locale, MainCopy>>({
       openUniversityPage: "Open university page",
       openShortlist: "Open shortlist workspace",
       budgetCapPrefix: "Budget cap",
-      topCountries: "Top 3 countries",
-      universityPicks: "Top university picks",
+      topCountries: "Launch-country research lanes",
+      universityPicks: "University listings to review",
       anySubjectInTrack: "Any subject in this track",
     },
     home: {
       badge:
-        "Built for Bangladeshi students and parents who want a realistic shortlist fast",
+        "Built for Bangladeshi students and parents who want an evidence-first study-abroad plan",
       title:
-        "See which countries and universities actually fit your subject, your budget, and your future plan.",
+        "Build an evidence-first plan for the countries and universities you want to investigate.",
       intro:
-        "Most students lose months jumping between rankings, random advice, and consultancy promises. Start here instead. Tell us what you want to study, what the family can really carry, and what matters most. We will show the options worth checking first.",
+        "Most students lose months jumping between rankings, random advice, and consultancy promises. Start here instead. Tell us what you want to study, what the family can really carry, and what matters most. We will help you verify the launch destinations before you spend money.",
       helper:
-        "No tab maze. No prestige fantasy. Just a clear first answer you can discuss with family today.",
+        "No tab maze. No prestige fantasy. Just a clear research plan you can discuss with family today.",
       steps: {
         level: {
           title: "What level are you planning for?",
@@ -442,33 +446,33 @@ const mainCopy = repairMojibake<Record<Locale, MainCopy>>({
       },
       resultEyebrow: "Your first answer",
       resultTitle:
-        "These are the countries and universities most worth checking first.",
+        "These are the launch destinations and university listings to investigate.",
       resultSubtitle:
-        "Start with the country fit first. Then use the university picks to confirm the path instead of chasing logos blindly.",
+        "Start with current programme evidence. Then use cost, scholarship, and official-policy checks before you shortlist a university.",
       howItWorksTitle: "Why these surfaced",
       howItWorksBody:
-        "We start with subject fit, then test whether the money story still holds, then apply your priority lens so the shortlist matches real family trade-offs.",
+        "We keep your subject, budget, and priority visible while you verify current programme, cost, scholarship, and official-policy evidence.",
       parentBlockTitle: "Show this to family",
       parentBlockBody:
-        "Each recommendation comes with the budget truth, scholarship dependence, and one honest caution. That is usually enough to decide whether the option deserves more time.",
+        "Each research lane keeps the budget, scholarship dependency, and a caution visible. Use that evidence to decide whether an option deserves more time.",
       placeholderTitle: "Your first shortlist will appear here.",
       placeholderBody:
-        "You will see 3 countries, 2 university picks for each one, and a plain-language explanation you can show at home without leaving this screen.",
-      shortlistHandoff: "If these look right, move into the shortlist workspace for deeper comparison.",
+        "You will see the five launch destinations, current official-source links, and the next actions needed to form an evidence-backed shortlist.",
+      shortlistHandoff: "Choose the routes you want to investigate, then move into the shortlist workspace for comparison.",
     },
     shortlist: {
       eyebrow: "Shortlist workspace",
       title: "Keep only the options that still feel honest after the first answer.",
       intro:
-        "Use this screen to pressure-test the first recommendation. The strongest options should stay visible for both the student and the family.",
+        "Use this screen to pressure-test the launch routes you selected. Keep only options that still hold up after current evidence checks.",
       surfacedTitle: "Why these countries surfaced",
       surfacedBody:
-        "We sort by subject fit first, then check whether the budget story still holds, then apply your chosen priority lens.",
+        "These launch routes are not sorted by fit or budget. Use your chosen priority as a research lens, then check the current evidence.",
       budgetTitle: "Current budget lens",
       subjectTitle: "Exact subject note",
       familySummaryTitle: "Family summary",
       familySummaryBody:
-        "This workspace is for the conversation after the first recommendation: what still fits, what needs funding, and what should be cut now.",
+        "This workspace is for the evidence-review conversation: what has current support, what still needs funding evidence, and what should be cut now.",
       savedCountriesTitle: "Saved country shortlist",
       savedCountriesEmpty: "No countries saved yet.",
       savedUniversitiesTitle: "Saved university shortlist",
@@ -733,11 +737,7 @@ export function getMainCopy(locale: Locale) {
   const copy = mainCopy[locale];
   const override = mainJourneyCopyOverrides[locale];
 
-  if (!override) {
-    return copy;
-  }
-
-  return {
+  const merged = !override ? copy : {
     ...copy,
     header: {
       ...copy.header,
@@ -777,6 +777,36 @@ export function getMainCopy(locale: Locale) {
           ...override.home?.steps?.priority,
         },
       },
+    },
+  };
+
+  if (locale !== "bn") {
+    return merged;
+  }
+
+  return {
+    ...merged,
+    common: {
+      ...merged.common,
+      topCountries: "লঞ্চ-দেশের গবেষণা পথ",
+      universityPicks: "পর্যালোচনার জন্য বিশ্ববিদ্যালয় তালিকা",
+    },
+    header: {
+      ...merged.header,
+      tagline: "অফিসিয়াল সোর্সভিত্তিক সিদ্ধান্ত পরিকল্পনা",
+    },
+    home: {
+      ...merged.home,
+      badge: "প্রমাণভিত্তিক বিদেশে পড়াশোনার পরিকল্পনা চান এমন বাংলাদেশি শিক্ষার্থী ও পরিবারের জন্য",
+      title: "যে দেশ ও বিশ্ববিদ্যালয় নিয়ে ভাবছেন, সেগুলোর জন্য প্রমাণভিত্তিক পরিকল্পনা তৈরি করুন।",
+      intro: "র‍্যাঙ্কিং, এলোমেলো পরামর্শ ও কনসালটেন্সির প্রতিশ্রুতির মধ্যে সময় নষ্ট না করে, কী পড়তে চান, পরিবার কী বহন করতে পারে এবং কী গুরুত্বপূর্ণ—সেটা বলুন। টাকা খরচের আগে পাঁচটি লঞ্চ-দেশের বর্তমান তথ্য যাচাই করতে সাহায্য করব।",
+      helper: "অনেক ট্যাব নয়। আজই পরিবারের সঙ্গে আলোচনা করার মতো একটি স্পষ্ট গবেষণা পরিকল্পনা পান।",
+      resultTitle: "লঞ্চ-দেশ ও বিশ্ববিদ্যালয়ের তালিকা যাচাই করুন।",
+      resultSubtitle: "বর্তমান প্রোগ্রাম তথ্য দিয়ে শুরু করুন। তারপর খরচ, স্কলারশিপ এবং অফিসিয়াল নীতিমালা যাচাই করে বিশ্ববিদ্যালয় শর্টলিস্ট করুন।",
+      howItWorksBody: "আপনার বিষয়, বাজেট ও অগ্রাধিকার সামনে রেখে বর্তমান প্রোগ্রাম, খরচ, স্কলারশিপ এবং অফিসিয়াল নীতিমালার প্রমাণ যাচাই করুন।",
+      parentBlockBody: "প্রতিটি গবেষণা পথে বাজেট, স্কলারশিপ-নির্ভরতা ও সতর্কতা দেখুন। এই প্রমাণ দেখে সিদ্ধান্ত নিন কোনো অপশনে আরও সময় দেওয়া উচিত কি না।",
+      placeholderBody: "পাঁচটি লঞ্চ-দেশ, বর্তমান অফিসিয়াল সোর্সের লিংক এবং প্রমাণভিত্তিক শর্টলিস্ট তৈরির পরের ধাপগুলো এখানে দেখবেন।",
+      shortlistHandoff: "যে পথগুলো যাচাই করতে চান সেগুলো বাছুন, তারপর তুলনার জন্য শর্টলিস্ট ওয়ার্কস্পেসে যান।",
     },
   };
 }

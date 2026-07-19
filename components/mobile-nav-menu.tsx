@@ -199,12 +199,12 @@ function MobileNavMenuInner({
                 )
               ) : null}
               <Link
-                href="/shortlist"
+                href="/reality-check"
                 data-mobile-nav-item
                 className="cta-primary cta-sm w-full"
                 onClick={() => setOpen(false)}
               >
-                {copy.header.buildShortlist}
+                {locale === "bn" ? "রিয়েলিটি চেক শুরু করুন" : "Start Reality Check"}
               </Link>
             </div>
           </div>

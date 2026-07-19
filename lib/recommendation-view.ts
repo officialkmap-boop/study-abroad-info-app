@@ -1,12 +1,12 @@
 import {
   getCountryTrackInsight,
-  getRankedDestinationMatches,
+  getDestinationResearchRoutes,
   getStudyTrack,
   type PrioritySlug,
   type StudyLevel,
   type StudyTrackSlug,
 } from "@/lib/decision-data";
-import { formatBDT, localeHref, type Locale } from "@/lib/locale";
+import { localeHref, type Locale } from "@/lib/locale";
 import {
   getLocalizedFitBand,
   getLocalizedLevelLabel,
@@ -74,17 +74,9 @@ function getBudgetStatus(
   fitsBudget: boolean,
   withinBudget: boolean,
 ) {
-  const copy = getMainCopy(locale);
-
-  if (withinBudget) {
-    return copy.common.insideBudget;
-  }
-
-  if (fitsBudget) {
-    return copy.common.needsCarefulPlanning;
-  }
-
-  return copy.common.budgetStretch;
+  void fitsBudget;
+  void withinBudget;
+  return locale === "bn" ? "খরচের পরিকল্পনা দরকার" : "Cost plan required";
 }
 
 function getLocalizedCountryReason(
@@ -96,13 +88,15 @@ function getLocalizedCountryReason(
 ) {
   if (locale === "bn") {
     return subjectLabel
-      ? `${destinationName} ${trackLabel} লেনের মধ্যে ${subjectLabel} এর জন্য ${fitBandLabel.toLowerCase()} দেখাচ্ছে।`
-      : `${destinationName} ${trackLabel} লেনের মধ্যে ${fitBandLabel.toLowerCase()} দেখাচ্ছে।`;
+      ? `${destinationName} নিয়ে সিদ্ধান্তের আগে ${subjectLabel} প্রোগ্রাম, খরচ, স্কলারশিপ ও অফিসিয়াল নীতিমালা যাচাই করুন।`
+      : `${destinationName} নিয়ে সিদ্ধান্তের আগে বর্তমান প্রোগ্রাম, খরচ, স্কলারশিপ ও অফিসিয়াল নীতিমালা যাচাই করুন।`;
   }
 
+  void fitBandLabel;
+  void trackLabel;
   return subjectLabel
-    ? `${destinationName} looks like a ${fitBandLabel.toLowerCase()} for ${subjectLabel} within the ${trackLabel.toLowerCase()} lane.`
-    : `${destinationName} looks like a ${fitBandLabel.toLowerCase()} within the ${trackLabel.toLowerCase()} lane.`;
+    ? `Before treating ${destinationName} as a ${subjectLabel} option, review current programme, cost, scholarship, and official-policy evidence.`
+    : `Before treating ${destinationName} as an option, review current programme, cost, scholarship, and official-policy evidence.`;
 }
 
 function getLocalizedCountryNextStep(
@@ -125,30 +119,26 @@ function getLocalizedFamilyBlock(
 ) {
   if (locale === "bn") {
     return {
-      title: `${destination.name} বাসায় এভাবেই বোঝান`,
-      budget: `প্রতি বছর মোটামুটি BDT ${formatBDT(destination.annualCostBDT.annualLow, locale)} - ${formatBDT(destination.annualCostBDT.annualHigh, locale)} ধরে কথা বলুন। পার্ট-টাইম কাজকে সাহায্য ভাবুন, ভরসা না।`,
-      caution: `${trackShortLabel} এর জন্য ফিট ভালো লাগলেও শহরভিত্তিক খরচ আর কাজের বাস্তবতা আগে যাচাই করুন।`,
+      title: `${destination.name} পরিবারকে এভাবে বোঝান`,
+      budget:
+        "বর্তমান প্রোগ্রাম ফি ও শহরভিত্তিক খরচ দিয়ে প্রথম বছরের BDT পরিকল্পনা তৈরি করুন; পার্ট-টাইম কাজকে সহায়তা ভাবুন, ভরসা নয়।",
+      caution: `${trackShortLabel} ফিট হিসেবে ধরার আগে শহরভিত্তিক খরচ ও কাজের বর্তমান প্রমাণ যাচাই করুন।`,
     };
   }
 
   return {
     title: `How to explain ${destination.name} at home`,
-    budget: `Talk in a range of BDT ${formatBDT(destination.annualCostBDT.annualLow, locale)} - ${formatBDT(destination.annualCostBDT.annualHigh, locale)} a year and treat part-time work as support, not rescue.`,
-    caution: `Even if the ${trackShortLabel.toLowerCase()} fit feels strong, verify city cost and work reality before anyone gets emotionally attached.`,
+    budget: "Build a first-year BDT plan from current fee and city-cost inputs, and treat part-time work as support, not rescue.",
+    caution: `Do not treat this as a ${trackShortLabel.toLowerCase()} fit until current city-cost and work evidence is verified.`,
   };
 }
 
-function getLocalizedUniversityReason(
-  locale: Locale,
-  universityName: string,
-  strongestSubject: string,
-  bandLabel: string,
-) {
+function getLocalizedUniversityReviewPrompt(locale: Locale, universityName: string) {
   if (locale === "bn") {
-    return `${universityName} ${strongestSubject} লেন্সে ${bandLabel.toLowerCase()} দেখাচ্ছে।`;
+    return `${universityName} চূড়ান্ত করার আগে অফিসিয়াল প্রোগ্রাম পেজে বিষয়, লেভেল, ইনটেক, প্রবেশের শর্ত ও ফি যাচাই করুন।`;
   }
 
-  return `${universityName} looks like a ${bandLabel.toLowerCase()} when ${strongestSubject} is the real focus.`;
+  return `Before treating ${universityName} as a fit, confirm the subject, degree level, intake, entry requirements, and fee on its official programme page.`;
 }
 
 export function buildRecommendationResult(
@@ -156,14 +146,14 @@ export function buildRecommendationResult(
   profile: StudyProfile,
 ): RecommendationResult {
   const copy = getMainCopy(profile.locale);
-  const ranked = getRankedDestinationMatches(
+  const researchRoutes = getDestinationResearchRoutes(
     destinations,
     profile.track,
     profile.priority,
     profile.budget,
     profile.level,
     profile.subject,
-  ).slice(0, 3);
+  );
   const selectedTrack = getStudyTrack(profile.track);
   const activeSubject = selectedTrack.subjectExamples.includes(profile.subject ?? "")
     ? profile.subject ?? ""
@@ -175,7 +165,7 @@ export function buildRecommendationResult(
     ? getLocalizedSubjectLabel(activeSubject, profile.locale)
     : "";
 
-  const countries = ranked.map(({ destination, fitsBudget, withinBudget }) => {
+  const countries = researchRoutes.map(({ destination, fitsBudget, withinBudget }) => {
     const localizedInsight = getCountryTrackInsight(
       destination,
       profile.track,
@@ -197,12 +187,7 @@ export function buildRecommendationResult(
             ? `প্রথম বছরের খরচ: ${university.totalCostLabel}`
             : `First-year cost: ${university.totalCostLabel}`,
         destinationSlug: destination.slug,
-        fitReason: getLocalizedUniversityReason(
-          profile.locale,
-          university.name,
-          university.strongestSubjects[0] ?? trackShortLabel,
-          getLocalizedFitBand(university.band, profile.locale),
-        ),
+        fitReason: getLocalizedUniversityReviewPrompt(profile.locale, university.name),
         name: university.name,
         rankingLine:
           profile.locale === "bn"
@@ -218,8 +203,8 @@ export function buildRecommendationResult(
     return {
       annualCostLine:
         profile.locale === "bn"
-          ? `বার্ষিক খরচ: BDT ${formatBDT(destination.annualCostBDT.annualLow, profile.locale)} - ${formatBDT(destination.annualCostBDT.annualHigh, profile.locale)}`
-          : `Annual cost: BDT ${formatBDT(destination.annualCostBDT.annualLow, profile.locale)} - ${formatBDT(destination.annualCostBDT.annualHigh, profile.locale)}`,
+          ? "খরচের পরিকল্পনা: বর্তমান ফি ও শহরভিত্তিক খরচ দিয়ে তৈরি করুন"
+          : "Cost plan: build one from current fee and city-cost inputs",
       budgetStatus: getBudgetStatus(profile.locale, fitsBudget, withinBudget),
       compareUniversitySlugs: universities.map((university) => university.slug),
       detailHref: localeHref(`/destinations/${destination.slug}`, {
@@ -259,7 +244,6 @@ export function buildRecommendationResult(
     budget: profile.budget > 0 ? profile.budget : undefined,
     level: profile.level,
     priority: profile.priority,
-    slugs: countries.map((country) => country.slug).join(","),
     subject: activeSubject || undefined,
     track: profile.track,
   });
@@ -268,8 +252,8 @@ export function buildRecommendationResult(
     compareCountriesHref,
     countryCountLine:
       profile.locale === "bn"
-        ? `এই স্ক্রিনেই ${countries.length}টি দেশের প্রথম উত্তর দেখছেন।`
-        : `You can already see the first answer across ${countries.length} countries on this screen.`,
+        ? `এই স্ক্রিনে ${countries.length}টি লঞ্চ-দেশের গবেষণা পথ দেখছেন।`
+        : `This screen shows ${countries.length} launch-country research lanes.`,
     countries,
     profileLine: `${getLocalizedLevelLabel(profile.level, profile.locale)} • ${trackLabel}${subjectLabel ? ` • ${subjectLabel}` : ""} • ${priorityLabel}`,
     shortlistHref: localeHref("/shortlist", {
@@ -281,8 +265,8 @@ export function buildRecommendationResult(
     }),
     surfacedBody:
       profile.locale === "bn"
-        ? `আগে ${trackShortLabel} ফিট দেখা হয়েছে, তারপর বাজেট, তারপর ${priorityLabel.toLowerCase()} লেন্স। তাই এই উত্তরটা ব্রোশিওরের মতো নয়, বাস্তব সিদ্ধান্তের মতো।`
-        : `${trackShortLabel} fit came first, then budget, then the ${priorityLabel.toLowerCase()} lens. That keeps this answer closer to a real decision than a brochure headline.`,
+        ? "এটি ফিট স্কোর নয়: আগে প্রোগ্রাম, তারপর খরচ, এরপর স্কলারশিপ ও অফিসিয়াল নীতিমালা যাচাই করুন।"
+        : "This is not a fit score: verify programme availability, then build the cost plan, then check scholarships and official policy.",
     surfacedTitle: copy.home.howItWorksTitle,
   };
 }

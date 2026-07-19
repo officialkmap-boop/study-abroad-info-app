@@ -68,7 +68,7 @@ export function CountryShortlistButton({
     writeEntries(next);
     setSaved(next.some((item) => item.slug === slug));
 
-    const result = await syncCountryShortlist(next);
+    const result = await syncCountryShortlist(next, "replace");
     if (result.authenticated && result.synced) {
       writeEntries(result.entries);
       setSaved(result.entries.some((item) => item.slug === slug));

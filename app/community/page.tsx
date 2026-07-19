@@ -1,6 +1,6 @@
 import { CommunityBrowser } from "@/components/community-browser";
 import { MotionReveal } from "@/components/motion-reveal";
-import { communityPosts } from "@/lib/site-data";
+import { getLaunchCommunityPosts } from "@/lib/site-data";
 
 export const metadata = {
   title: "Student evidence",
@@ -17,13 +17,13 @@ export default function CommunityPage() {
               Read lived student signals without mistaking them for official policy.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--ink-soft)]">
-              This is a curated evidence shelf, not a live public forum. We keep
-              student threads readable so families can learn from repeat patterns,
-              but we still separate lived experience from official rules.
+              This is a read-only evidence shelf, not a live public forum. We only
+              publish attributable public discussion after review, and keep it empty
+              rather than presenting anonymous or untraceable anecdotes as evidence.
             </p>
 
             <div className="mt-8" data-motion-item>
-              <CommunityBrowser posts={communityPosts} />
+              <CommunityBrowser posts={getLaunchCommunityPosts()} />
             </div>
           </div>
         </div>

@@ -1,6 +1,10 @@
 import { MotionReveal } from "@/components/motion-reveal";
-import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots.server";
-import { sourceQueue } from "@/lib/launch-ops";
+import {
+  getCheckedOfficialResearchRoutes,
+  getPublishedExternalSourceSnapshots,
+  getLaunchSourceCoverage,
+  getLaunchSourceReviewQueue,
+} from "@/lib/external-source-snapshots.server";
 import { methodSections } from "@/lib/site-data";
 
 export const metadata = {
@@ -8,7 +12,10 @@ export const metadata = {
 };
 
 export default function SourcesAndMethodPage() {
-  const externalSourceSnapshots = getExternalSourceSnapshots();
+  const externalSourceSnapshots = getPublishedExternalSourceSnapshots();
+  const officialResearchRoutes = getCheckedOfficialResearchRoutes();
+  const sourceCoverage = getLaunchSourceCoverage();
+  const sourceReviewQueue = getLaunchSourceReviewQueue();
 
   return (
     <MotionReveal>
@@ -48,8 +55,14 @@ export default function SourcesAndMethodPage() {
                   Scraped official snapshots
                 </h2>
                 <p className="mt-4 leading-7 text-[var(--muted)]">
-                  These live-source snapshots back the public guidance with the
-                  current official pages we checked across key destinations.
+                  These are the currently publishable official checks behind country
+                  guidance. A new, failed, or changed check is withheld here and remains
+                  in the human review queue until the underlying claim is checked again.
+                </p>
+                <p className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-white p-3 text-sm leading-6 text-[var(--foreground)]">
+                  {sourceCoverage.verified} sources are within their verification
+                  window. {sourceCoverage.needsReview + sourceCoverage.stale} need
+                  review before they support new public claims.
                 </p>
 
                 <div className="mt-5 space-y-3">
@@ -89,11 +102,46 @@ export default function SourcesAndMethodPage() {
                       </ul>
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs leading-6 text-[var(--muted)]">
                         <span>{item.topic}</span>
-                        <span>Scraped {item.lastScrapedAt}</span>
+                        <span>
+                          {item.scrapeStatus === "ok"
+                            ? `Successfully checked ${item.lastScrapedAt}`
+                            : `Latest check attempted ${item.latestScrapeGeneratedAt ?? item.lastScrapedAt}`}
+                        </span>
                       </div>
                     </div>
                   ))}
                 </div>
+
+                {officialResearchRoutes.some(
+                  (route) => route.reviewStatus === "research-only",
+                ) ? (
+                  <div className="mt-6 border-t border-[var(--line)] pt-5">
+                    <h3 className="display-copy text-xl font-semibold">
+                      Checked links awaiting content review
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                      These links passed an availability check, but StudyJatra is not
+                      publishing their extracted content as fact. Changed, failed,
+                      blocked, and stale checks are excluded even from this list.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {officialResearchRoutes
+                        .filter((route) => route.reviewStatus === "research-only")
+                        .map((route) => (
+                          <a
+                            key={route.id}
+                            href={route.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="chip text-[var(--brand)]"
+                          >
+                            {route.destinationName}: {route.label} · research only
+                            <span aria-hidden="true"> ↗</span>
+                          </a>
+                        ))}
+                    </div>
+                  </div>
+                ) : null}
               </article>
             </div>
 
@@ -108,20 +156,20 @@ export default function SourcesAndMethodPage() {
               </p>
 
               <div className="mt-5 space-y-3">
-                {sourceQueue.map((item) => (
+                {sourceReviewQueue.map((item) => (
                   <div
                     key={item.id}
                     className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="font-semibold">{item.destination}</p>
+                      <p className="font-semibold">{item.country}</p>
                       <span className="chip">{item.status}</span>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
                       {item.topic}
                     </p>
                     <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
-                      {item.tier} - {item.cadence} - Next check {item.nextCheck}
+                      {item.refreshRisk} risk - Check due {item.dueAt}
                     </p>
                   </div>
                 ))}

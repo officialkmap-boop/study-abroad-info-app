@@ -1,6 +1,6 @@
 "use client";
 
-import type { User } from "@supabase/supabase-js";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 import {
   COUNTRY_SHORTLIST_LIMIT,
   type CountryShortlistEntry,
@@ -17,6 +17,8 @@ type SyncResult<T> = {
   synced: boolean;
   user: User | null;
 };
+
+type SyncMode = "merge" | "replace";
 
 function mergeEntries<T extends { slug: string; status: string }>(
   localEntries: T[],
@@ -50,44 +52,21 @@ async function getSignedInUser() {
   return { supabase, user };
 }
 
-async function replaceEntries<T extends { slug: string; status: string }>(
-  table: "saved_country_shortlists" | "saved_university_shortlists",
-  userId: string,
+async function persistEntries<T extends { slug: string; status: string }>(
+  supabase: SupabaseClient,
+  functionName:
+    | "replace_user_country_shortlist"
+    | "replace_user_university_shortlist",
   entries: T[],
 ) {
-  const supabase = getSupabaseBrowserClient();
+  const { error } = await supabase.rpc(functionName, { p_entries: entries });
 
-  if (!supabase) {
-    return false;
-  }
-
-  const { error: deleteError } = await supabase
-    .from(table)
-    .delete()
-    .eq("user_id", userId);
-
-  if (deleteError) {
-    return false;
-  }
-
-  if (!entries.length) {
-    return true;
-  }
-
-  const { error: insertError } = await supabase.from(table).insert(
-    entries.map((entry) => ({
-      user_id: userId,
-      slug: entry.slug,
-      status: entry.status,
-      updated_at: new Date().toISOString(),
-    })),
-  );
-
-  return !insertError;
+  return !error;
 }
 
 export async function syncCountryShortlist(
   localEntries: CountryShortlistEntry[],
+  mode: SyncMode = "merge",
 ): Promise<SyncResult<CountryShortlistEntry>> {
   const { supabase, user } = await getSignedInUser();
 
@@ -100,28 +79,41 @@ export async function syncCountryShortlist(
     };
   }
 
-  const { data } = await supabase
-    .from("saved_country_shortlists")
-    .select("slug,status")
-    .eq("user_id", user.id)
-    .order("updated_at", { ascending: false })
-    .limit(COUNTRY_SHORTLIST_LIMIT);
+  let entries = localEntries.slice(0, COUNTRY_SHORTLIST_LIMIT);
 
-  const mergedEntries = mergeEntries(
-    localEntries,
-    ((data ?? []) as CountryShortlistEntry[]).slice(0, COUNTRY_SHORTLIST_LIMIT),
-    COUNTRY_SHORTLIST_LIMIT,
-  );
+  if (mode === "merge") {
+    const { data, error } = await supabase
+      .from("saved_country_shortlists")
+      .select("slug,status")
+      .eq("user_id", user.id)
+      .order("updated_at", { ascending: false })
+      .limit(COUNTRY_SHORTLIST_LIMIT);
 
-  const synced = await replaceEntries(
-    "saved_country_shortlists",
-    user.id,
-    mergedEntries,
+    if (error) {
+      return {
+        authenticated: true,
+        entries: localEntries,
+        synced: false,
+        user,
+      };
+    }
+
+    entries = mergeEntries(
+      localEntries,
+      ((data ?? []) as CountryShortlistEntry[]).slice(0, COUNTRY_SHORTLIST_LIMIT),
+      COUNTRY_SHORTLIST_LIMIT,
+    );
+  }
+
+  const synced = await persistEntries(
+    supabase,
+    "replace_user_country_shortlist",
+    entries,
   );
 
   return {
     authenticated: true,
-    entries: mergedEntries,
+    entries,
     synced,
     user,
   };
@@ -129,6 +121,7 @@ export async function syncCountryShortlist(
 
 export async function syncUniversityShortlist(
   localEntries: UniversityShortlistEntry[],
+  mode: SyncMode = "merge",
 ): Promise<SyncResult<UniversityShortlistEntry>> {
   const { supabase, user } = await getSignedInUser();
 
@@ -141,31 +134,44 @@ export async function syncUniversityShortlist(
     };
   }
 
-  const { data } = await supabase
-    .from("saved_university_shortlists")
-    .select("slug,status")
-    .eq("user_id", user.id)
-    .order("updated_at", { ascending: false })
-    .limit(UNIVERSITY_SHORTLIST_LIMIT);
+  let entries = localEntries.slice(0, UNIVERSITY_SHORTLIST_LIMIT);
 
-  const mergedEntries = mergeEntries(
-    localEntries,
-    ((data ?? []) as UniversityShortlistEntry[]).slice(
-      0,
+  if (mode === "merge") {
+    const { data, error } = await supabase
+      .from("saved_university_shortlists")
+      .select("slug,status")
+      .eq("user_id", user.id)
+      .order("updated_at", { ascending: false })
+      .limit(UNIVERSITY_SHORTLIST_LIMIT);
+
+    if (error) {
+      return {
+        authenticated: true,
+        entries: localEntries,
+        synced: false,
+        user,
+      };
+    }
+
+    entries = mergeEntries(
+      localEntries,
+      ((data ?? []) as UniversityShortlistEntry[]).slice(
+        0,
+        UNIVERSITY_SHORTLIST_LIMIT,
+      ),
       UNIVERSITY_SHORTLIST_LIMIT,
-    ),
-    UNIVERSITY_SHORTLIST_LIMIT,
-  );
+    );
+  }
 
-  const synced = await replaceEntries(
-    "saved_university_shortlists",
-    user.id,
-    mergedEntries,
+  const synced = await persistEntries(
+    supabase,
+    "replace_user_university_shortlist",
+    entries,
   );
 
   return {
     authenticated: true,
-    entries: mergedEntries,
+    entries,
     synced,
     user,
   };

@@ -3,8 +3,7 @@ import { UniversityBrowser } from "@/components/university-browser";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
 import { getRequestLocale } from "@/lib/locale.server";
 import { getMainCopy } from "@/lib/main-copy";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
-import { getUniversityProfiles } from "@/lib/university-data";
+import { getLaunchUniversityProfiles } from "@/lib/university-data";
 
 export const metadata = {
   title: "Universities",
@@ -23,14 +22,7 @@ export default async function UniversitiesPage({
   const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
-  const selectedTrack = getStudyTrack(track);
-  const universities = getUniversityProfiles(track);
-  const trackBackedUniversities = universities.filter((university) =>
-    Boolean(getUniversityTrackOfficialInsight(university.name, selectedTrack.slug)),
-  );
-  const trackBackedCountries = new Set(
-    trackBackedUniversities.map((university) => university.destinationName),
-  );
+  const universities = getLaunchUniversityProfiles(track);
 
   return (
     <MotionReveal>
@@ -44,14 +36,9 @@ export default async function UniversitiesPage({
             {copy.universities.intro}
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
-            <span className="chip">{selectedTrack.label}</span>
+            <span className="chip">{getStudyTrack(track).label}</span>
             <span className="chip">Cross-country comparison</span>
-            <span className="chip">
-              {trackBackedUniversities.length} with official {selectedTrack.shortLabel.toLowerCase()} proof
-            </span>
-            <span className="chip">
-              {trackBackedCountries.size} countries already backed
-            </span>
+            <span className="chip">Verify programme details on each university&apos;s official page</span>
           </div>
         </div>
 

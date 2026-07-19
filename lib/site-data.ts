@@ -34,10 +34,10 @@ export type DestinationProfile = {
   tuitionBand: string;
   livingBand: string;
   annualCostBDT: {
-    annualLow: number;
-    annualHigh: number;
-    monthlyLow: number;
-    monthlyHigh: number;
+    annualLow: number | null;
+    annualHigh: number | null;
+    monthlyLow: number | null;
+    monthlyHigh: number | null;
     snapshotDate: string;
   };
   scholarshipsNote: string;
@@ -88,6 +88,7 @@ export type CommunityPost = {
   summary: string;
   excerpt: string;
   promotedToEvidence: boolean;
+  sourceUrl?: string;
 };
 
 export type ConsultancyProfile = {
@@ -1298,6 +1299,62 @@ export const destinationProfiles: DestinationProfile[] = [
   },
 ];
 
+const launchDestinationSlugs = ["germany", "canada", "uk", "australia", "usa"] as const;
+
+export function getLaunchDestinationProfiles() {
+  return destinationProfiles
+    .filter((destination) =>
+      launchDestinationSlugs.includes(
+        destination.slug as (typeof launchDestinationSlugs)[number],
+      ),
+    )
+    .map((destination) => ({
+      ...destination,
+      // The seeded destination summaries contained unsupported fit and value
+      // assertions. Public launch routes now publish only an evidence boundary.
+      overview:
+        "StudyJatra does not publish a destination assessment until current programme, cost, scholarship, and official-policy evidence is reviewed.",
+      banglaSummary:
+        "চূড়ান্ত সিদ্ধান্তের আগে বর্তমান প্রোগ্রাম, খরচ, স্কলারশিপ এবং অফিসিয়াল নীতিমালা যাচাই করুন।",
+      bestFitProfiles: [],
+      admissionRoute: [],
+      consultancyNotes:
+        "Consultancy support is optional. Verify any provider separately and keep official sources as the decision authority.",
+      tags: ["Official evidence review required"],
+      // These fields formerly carried static financial and policy claims. Public
+      // routes now receive only review-safe guidance; the server supplies approved
+      // official source cards separately.
+      tuitionBand:
+        "Confirm the current programme fee and mandatory charges directly with the university.",
+      livingBand:
+        "Build a city-level plan from current attributable living inputs before relying on a generic range.",
+      scholarshipsNote:
+        "Funding availability, value, eligibility, and deadlines must be confirmed on the current provider page.",
+      visaBasics:
+        "Confirm current visa requirements through approved official source cards.",
+      workReality:
+        "Confirm current student-work conditions through approved official source cards before including income in a plan.",
+      lastVerifiedAt: "Review pending",
+      sourceCards: [],
+      // Seed quotes are not attributable public community evidence. Keep them
+      // out of all launch routes until a moderator can verify a source trail.
+      evidence: [] as EvidenceQuote[],
+      // The former BDT ranges have no traceable source inputs or approved review
+      // record. Never send those values into a public route until that evidence exists.
+      annualCostBDT: {
+        annualLow: null,
+        annualHigh: null,
+        monthlyLow: null,
+        monthlyHigh: null,
+        snapshotDate: "Human cost review required",
+      },
+    }));
+}
+
+export function getLaunchDestinationBySlug(slug: string) {
+  return getLaunchDestinationProfiles().find((destination) => destination.slug === slug);
+}
+
 export const scholarshipListings: ScholarshipListing[] = [
   {
     slug: "daad-germany",
@@ -1703,6 +1760,23 @@ export const consultancyProfiles: ConsultancyProfile[] = [
   },
 ];
 
+export function getPublicConsultancyProfiles() {
+  return consultancyProfiles.filter((profile) => {
+    try {
+      const hostname = new URL(profile.website).hostname.toLowerCase();
+
+      return (
+        hostname !== "example.com" &&
+        profile.verificationStatus === "Verified business profile" &&
+        profile.claimStatus === "Claimed" &&
+        profile.moderationFlags.length === 0
+      );
+    } catch {
+      return false;
+    }
+  });
+}
+
 export const methodSections: MethodSection[] = [
   {
     title: "How we rank sources",
@@ -1739,8 +1813,26 @@ export function getScholarshipsForDestination(destinationSlug: string) {
   );
 }
 
+export function getLaunchScholarshipListings() {
+  const launchSlugs = new Set(getLaunchDestinationProfiles().map((destination) => destination.slug));
+
+  return scholarshipListings.filter((scholarship) => launchSlugs.has(scholarship.destinationSlug));
+}
+
+export function getLaunchCommunityPosts() {
+  const launchSlugs = new Set(getLaunchDestinationProfiles().map((destination) => destination.slug));
+
+  return communityPosts.filter(
+    (post) =>
+      launchSlugs.has(post.destinationSlug) &&
+      post.moderationStatus === "approved" &&
+      typeof post.sourceUrl === "string" &&
+      /^https:\/\//.test(post.sourceUrl),
+  );
+}
+
 export function getCommunityPostBySlug(slug: string) {
-  return communityPosts.find((post) => post.slug === slug);
+  return getLaunchCommunityPosts().find((post) => post.slug === slug);
 }
 
 export function getConsultancyBySlug(slug: string) {

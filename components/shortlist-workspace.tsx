@@ -9,8 +9,9 @@ import { SavedCountryShortlist } from "@/components/saved-country-shortlist";
 import { SavedUniversityShortlist } from "@/components/saved-university-shortlist";
 import {
   buildUniversityDecisionCards,
+  getDestinationResearchRoutes,
   getFamilySummary,
-  getRankedDestinationMatches,
+  getStudentSelectedDestinationRoutes,
   getStudyTrack,
   normalizeLevel,
   normalizePriority,
@@ -31,8 +32,8 @@ import {
   getMainCopy,
 } from "@/lib/main-copy";
 import type { DestinationProfile } from "@/lib/site-data";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
-import { getUniversityProfiles } from "@/lib/university-data";
+import { buildShortlistNextActions } from "@/lib/shortlist-links";
+import { getLaunchUniversityProfiles } from "@/lib/university-data";
 
 gsap.registerPlugin(useGSAP);
 
@@ -41,6 +42,7 @@ type ShortlistWorkspaceProps = {
   initialBudget: number;
   initialLevel: StudyLevel;
   initialPriority: PrioritySlug;
+  initialSelectedSlugs: string[];
   initialSubject?: string;
   initialTrack: StudyTrackSlug;
   locale: Locale;
@@ -59,6 +61,7 @@ export function ShortlistWorkspace({
   initialBudget,
   initialLevel,
   initialPriority,
+  initialSelectedSlugs,
   initialSubject = "",
   initialTrack,
   locale,
@@ -70,7 +73,7 @@ export function ShortlistWorkspace({
   const [priority, setPriority] = useState<PrioritySlug>(initialPriority);
   const [subject, setSubject] = useState(initialSubject);
   const [track, setTrack] = useState<StudyTrackSlug>(initialTrack);
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(initialSelectedSlugs);
 
   const deferredBudget = useDeferredValue(budget);
   const deferredPriority = useDeferredValue(priority);
@@ -97,16 +100,22 @@ export function ShortlistWorkspace({
       params.delete("subject");
     }
 
+    if (selectedSlugs.length) {
+      params.set("slugs", selectedSlugs.join(","));
+    } else {
+      params.delete("slugs");
+    }
+
     window.history.replaceState(
       null,
       "",
       params.toString() ? `?${params.toString()}` : window.location.pathname,
     );
-  }, [activeSubject, budget, level, priority, track]);
+  }, [activeSubject, budget, level, priority, selectedSlugs, track]);
 
-  const ranked = useMemo(
+  const researchRoutes = useMemo(
     () =>
-      getRankedDestinationMatches(
+      getDestinationResearchRoutes(
         destinations,
         deferredTrack,
         deferredPriority,
@@ -117,30 +126,16 @@ export function ShortlistWorkspace({
     [activeSubject, deferredBudget, deferredPriority, deferredTrack, destinations, level],
   );
 
-  const topDestinations = ranked.slice(0, 5);
-  const allUniversities = getUniversityProfiles(track);
-  const shortlistTrackCoverage = topDestinations.map(({ destination, ...rest }) => {
-    const cards = buildUniversityDecisionCards(destination, track).slice(0, 9);
-    const trackBackedCards = cards
-      .map((card) => ({
-        card,
-        trackInsight: getUniversityTrackOfficialInsight(card.name, track),
-      }))
-      .filter((item) => item.trackInsight);
-
-    return {
-      destination,
-      ...rest,
-      trackBackedCount: trackBackedCards.length,
-      trackBackedNames: trackBackedCards.slice(0, 3).map((item) => item.card.name),
-    };
-  });
-  const topFamilies = topDestinations.slice(0, 3).map(({ destination }) => ({
+  const allUniversities = getLaunchUniversityProfiles(track);
+  const selectedResearchRoutes = getStudentSelectedDestinationRoutes(
+    researchRoutes,
+    selectedSlugs,
+  );
+  const familySummaries = selectedResearchRoutes.map(({ destination }) => ({
     destination,
     summary: getFamilySummary(destination, track),
   }));
-  const universityHighlights = topDestinations
-    .slice(0, 3)
+  const universityResearchQueue = selectedResearchRoutes
     .flatMap(({ destination }) =>
       buildUniversityDecisionCards(destination, track)
         .slice(0, 2)
@@ -148,13 +143,15 @@ export function ShortlistWorkspace({
           ...card,
           country: destination.name,
           destinationSlug: destination.slug,
-          trackInsight: getUniversityTrackOfficialInsight(card.name, track),
         })),
     );
 
-  const compareItems = selectedSlugs
-    .map((slug) => topDestinations.find((item) => item.destination.slug === slug))
-    .filter((item): item is (typeof topDestinations)[number] => Boolean(item));
+  const compareItems = selectedResearchRoutes;
+  const nextActions = buildShortlistNextActions({
+    budget,
+    destinations,
+    selectedSlugs,
+  });
 
   const budgetLabel =
     locale === "bn"
@@ -359,8 +356,8 @@ export function ShortlistWorkspace({
               {copy.shortlist.budgetTitle}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-              {budgetLabel}. The app keeps this visible so the ranking never gets
-              treated as the whole decision.
+              {budgetLabel}. The app keeps this visible so a budget lens never
+              substitutes for current evidence.
             </p>
           </div>
           <div className="leaderboard-row rounded-[1.2rem] p-4">
@@ -431,7 +428,7 @@ export function ShortlistWorkspace({
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            {compareItems.map(({ destination, insight, withinBudget, fitsBudget }) => (
+            {compareItems.map(({ destination, insight }) => (
               <article
                 key={destination.slug}
                 className="leaderboard-row rounded-[1.7rem] p-5"
@@ -446,18 +443,14 @@ export function ShortlistWorkspace({
                   {insight.summary}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                  {destination.annualCostBDT.annualHigh.toLocaleString()} yearly
+                  Build a verified-input cost plan before treating this country as
+                  affordable.
                 </p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  {withinBudget
-                    ? "Comfortable budget fit."
-                    : fitsBudget
-                      ? "Possible with discipline."
-                      : "Needs a stronger money story."}
+                  No budget verdict is shown until you enter current programme and city inputs.
                 </p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  Best lanes: {insight.topSubjects.join(", ")}
+                  Programme review: {insight.subjectLens}
                 </p>
                 <div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
                   {insight.decisionReasons.slice(0, 2).map((reason) => (
@@ -484,26 +477,22 @@ export function ShortlistWorkspace({
           <div className="max-w-3xl">
             <span className="section-label">Country shortlist</span>
             <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
-              Five countries worth opening first
+              Five launch-country routes to review
             </h2>
             <p className="mt-4 text-lg leading-8 text-[var(--muted)]">
-              These are the options that survive the subject lens, the budget
-              lens, and your current priority. The goal here is to narrow
-              confidently, not to admire every possible option.
+              These launch routes are not fit or budget rankings. Use current
+              programme, cost, scholarship, and official-policy checks to narrow
+              them responsibly.
             </p>
           </div>
-          <span className="chip">{topDestinations.length} strong first-look countries</span>
+          <span className="chip">{researchRoutes.length} routes needing evidence review</span>
         </div>
 
         <div className="grid gap-4 md:gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {shortlistTrackCoverage.map(
+          {researchRoutes.map(
             ({
               destination,
               insight,
-              withinBudget,
-              fitsBudget,
-              trackBackedCount,
-              trackBackedNames,
             }) => (
             <article
               key={destination.slug}
@@ -513,11 +502,7 @@ export function ShortlistWorkspace({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="chip">{insight.fitBand}</span>
                 <span className="text-sm font-semibold text-[var(--muted)]">
-                  {withinBudget
-                    ? "Comfortable budget fit"
-                    : fitsBudget
-                      ? "Possible with discipline"
-                      : "Budget stretch"}
+                  Cost plan required
                 </span>
               </div>
 
@@ -534,16 +519,15 @@ export function ShortlistWorkspace({
                     First-year cost lens
                   </p>
                   <p className="mt-2 text-sm leading-7">
-                    BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                    {destination.annualCostBDT.annualHigh.toLocaleString()}
+                    Add current programme and city inputs in the cost planner.
                   </p>
                 </div>
                 <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                   <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                    Strongest lanes
+                    Programme review
                   </p>
                   <p className="mt-2 text-sm leading-7">
-                    {insight.topSubjects.join(", ")}
+                    {insight.subjectLens}
                   </p>
                 </div>
                 <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
@@ -563,15 +547,9 @@ export function ShortlistWorkspace({
                     Official {selectedTrack.shortLabel} proof
                   </p>
                   <p className="mt-2 text-sm leading-7">
-                    {trackBackedCount
-                      ? `${trackBackedCount} university picks in this country already have official ${selectedTrack.shortLabel.toLowerCase()} program signals.`
-                      : `This country still looks promising, but the official ${selectedTrack.shortLabel.toLowerCase()} program layer is thinner here right now.`}
+                    University cards are planning prompts. Confirm current programme
+                    requirements on official pages before adding a final choice.
                   </p>
-                  {trackBackedNames.length ? (
-                    <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                      First names to trust-check: {trackBackedNames.join(", ")}.
-                    </p>
-                  ) : null}
                 </div>
               </div>
 
@@ -587,7 +565,7 @@ export function ShortlistWorkspace({
                   }}
                   className="cta-primary cta-sm w-full sm:w-auto"
                 >
-                  Open country scorecard
+                  Open country research page
                 </Link>
                 <CountryShortlistButton slug={destination.slug} compact />
                 <button
@@ -622,12 +600,13 @@ export function ShortlistWorkspace({
         <div className="mb-6 max-w-3xl">
           <span className="section-label">Family summary</span>
           <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
-            The simpler version for a parent, sponsor, or hard conversation
+            A shareable brief for the routes you chose to compare
           </h2>
         </div>
 
-        <div className="grid gap-4 lg:gap-5 lg:grid-cols-3">
-          {topFamilies.map(({ destination, summary }) => (
+        {familySummaries.length ? (
+          <div className="grid gap-4 lg:gap-5 lg:grid-cols-3">
+            {familySummaries.map(({ destination, summary }) => (
             <article
               key={destination.slug}
               className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[1.9rem] md:p-6"
@@ -649,20 +628,26 @@ export function ShortlistWorkspace({
                 {summary.caution}
               </p>
             </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="reading-panel rounded-[1.6rem] p-5 text-[var(--muted)]">
+            Add one to three country routes to compare before creating a family summary.
+          </p>
+        )}
       </section>
 
       <section data-shortlist-section>
         <div className="mb-6 max-w-3xl">
           <span className="section-label">University first-look</span>
           <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
-            Six universities to inspect before you open the full explorer
+            University research prompts for the countries you chose
           </h2>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-          {universityHighlights.map((item) => (
+        {universityResearchQueue.length ? (
+          <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+            {universityResearchQueue.map((item) => (
             <article
               key={`${item.country}-${item.name}`}
               className="leaderboard-row rounded-[1.35rem] p-4 sm:p-5 md:rounded-[1.7rem]"
@@ -676,19 +661,11 @@ export function ShortlistWorkspace({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <span className="chip">{item.band}</span>
-                  {item.trackInsight ? (
-                    <span className="chip">Official {selectedTrack.shortLabel} signal</span>
-                  ) : null}
                 </div>
               </div>
               <p className="mt-4 text-sm leading-7">
-                Strongest for: {item.strongestSubjects.join(", ")}
+                Programme review: {item.strongestSubjects.join(", ")}
               </p>
-              {item.trackInsight ? (
-                <div className="mt-3 rounded-[1.2rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
-                  {item.trackInsight.summary}
-                </div>
-              ) : null}
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                 {item.costLens}
               </p>
@@ -710,8 +687,13 @@ export function ShortlistWorkspace({
                 </Link>
               </div>
             </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="reading-panel rounded-[1.6rem] p-5 text-[var(--muted)]">
+            Choose country routes first. StudyJatra will then show university research prompts without treating catalog order as a recommendation.
+          </p>
+        )}
       </section>
 
       <section data-shortlist-section>
@@ -732,14 +714,26 @@ export function ShortlistWorkspace({
             Use these only after the shortlist starts making sense
           </h2>
           <p className="mt-4 text-base leading-8 text-[var(--muted)]">
-            Student evidence and the advisor should support the decision, not
+            Student evidence and the Reality Check should support the decision, not
             replace it. Once the shortlist feels honest, these tools help you
             pressure-test it.
           </p>
         </div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Link href="/advisor" className="cta-secondary cta-sm w-full sm:w-auto">
-            Ask the advisor
+          <Link
+            href={nextActions.costPlannerHref}
+            className="cta-primary cta-sm w-full sm:w-auto"
+          >
+            Enter current cost inputs
+          </Link>
+          <Link
+            href={nextActions.scholarshipsHref}
+            className="cta-secondary cta-sm w-full sm:w-auto"
+          >
+            Check official scholarship routes
+          </Link>
+          <Link href="/reality-check" className="cta-secondary cta-sm w-full sm:w-auto">
+            Run Reality Check
           </Link>
           <Link href="/community" className="cta-secondary cta-sm w-full sm:w-auto">
             Read student evidence

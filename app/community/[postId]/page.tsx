@@ -26,7 +26,7 @@ export default async function CommunityPostPage({ params }: PageProps) {
           {post.title}
         </h1>
         <p className="mt-4 text-sm text-[var(--muted)]">
-          Curated evidence note from a public thread - {post.createdAt}
+          Community signal from a public thread, not an official fact - {post.createdAt}
         </p>
         <p className="mt-6 text-lg leading-8 text-[var(--foreground)]">
           {post.excerpt}

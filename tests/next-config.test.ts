@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 
 import nextConfig from "../next.config";
@@ -24,4 +26,14 @@ test("production responses receive baseline browser protection headers", async (
     headers.get("Content-Security-Policy"),
     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; upgrade-insecure-requests",
   );
+});
+
+test("Sites packaging keeps session refresh in the Edge middleware convention", () => {
+  const projectRoot = process.cwd();
+  const middleware = readFileSync(path.join(projectRoot, "middleware.ts"), "utf8");
+
+  assert.equal(existsSync(path.join(projectRoot, "proxy.ts")), false);
+  assert.match(middleware, /export async function middleware/);
+  assert.match(middleware, /createServerClient/);
+  assert.match(middleware, /await supabase\.auth\.getUser\(\)/);
 });

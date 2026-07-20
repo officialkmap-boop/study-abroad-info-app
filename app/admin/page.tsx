@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getExternalSourceSnapshots } from "@/lib/external-source-snapshots.server";
 import {
   getCatalogStats,
+  getLaunchMetrics,
   launchChecklist,
-  launchMetrics,
   requiredEnvKeys,
 } from "@/lib/launch-ops";
 
@@ -14,6 +14,7 @@ export const metadata = {
 
 export default function AdminPage() {
   const catalogStats = getCatalogStats();
+  const launchMetrics = getLaunchMetrics();
   const externalSourceSnapshots = getExternalSourceSnapshots();
 
   return (

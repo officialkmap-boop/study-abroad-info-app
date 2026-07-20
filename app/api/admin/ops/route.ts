@@ -1,22 +1,42 @@
 import {
   consultancyClaims,
+  getLaunchMetrics,
   launchChecklist,
-  launchMetrics,
-  moderationQueue,
   requiredEnvKeys,
-  sourceQueue,
   getCatalogStats,
 } from "@/lib/launch-ops";
 import {
   getExternalSourceSnapshots,
   getExternalSourceScrapeArtifact,
+  getSourceCoverage,
+  getSourceReviewQueue,
 } from "@/lib/external-source-snapshots.server";
 import { isAdminEmail } from "@/lib/auth-admin";
 import { isInternalOpsEnabled } from "@/lib/feature-flags";
+import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
+
+async function getModerationQueue() {
+  const supabase = getSupabaseAdminClient();
+
+  if (!supabase) {
+    return { available: false, reports: [] };
+  }
+
+  const { data, error } = await supabase
+    .from("reports")
+    .select("id,reason,status,created_at,reviewed_at,reviewed_by")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  return {
+    available: !error,
+    reports: error ? [] : (data ?? []),
+  };
+}
 
 export async function GET() {
   if (hasSupabaseBrowserEnv()) {
@@ -32,15 +52,19 @@ export async function GET() {
     return Response.json({ message: "Not found." }, { status: 404 });
   }
 
+  const moderation = await getModerationQueue();
+
   return Response.json({
     catalogStats: getCatalogStats(),
-    launchMetrics,
+    launchMetrics: getLaunchMetrics(),
     launchChecklist,
     requiredEnvKeys,
-    sourceQueue,
+    sourceCoverage: getSourceCoverage(),
+    sourceReviewQueue: getSourceReviewQueue(),
     externalSourceSnapshots: getExternalSourceSnapshots(),
     externalSourceScrapeArtifact: getExternalSourceScrapeArtifact(),
-    moderationQueue,
+    moderationQueue: moderation.reports,
+    moderationStorageAvailable: moderation.available,
     consultancyClaims,
   });
 }

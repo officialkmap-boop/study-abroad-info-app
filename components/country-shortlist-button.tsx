@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/lib/locale";
+import { getMainCopy } from "@/lib/main-copy";
 import {
   buildCountryShortlist,
   COUNTRY_SHORTLIST_EVENT,
@@ -12,6 +14,7 @@ import { syncCountryShortlist } from "@/lib/shortlist-sync";
 type CountryShortlistButtonProps = {
   slug: string;
   compact?: boolean;
+  locale?: Locale;
 };
 
 function readSavedSlugs() {
@@ -28,8 +31,10 @@ function writeEntries(entries: ReturnType<typeof readSavedSlugs>) {
 export function CountryShortlistButton({
   slug,
   compact = false,
+  locale = "en",
 }: CountryShortlistButtonProps) {
   const [saved, setSaved] = useState(false);
+  const copy = getMainCopy(locale);
 
   useEffect(() => {
     const sync = () => {
@@ -63,7 +68,7 @@ export function CountryShortlistButton({
     writeEntries(next);
     setSaved(next.some((item) => item.slug === slug));
 
-    const result = await syncCountryShortlist(next);
+    const result = await syncCountryShortlist(next, "replace");
     if (result.authenticated && result.synced) {
       writeEntries(result.entries);
       setSaved(result.entries.some((item) => item.slug === slug));
@@ -76,7 +81,7 @@ export function CountryShortlistButton({
       onClick={toggleSaved}
       className={saved ? "cta-saved" : compact ? "cta-secondary cta-sm" : "cta-secondary"}
     >
-      {saved ? "Saved country" : "Save country"}
+      {saved ? copy.common.savedCountry : copy.common.saveCountry}
     </button>
   );
 }

@@ -1,3 +1,5 @@
+import { getCountryResearch } from "@/lib/country-research";
+
 export type SourceRecord = {
   label: string;
   url: string;
@@ -34,10 +36,10 @@ export type DestinationProfile = {
   tuitionBand: string;
   livingBand: string;
   annualCostBDT: {
-    annualLow: number;
-    annualHigh: number;
-    monthlyLow: number;
-    monthlyHigh: number;
+    annualLow: number | null;
+    annualHigh: number | null;
+    monthlyLow: number | null;
+    monthlyHigh: number | null;
     snapshotDate: string;
   };
   scholarshipsNote: string;
@@ -88,6 +90,7 @@ export type CommunityPost = {
   summary: string;
   excerpt: string;
   promotedToEvidence: boolean;
+  sourceUrl?: string;
 };
 
 export type ConsultancyProfile = {
@@ -1298,6 +1301,59 @@ export const destinationProfiles: DestinationProfile[] = [
   },
 ];
 
+const launchDestinationSlugs = ["germany", "canada", "uk", "australia", "usa"] as const;
+
+export function getLaunchDestinationProfiles() {
+  return destinationProfiles
+    .filter((destination) =>
+      launchDestinationSlugs.includes(
+        destination.slug as (typeof launchDestinationSlugs)[number],
+      ),
+    )
+    .map((destination) => {
+      const research = getCountryResearch(destination.slug);
+
+      if (!research) {
+        return destination;
+      }
+
+      return {
+        ...destination,
+        overview: research.decision.fit,
+        banglaSummary: research.decision.caution,
+        bestFitProfiles: research.decision.advantages,
+        admissionRoute: [
+          research.education.undergraduate,
+          research.education.postgraduate,
+          research.education.bangladeshCaveat,
+        ],
+        consultancyNotes:
+          "Consultancy support is optional. Keep official sources and the institution as the decision authority.",
+        tags: ["Sources checked 20 Jul 2026", research.currency, "Bangladesh planning"],
+        tuitionBand: `${research.costs.tuitionUndergraduate.display} Undergraduate. ${research.costs.tuitionPostgraduate.display} Postgraduate.`,
+        livingBand: research.costs.living.display,
+        scholarshipsNote:
+          research.scholarships[0]?.realism ?? "No published national award record yet.",
+        visaBasics: research.costs.proofOfFunds.display,
+        workReality: research.work.display,
+        lastVerifiedAt: "20 July 2026",
+        sourceCards: [],
+        evidence: [] as EvidenceQuote[],
+        annualCostBDT: {
+          annualLow: null,
+          annualHigh: null,
+          monthlyLow: null,
+          monthlyHigh: null,
+          snapshotDate: "Human cost review required",
+        },
+      };
+    });
+}
+
+export function getLaunchDestinationBySlug(slug: string) {
+  return getLaunchDestinationProfiles().find((destination) => destination.slug === slug);
+}
+
 export const scholarshipListings: ScholarshipListing[] = [
   {
     slug: "daad-germany",
@@ -1703,6 +1759,23 @@ export const consultancyProfiles: ConsultancyProfile[] = [
   },
 ];
 
+export function getPublicConsultancyProfiles() {
+  return consultancyProfiles.filter((profile) => {
+    try {
+      const hostname = new URL(profile.website).hostname.toLowerCase();
+
+      return (
+        hostname !== "example.com" &&
+        profile.verificationStatus === "Verified business profile" &&
+        profile.claimStatus === "Claimed" &&
+        profile.moderationFlags.length === 0
+      );
+    } catch {
+      return false;
+    }
+  });
+}
+
 export const methodSections: MethodSection[] = [
   {
     title: "How we rank sources",
@@ -1739,8 +1812,26 @@ export function getScholarshipsForDestination(destinationSlug: string) {
   );
 }
 
+export function getLaunchScholarshipListings() {
+  const launchSlugs = new Set(getLaunchDestinationProfiles().map((destination) => destination.slug));
+
+  return scholarshipListings.filter((scholarship) => launchSlugs.has(scholarship.destinationSlug));
+}
+
+export function getLaunchCommunityPosts() {
+  const launchSlugs = new Set(getLaunchDestinationProfiles().map((destination) => destination.slug));
+
+  return communityPosts.filter(
+    (post) =>
+      launchSlugs.has(post.destinationSlug) &&
+      post.moderationStatus === "approved" &&
+      typeof post.sourceUrl === "string" &&
+      /^https:\/\//.test(post.sourceUrl),
+  );
+}
+
 export function getCommunityPostBySlug(slug: string) {
-  return communityPosts.find((post) => post.slug === slug);
+  return getLaunchCommunityPosts().find((post) => post.slug === slug);
 }
 
 export function getConsultancyBySlug(slug: string) {

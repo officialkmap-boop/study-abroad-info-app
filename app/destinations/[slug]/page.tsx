@@ -2,28 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountryShortlistButton } from "@/components/country-shortlist-button";
+import { CountryEvidence } from "@/components/country-evidence";
+import { CommunitySignalPanel } from "@/components/community-signal-panel";
 import {
   buildUniversityDecisionCards,
   getCountryTrackInsight,
   getFamilySummary,
   getPriorityOption,
   getStudyTrack,
-  getTopTracks,
   normalizeLevel,
   normalizePriority,
   normalizeTrack,
 } from "@/lib/decision-data";
 import { MotionReveal } from "@/components/motion-reveal";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import {
-  communityPosts,
-  destinationProfiles,
-  getDestinationBySlug,
-  getScholarshipsForDestination,
+  getLaunchCommunityPosts,
+  getLaunchDestinationBySlug,
+  getLaunchDestinationProfiles,
 } from "@/lib/site-data";
 import {
-  getExternalSourceSnapshotsForDestination,
+  getCheckedOfficialResearchRoutesForDestination,
+  getCheckedScholarshipResearchRoutesForDestination,
   getOfficialSourceCardsForDestination,
+  getPublishedExternalSourceSnapshotsForDestination,
 } from "@/lib/external-source-snapshots.server";
 
 type PageProps = {
@@ -37,15 +38,19 @@ type PageProps = {
   }>;
 };
 
+// This launch is intentionally limited to the paths returned below. Next.js
+// otherwise renders unknown dynamic parameters on demand before notFound().
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
-  return destinationProfiles.map((destination) => ({ slug: destination.slug }));
+  return getLaunchDestinationProfiles().map((destination) => ({ slug: destination.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const destination = getDestinationBySlug(slug);
+  const destination = getLaunchDestinationBySlug(slug);
 
   if (!destination) {
     return { title: "Destination not found" };
@@ -63,7 +68,7 @@ export default async function DestinationDetailPage({
 }: PageProps) {
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
-  const destination = getDestinationBySlug(slug);
+  const destination = getLaunchDestinationBySlug(slug);
 
   if (!destination) {
     notFound();
@@ -91,25 +96,22 @@ export default async function DestinationDetailPage({
   );
   const selectedTrackLabel = getStudyTrack(selectedTrack).label;
   const selectedPriorityLabel = getPriorityOption(selectedPriority).label;
-  const scholarships = getScholarshipsForDestination(destination.slug);
-  const relatedPosts = communityPosts.filter(
+  const familyBudget = Number(resolvedSearchParams?.budget ?? "0");
+  const scholarships = getCheckedScholarshipResearchRoutesForDestination(
+    destination.slug,
+  );
+  const relatedPosts = getLaunchCommunityPosts().filter(
     (post) => post.destinationSlug === destination.slug,
   );
-  const officialSnapshots = getExternalSourceSnapshotsForDestination(
+  const officialSnapshots = getPublishedExternalSourceSnapshotsForDestination(
     destination.slug,
   ).slice(0, 3);
-  const sourceCards = [...destination.sourceCards, ...getOfficialSourceCardsForDestination(destination.slug)].filter(
-    (card, index, cards) =>
-      cards.findIndex((candidate) => candidate.url === card.url) === index,
-  );
-  const trackBackedUniversityCards = universityCards
-    .map((university) => ({
-      university,
-      trackInsight: getUniversityTrackOfficialInsight(university.name, selectedTrack),
-    }))
-    .filter((item) => item.trackInsight);
-  const bestForLine = `${destination.name} works best for ${selectedTrackLabel.toLowerCase()} students who want a clearer path under the ${selectedPriorityLabel.toLowerCase()} lens.`;
-  const avoidIfLine = `Avoid treating this as an easy answer if the family cannot absorb ${trackInsight.watchOut.toLowerCase()}`;
+  const officialResearchRoutes = getCheckedOfficialResearchRoutesForDestination(
+    destination.slug,
+  ).slice(0, 6);
+  const sourceCards = getOfficialSourceCardsForDestination(destination.slug);
+  const reviewBeforeShortlistLine = `Review the current programme, fee, scholarship, and official policy evidence before treating ${destination.name} as a ${selectedTrackLabel.toLowerCase()} option under the ${selectedPriorityLabel.toLowerCase()} lens.`;
+  const avoidIfLine = `Avoid treating this as an easy answer if the family cannot complete ${trackInsight.watchOut.toLowerCase()}`;
 
   return (
     <MotionReveal>
@@ -121,8 +123,8 @@ export default async function DestinationDetailPage({
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
         <article data-motion-item data-motion-accent className="signal-panel rounded-[2rem] p-7 md:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="section-label">Country scorecard</span>
-            <span className="chip">Last checked {destination.lastVerifiedAt}</span>
+            <span className="section-label">Country research page</span>
+            <span className="chip">Current official checks required</span>
             <span className="chip">{selectedTrackLabel}</span>
             <span className="chip">{selectedLevel}</span>
             {activeSubject ? <span className="chip">{activeSubject}</span> : null}
@@ -150,12 +152,12 @@ export default async function DestinationDetailPage({
             <CountryShortlistButton slug={destination.slug} compact />
             <Link
               href={{
-                pathname: "/advisor",
+                pathname: "/reality-check",
                 query: { track: selectedTrack, priority: selectedPriority },
               }}
               className="cta-secondary cta-sm"
             >
-              Ask advisor about this country
+              Check this route
             </Link>
             <Link href="/sources-and-method" className="cta-secondary cta-sm">
               Check sources
@@ -177,28 +179,10 @@ export default async function DestinationDetailPage({
             <p className="mt-4 text-base leading-8 text-[var(--foreground)]">
               {trackInsight.summary}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {getTopTracks(destination.slug).map((track) => (
-                <Link
-                  key={track.slug}
-                  href={{
-                    pathname: `/destinations/${destination.slug}`,
-                    query: {
-                      ...resolvedSearchParams,
-                      priority: selectedPriority,
-                      track: track.slug,
-                    },
-                  }}
-                  className="chip"
-                >
-                  {track.shortLabel}
-                </Link>
-              ))}
-            </div>
             <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-[rgba(255,255,255,0.78)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
-              {trackBackedUniversityCards.length
-                ? `${trackBackedUniversityCards.length} university picks in this country already have official ${selectedTrackLabel.toLowerCase()} program signals, so this scorecard is backed by more than country-level rules alone.`
-                : `This country still has a useful ${selectedTrackLabel.toLowerCase()} signal, but the official program-proof layer is thinner here than in the strongest destinations.`}
+              University-specific programme claims are shown only after their
+              official pages have passed review. Use the university explorer to
+              save options, then confirm current programme details directly.
             </div>
             <div className="mt-4 rounded-[1.3rem] border border-[var(--line)] bg-[rgba(255,255,255,0.78)] px-4 py-4 text-sm leading-7 text-[var(--foreground)]">
               <p>{trackInsight.levelLens}</p>
@@ -209,13 +193,13 @@ export default async function DestinationDetailPage({
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                Best for
+                Review before shortlisting
               </h2>
               <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-                {bestForLine}
+                {reviewBeforeShortlistLine}
               </p>
               <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                Strongest lanes: {trackInsight.topSubjects.join(", ")}
+                {trackInsight.subjectLens}
               </p>
             </section>
             <section className="leaderboard-row rounded-[1.6rem] p-5">
@@ -246,11 +230,11 @@ export default async function DestinationDetailPage({
             </section>
             <section className="leaderboard-row rounded-[1.6rem] p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                Annual BDT range
+                First-year cost plan
               </h2>
               <p className="mt-3 text-sm leading-7">
-                BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                {destination.annualCostBDT.annualHigh.toLocaleString()}
+                Add a current programme fee, city living estimate, insurance, and
+                setup costs in BDT before judging affordability.
               </p>
             </section>
           </div>
@@ -260,14 +244,34 @@ export default async function DestinationDetailPage({
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Scholarships
               </h2>
-              <p className="mt-3 text-sm leading-7">{trackInsight.scholarshipLens}</p>
+              <p className="mt-3 text-sm leading-7">
+                Use these successfully checked official pages as a discovery list.
+                Research-only means the link works but its content still awaits human
+                review. Confirm funding, eligibility, deadlines, and documents before
+                they affect your budget or application plan.
+              </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {scholarships.map((scholarship) => (
-                  <li key={scholarship.slug} className="chip">
-                    {scholarship.name}
+                  <li key={scholarship.id}>
+                    <a
+                      href={scholarship.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="chip text-[var(--brand)]"
+                    >
+                      {scholarship.label} · {scholarship.reviewStatus === "human-reviewed"
+                        ? "human reviewed"
+                        : "research only"} <span aria-hidden="true">↗</span>
+                    </a>
                   </li>
                 ))}
               </ul>
+              {!scholarships.length ? (
+                <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+                  No successful, current official scholarship route is available for
+                  this destination. Check the source method page for review status.
+                </p>
+              ) : null}
             </section>
             <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -288,20 +292,28 @@ export default async function DestinationDetailPage({
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Visa basics
               </h2>
-              <p className="mt-3 text-sm leading-7">{destination.visaBasics}</p>
+              <p className="mt-3 text-sm leading-7">
+                Verify the current visa route, financial proof, and document
+                requirements on the approved official sources below before you apply.
+              </p>
             </section>
             <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Work and compliance
               </h2>
-              <p className="mt-3 text-sm leading-7">{trackInsight.workLens}</p>
+              <p className="mt-3 text-sm leading-7">
+                Student-work permission, conditions, and post-study options can
+                change. Use the currently approved official source before treating
+                income as part of your funding plan.
+              </p>
             </section>
             <section className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                 Outcome and mobility
               </h2>
               <p className="mt-3 text-sm leading-7">
-                {familySummary.outcomeLabel}
+                Treat any post-study pathway as conditional, not guaranteed. Check
+                the current official rules for your intended route.
               </p>
             </section>
           </div>
@@ -311,7 +323,8 @@ export default async function DestinationDetailPage({
               Compliance risk
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-              {trackInsight.watchOut}
+              Do not make a financial commitment until the current official visa,
+              work, and enrolment requirements have been checked for your case.
             </p>
           </div>
 
@@ -329,7 +342,7 @@ export default async function DestinationDetailPage({
             </div>
 
             <div className="mt-5 grid gap-4">
-              {officialSnapshots.map((snapshot) => (
+              {officialSnapshots.length ? officialSnapshots.map((snapshot) => (
                 <article
                   key={snapshot.id}
                   className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -368,7 +381,55 @@ export default async function DestinationDetailPage({
                     <span className="chip">Checked {snapshot.lastScrapedAt}</span>
                   </div>
                 </article>
-              ))}
+              )) : officialResearchRoutes.length ? (
+                <>
+                  <p className="rounded-[1.6rem] border border-[rgba(183,101,40,0.2)] bg-[rgba(183,101,40,0.08)] p-5 text-sm leading-7 text-[var(--foreground)]">
+                    These official links passed an availability check, but their
+                    content is still awaiting human review. Use them for direct
+                    research only; StudyJatra is not asserting a rule, amount,
+                    deadline, or eligibility condition from them yet.
+                  </p>
+                  {officialResearchRoutes.map((route) => (
+                    <article
+                      key={route.id}
+                      className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="font-semibold">{route.label}</p>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="chip">Official source</span>
+                          <span className="chip">
+                            {route.reviewStatus === "human-reviewed"
+                              ? "Human reviewed"
+                              : "Research only"}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                        Open the primary source and verify the current details for
+                        your own course, application, and circumstances.
+                      </p>
+                      <div className="mt-5 flex flex-wrap items-center gap-3">
+                        <a
+                          href={route.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="cta-secondary cta-sm"
+                        >
+                          Open official page
+                        </a>
+                        <span className="chip">Link checked {route.lastCheckedAt}</span>
+                      </div>
+                    </article>
+                  ))}
+                </>
+              ) : (
+                <p className="rounded-[1.6rem] border border-dashed border-[var(--line)] bg-white/70 p-5 text-sm leading-7 text-[var(--muted)]">
+                  No successful, current official route is available for this
+                  destination. Check the source method page before relying on a rule
+                  or deadline.
+                </p>
+              )}
             </div>
           </section>
 
@@ -377,7 +438,7 @@ export default async function DestinationDetailPage({
               <div>
                 <span className="section-label">University picks</span>
                 <h2 className="display-copy mt-4 text-3xl font-semibold">
-                  Nine universities worth opening first for {selectedTrackLabel.toLowerCase()}
+                  Nine university cards to review for {selectedTrackLabel.toLowerCase()}
                 </h2>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -396,13 +457,6 @@ export default async function DestinationDetailPage({
 
             <div className="mt-5 grid gap-4">
               {universityCards.map((university) => (
-                (() => {
-                  const trackInsight = getUniversityTrackOfficialInsight(
-                    university.name,
-                    selectedTrack,
-                  );
-
-                  return (
                 <article
                   key={university.name}
                   className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -416,19 +470,11 @@ export default async function DestinationDetailPage({
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <span className="chip">{university.internationalStudentSignal}</span>
-                      {trackInsight ? (
-                        <span className="chip">Official {getStudyTrack(selectedTrack).shortLabel} signal</span>
-                      ) : null}
                     </div>
                   </div>
                   <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
-                    Strongest for: {university.strongestSubjects.join(", ")}
+                    Programme review: {university.strongestSubjects.join(", ")}
                   </p>
-                  {trackInsight ? (
-                    <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
-                      {trackInsight.summary}
-                    </div>
-                  ) : null}
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
                     <div className="rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] px-4 py-3 text-sm leading-7 text-[var(--foreground)]">
                       {university.costLens}
@@ -467,8 +513,6 @@ export default async function DestinationDetailPage({
                     </Link>
                   </div>
                 </article>
-                  );
-                })()
               ))}
             </div>
           </section>
@@ -477,10 +521,14 @@ export default async function DestinationDetailPage({
         <aside className="space-y-6">
           <section data-motion-item className="reading-panel rounded-[2rem] p-6">
             <h2 className="display-copy text-2xl font-semibold">
-              Recent student evidence
+              Community signals, not official facts
             </h2>
+            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+              These reports can help you ask better questions. They do not verify
+              visa rules, work rights, fees, scholarships, or outcomes.
+            </p>
             <div className="mt-5 space-y-4">
-              {destination.evidence.map((item) => (
+              {destination.evidence.length ? destination.evidence.map((item) => (
                 <div
                   key={item.id}
                   className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4"
@@ -496,14 +544,20 @@ export default async function DestinationDetailPage({
                     {item.sourceKind} - {item.publicUsername}
                   </p>
                 </div>
-              ))}
+              )) : (
+                <p className="rounded-[1.4rem] border border-dashed border-[var(--line)] bg-white/70 p-4 text-sm leading-7 text-[var(--muted)]">
+                  No attributable community signal is published for this destination
+                  yet. Open the official sources and use your own questions when
+                  speaking with students or consultancies.
+                </p>
+              )}
             </div>
           </section>
 
           <section data-motion-item className="reading-panel rounded-[2rem] p-6">
             <h2 className="display-copy text-2xl font-semibold">Source cards</h2>
             <div className="mt-5 flex flex-col gap-3">
-              {sourceCards.slice(0, 6).map((source) => (
+              {sourceCards.length ? sourceCards.slice(0, 6).map((source) => (
                 <a
                   key={source.url}
                   href={source.url}
@@ -516,10 +570,14 @@ export default async function DestinationDetailPage({
                     {source.note}
                   </p>
                   <p className="mt-2 text-xs text-[var(--muted)]">
-                    {source.type} - Checked {source.lastVerifiedAt}
+                    {source.type} - Official source; check current terms
                   </p>
                 </a>
-              ))}
+              )) : (
+                <p className="text-sm leading-7 text-[var(--muted)]">
+                  No current official source card is available until the review queue is cleared.
+                </p>
+              )}
             </div>
           </section>
 
@@ -529,17 +587,17 @@ export default async function DestinationDetailPage({
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
               Use these once this country already looks plausible. They should
-              help you pressure-test the path, not replace the scorecard.
+              help you pressure-test the path, not replace current official checks.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href={{
-                  pathname: "/advisor",
+                  pathname: "/reality-check",
                   query: { track: selectedTrack, priority: selectedPriority },
                 }}
                 className="cta-secondary cta-sm"
               >
-                Open advisor
+                Run Reality Check
               </Link>
               <Link href="/community" className="cta-secondary cta-sm">
                 Read student evidence
@@ -570,6 +628,16 @@ export default async function DestinationDetailPage({
           ) : null}
         </aside>
       </div>
+      <CountryEvidence
+        budget={Number.isFinite(familyBudget) ? familyBudget : 0}
+        level={selectedLevel}
+        slug={destination.slug}
+      />
+      <CommunitySignalPanel
+        entityName={destination.name}
+        entitySlug={destination.slug}
+        entityType="country"
+      />
     </section>
     </MotionReveal>
   );

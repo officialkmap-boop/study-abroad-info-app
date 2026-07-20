@@ -3,26 +3,35 @@ import { CountryCompareShortlistStatus } from "@/components/country-compare-shor
 import { CountryShortlistButton } from "@/components/country-shortlist-button";
 import { MotionReveal } from "@/components/motion-reveal";
 import {
-  getDestinationOutcomeSnapshot,
   getFamilySummary,
+  getDestinationResearchRoutes,
   getPriorityOption,
-  getRankedDestinationMatches,
   normalizeLevel,
   getStudyTrack,
   normalizePriority,
   normalizeTrack,
 } from "@/lib/decision-data";
+import { getRequestLocale } from "@/lib/locale.server";
+import { getMainCopy } from "@/lib/main-copy";
 import {
-  communityPosts,
-  destinationProfiles,
-  getScholarshipsForDestination,
+  getLaunchCommunityPosts,
+  getLaunchDestinationProfiles,
 } from "@/lib/site-data";
-import { getExternalSourceSnapshotsForDestination } from "@/lib/external-source-snapshots.server";
+import {
+  getCheckedOfficialResearchRoutesForDestination,
+  getCheckedScholarshipResearchRoutesForDestination,
+} from "@/lib/external-source-snapshots.server";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
 
 export const metadata = {
   title: "Compare countries",
   description:
-    "Compare shortlisted countries side by side by scholarship practicality, housing and living pressure, work difficulty, and long-term realism.",
+    "Compare student-selected countries with current official source routes, a verified-input cost plan, scholarship research, and next checks.",
 };
 
 type CompareCountriesPageProps = {
@@ -39,6 +48,8 @@ type CompareCountriesPageProps = {
 export default async function CompareCountriesPage({
   searchParams,
 }: CompareCountriesPageProps) {
+  const locale = await getRequestLocale();
+  const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
   const priority = normalizePriority(resolvedSearchParams?.priority);
@@ -57,8 +68,8 @@ export default async function CompareCountriesPage({
       .map((item) => item.trim())
       .filter(Boolean) ?? [];
 
-  const ranked = getRankedDestinationMatches(
-    destinationProfiles,
+  const researchRoutes = getDestinationResearchRoutes(
+    getLaunchDestinationProfiles(),
     track,
     priority,
     Number.isNaN(budget) ? 0 : budget,
@@ -68,28 +79,38 @@ export default async function CompareCountriesPage({
 
   const comparedCountries = slugs
     .slice(0, 3)
-    .map((slug) => ranked.find((item) => item.destination.slug === slug))
-    .filter((item): item is (typeof ranked)[number] => Boolean(item))
+    .map((slug) => researchRoutes.find((item) => item.destination.slug === slug))
+    .filter((item): item is (typeof researchRoutes)[number] => Boolean(item))
     .map((item) => {
-      const outcome = getDestinationOutcomeSnapshot(item.destination);
       const family = getFamilySummary(item.destination, track);
-      const scholarships = getScholarshipsForDestination(item.destination.slug).slice(0, 3);
-      const officialSnapshots = getExternalSourceSnapshotsForDestination(
+      const scholarships = getCheckedScholarshipResearchRoutesForDestination(
         item.destination.slug,
-      ).slice(0, 1);
-      const relatedPosts = communityPosts
+      ).slice(0, 3);
+      const officialRoutes = getCheckedOfficialResearchRoutesForDestination(
+        item.destination.slug,
+      ).slice(0, 3);
+      const relatedPosts = getLaunchCommunityPosts()
         .filter((post) => post.destinationSlug === item.destination.slug)
         .slice(0, 2);
+      const research = getCountryResearch(item.destination.slug);
+      if (!research) return null;
+      const assessment = getBudgetAssessment(
+        item.destination.slug,
+        level,
+        Number.isNaN(budget) ? 0 : budget,
+      );
 
       return {
         ...item,
         family,
-        outcome,
         scholarships,
-        officialSnapshots,
+        officialRoutes,
         relatedPosts,
+        research,
+        assessment,
       };
-    });
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <MotionReveal>
@@ -128,15 +149,12 @@ export default async function CompareCountriesPage({
         </div>
 
         <div className="mt-6 max-w-4xl" data-motion-item data-motion-accent>
-          <span className="section-label">Country compare</span>
+          <span className="section-label">{copy.compareCountries.eyebrow}</span>
           <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
-            Compare the countries before the university logos pull you too early.
+            {copy.compareCountries.title}
           </h1>
           <p className="hero-subcopy mt-5">
-            This view is for the first hard filter. Put the countries side by side
-            and ask which one still feels honest once {selectedTrack.label.toLowerCase()},
-            scholarship practicality, living pressure, work rules, and family explanation
-            are all read together.
+            {copy.compareCountries.intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
@@ -157,13 +175,10 @@ export default async function CompareCountriesPage({
               <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">How to read this</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
-                  Start with country truth, not university excitement.
+                  {copy.compareCountries.readTitle}
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  For {level.toLowerCase()} {selectedTrack.label.toLowerCase()}, a country only deserves deeper
-                  university browsing if the scholarship path is believable, the living
-                  and housing story is survivable, and the work or long-term outcome logic
-                  still makes sense for a Bangladeshi family.
+                  {copy.compareCountries.readBody}
                 </p>
                 <CountryCompareShortlistStatus
                   mode="summary"
@@ -174,11 +189,11 @@ export default async function CompareCountriesPage({
 
               <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Compare with discipline
+                  {copy.compareCountries.disciplineTitle}
                 </p>
                 <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--foreground)]">
                   <li>- Let subject fit narrow the field first, then let cost and scholarship realism do the cutting.</li>
-                  <li>- Use living-band and housing pressure as part of the country decision, not as a late afterthought.</li>
+                  <li>- Build a verified-input city living plan early, not as a late afterthought.</li>
                   <li>- Read work rules as support, not rescue, unless the family can survive without them.</li>
                   <li>- If two countries still look similar, prefer the one whose risks are easier to explain at home.</li>
                 </ul>
@@ -190,13 +205,12 @@ export default async function CompareCountriesPage({
                 ({
                   destination,
                   family,
-                  fitsBudget,
                   insight,
-                  officialSnapshots,
-                  outcome,
+                  officialRoutes,
                   relatedPosts,
+                  research,
+                  assessment,
                   scholarships,
-                  withinBudget,
                 }) => (
                   <article
                     key={destination.slug}
@@ -211,24 +225,18 @@ export default async function CompareCountriesPage({
                       </div>
                       <div className="flex flex-wrap gap-2">
                         <span className="chip">{insight.fitBand}</span>
-                        <span className="chip">
-                          {withinBudget
-                            ? "Comfortable budget fit"
-                            : fitsBudget
-                              ? "Possible with discipline"
-                              : "Budget stretch"}
-                        </span>
+                        <span className="chip">{assessment.label}</span>
                       </div>
                     </div>
 
                     <div className="mt-4 space-y-3 text-sm md:mt-5 md:space-y-4">
                       <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                          Best for
+                          Research status
                         </p>
                         <p className="mt-2 leading-7">{insight.summary}</p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          Strongest lanes: {insight.topSubjects.join(", ")}
+                          Programme review: {insight.subjectLens}
                         </p>
                       </div>
 
@@ -236,16 +244,23 @@ export default async function CompareCountriesPage({
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Scholarship practicality
                         </p>
-                        <p className="mt-2 leading-7">{insight.scholarshipLens}</p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          {destination.scholarshipsNote}
+                          {research.scholarships[0]?.name}: {research.scholarships[0]?.realism}
                         </p>
                         {scholarships.length ? (
                           <div className="mt-3 flex flex-wrap gap-2">
                             {scholarships.map((scholarship) => (
-                              <span key={scholarship.slug} className="chip">
-                                {scholarship.name}
-                              </span>
+                              <a
+                                key={scholarship.id}
+                                href={scholarship.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="chip text-[var(--brand)]"
+                              >
+                                {scholarship.label} · {scholarship.reviewStatus === "human-reviewed"
+                                  ? "human reviewed"
+                                  : "research only"} <span aria-hidden="true">↗</span>
+                              </a>
                             ))}
                           </div>
                         ) : null}
@@ -256,12 +271,16 @@ export default async function CompareCountriesPage({
                           Cost and housing pressure
                         </p>
                         <p className="mt-2 leading-7">
-                          BDT {destination.annualCostBDT.annualLow.toLocaleString()} -{" "}
-                          {destination.annualCostBDT.annualHigh.toLocaleString()} yearly
+                          <strong>{getTuitionFact(research, level).display}</strong>
                         </p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          {destination.livingBand}
+                          {research.costs.living.display}. {research.bdtRate.display}.
                         </p>
+                        {assessment.planningFloorBdt ? (
+                          <p className="mt-2 leading-7 text-[var(--foreground)]">
+                            Sourced planning floor: {formatBdtCompact(assessment.planningFloorBdt)} before programme-specific charges and contingency.
+                          </p>
+                        ) : null}
                         <p className="mt-2 leading-7 text-[var(--muted)]">
                           {family.totalCostLabel}
                         </p>
@@ -271,18 +290,17 @@ export default async function CompareCountriesPage({
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                           Work and long-term reality
                         </p>
-                        <p className="mt-2 leading-7">{outcome.workRules}</p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          {outcome.payRange}
+                          <strong>Work:</strong> {research.work.display}
                         </p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          {outcome.prLens}
+                          <strong>Post-study:</strong> {research.postStudy.display}
                         </p>
                       </div>
 
                       <div className="rounded-[1.4rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
                         <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                          Student reality
+                          Community signals, not official facts
                         </p>
                         {relatedPosts.length ? (
                           <>
@@ -300,15 +318,31 @@ export default async function CompareCountriesPage({
                         )}
                       </div>
 
-                      {officialSnapshots[0] ? (
+                      {officialRoutes.length ? (
                         <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                           <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                            Official fact to verify next
+                            Official research routes
                           </p>
-                          <p className="mt-2 leading-7">{officialSnapshots[0].whyItMatters}</p>
                           <p className="mt-2 leading-7 text-[var(--muted)]">
-                            {officialSnapshots[0].highlights[0]}
+                            These links passed an availability check. Research-only
+                            content is still awaiting human review and does not support
+                            a StudyJatra claim yet.
                           </p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {officialRoutes.map((route) => (
+                              <a
+                                key={route.id}
+                                href={route.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="chip text-[var(--brand)]"
+                              >
+                                {route.label} · {route.reviewStatus === "human-reviewed"
+                                  ? "human reviewed"
+                                  : "research only"} <span aria-hidden="true">↗</span>
+                              </a>
+                            ))}
+                          </div>
                         </div>
                       ) : null}
 
@@ -325,6 +359,27 @@ export default async function CompareCountriesPage({
                     <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       <Link
                         href={{
+                          pathname: "/cost-planner",
+                          query: {
+                            destination: destination.slug,
+                            ...(budget > 0 ? { budget } : {}),
+                          },
+                        }}
+                        className="cta-primary cta-sm w-full sm:w-auto"
+                      >
+                        Build cost plan
+                      </Link>
+                      <Link
+                        href={{
+                          pathname: "/scholarships",
+                          query: { destination: destination.name },
+                        }}
+                        className="cta-secondary cta-sm w-full sm:w-auto"
+                      >
+                        Check scholarships
+                      </Link>
+                      <Link
+                        href={{
                           pathname: `/destinations/${destination.slug}`,
                           query: {
                             ...(budget > 0 ? { budget } : {}),
@@ -334,11 +389,11 @@ export default async function CompareCountriesPage({
                             track,
                           },
                         }}
-                        className="cta-primary cta-sm w-full sm:w-auto"
+                        className="cta-secondary cta-sm w-full sm:w-auto"
                       >
                         Open country page
                       </Link>
-                      <CountryShortlistButton slug={destination.slug} compact />
+                      <CountryShortlistButton slug={destination.slug} compact locale={locale} />
                       <Link
                         href={{
                           pathname: `/destinations/${destination.slug}/universities`,

@@ -6,7 +6,7 @@ import {
   hasSupabaseBrowserEnv,
 } from "@/lib/supabase-config";
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   if (!hasSupabaseBrowserEnv()) {
     return NextResponse.next();
   }

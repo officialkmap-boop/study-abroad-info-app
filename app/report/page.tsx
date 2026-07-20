@@ -13,13 +13,26 @@ export default function ReportPage() {
   const submit = () => {
     startTransition(() => {
       void (async () => {
-        const response = await fetch("/api/report", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ reason, details }),
-        });
-        const payload = (await response.json()) as { message?: string };
-        setStatus(payload.message ?? "Thanks, your report was submitted.");
+        try {
+          const response = await fetch("/api/report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reason, details }),
+          });
+          const payload = (await response.json()) as { message?: string };
+
+          if (!response.ok) {
+            throw new Error(payload.message ?? "The report could not be sent.");
+          }
+
+          setStatus(payload.message ?? "Thanks, your report was submitted.");
+        } catch (submissionError) {
+          setStatus(
+            submissionError instanceof Error
+              ? submissionError.message
+              : "The report could not be sent. Please try again later.",
+          );
+        }
       })();
     });
   };
@@ -41,8 +54,9 @@ export default function ReportPage() {
 
           <div data-motion-item className="reading-panel mt-8 rounded-[2rem] p-6">
             <p className="mb-4 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--muted)]">
-              Reports are still in preview on this deployment. You can flag issues
-              here, but the persistent moderation inbox is not live yet.
+              Do not include passport details, financial account information, or
+              other sensitive personal data. The form confirms whether a report was
+              actually stored for moderation.
             </p>
             <label className="block space-y-2">
               <span className="text-sm font-semibold text-[var(--muted)]">
@@ -66,6 +80,7 @@ export default function ReportPage() {
                 rows={6}
                 value={details}
                 onChange={(event) => setDetails(event.target.value)}
+                maxLength={1600}
                 className="soft-field"
               />
             </label>

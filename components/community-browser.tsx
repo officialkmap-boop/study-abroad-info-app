@@ -69,6 +69,15 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
     },
   );
 
+  if (posts.length === 0) {
+    return (
+      <section className="reading-panel rounded-[2rem] p-6 text-[var(--muted)]">
+        No verified community signals are published yet. StudyJatra keeps this
+        section empty rather than presenting unattributable anecdotes as student evidence.
+      </section>
+    );
+  }
+
   return (
     <div ref={scopeRef} className="space-y-6">
       <section className="reading-panel rounded-[2rem] p-5 md:p-6">
@@ -115,8 +124,8 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <span className="chip">{filtered.length} evidence notes</span>
-          <span className="chip">{promotedCount} promoted into destination evidence</span>
+          <span className="chip">{filtered.length} community signals</span>
+          <span className="chip">{promotedCount} promoted into planning prompts</span>
           <span className="chip">Curated, read-only launch layer</span>
         </div>
       </section>
@@ -161,12 +170,12 @@ export function CommunityBrowser({ posts }: CommunityBrowserProps) {
         <aside className="space-y-5">
           <section className="reading-panel rounded-[2rem] p-6">
             <h2 className="display-copy text-2xl font-semibold">
-              What becomes evidence
+              What becomes a planning signal
             </h2>
             <ul className="mt-5 space-y-3 text-sm leading-7 text-[var(--ink-soft)]">
-              <li>Repeat patterns that help students make safer decisions.</li>
-              <li>Posts with enough detail to verify timing, cost, or process context.</li>
-              <li>Experiences that support destination fit, not just emotion.</li>
+              <li>Repeat patterns that help students ask safer questions.</li>
+              <li>Posts with enough detail to investigate timing, cost, or process context.</li>
+              <li>Experiences that suggest where official verification is needed.</li>
             </ul>
           </section>
 

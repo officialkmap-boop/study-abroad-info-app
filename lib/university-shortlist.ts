@@ -9,8 +9,17 @@ export type UniversityShortlistStatus =
   | "funding-dependent";
 
 export type UniversityShortlistEntry = {
+  evidenceSnapshot?: UniversityEvidenceSnapshot;
   slug: string;
   status: UniversityShortlistStatus;
+};
+
+export type UniversityEvidenceSnapshot = {
+  checkedAt: string;
+  programmeName: string;
+  reviewBy: string;
+  savedAt: string;
+  status: "official-programme-evidence";
 };
 
 export const universityShortlistStatusOptions: Array<{
@@ -69,8 +78,20 @@ export function parseUniversityShortlistEntries(value: string | null | undefined
           item.slug.length > 0
         ) {
           const status = item.status;
+          const snapshot = item.evidenceSnapshot;
+          const evidenceSnapshot =
+            snapshot &&
+            typeof snapshot === "object" &&
+            typeof snapshot.checkedAt === "string" &&
+            typeof snapshot.programmeName === "string" &&
+            typeof snapshot.reviewBy === "string" &&
+            typeof snapshot.savedAt === "string" &&
+            snapshot.status === "official-programme-evidence"
+              ? (snapshot as UniversityEvidenceSnapshot)
+              : undefined;
 
           return {
+            evidenceSnapshot,
             slug: item.slug,
             status:
               status === "apply" ||
@@ -93,6 +114,7 @@ export function buildUniversityShortlist(
   current: UniversityShortlistEntry[],
   slug: string,
   mode: "add" | "remove",
+  evidenceSnapshot?: Omit<UniversityEvidenceSnapshot, "savedAt">,
 ) {
   if (mode === "remove") {
     return current.filter((item) => item.slug !== slug);
@@ -102,9 +124,28 @@ export function buildUniversityShortlist(
     return current;
   }
 
-  return [...current, { slug, status: DEFAULT_UNIVERSITY_STATUS }].slice(
+  return [
+    ...current,
+    {
+      evidenceSnapshot: evidenceSnapshot
+        ? { ...evidenceSnapshot, savedAt: new Date().toISOString() }
+        : undefined,
+      slug,
+      status: DEFAULT_UNIVERSITY_STATUS,
+    },
+  ].slice(
     -UNIVERSITY_SHORTLIST_LIMIT,
   );
+}
+
+export function getUniversitySnapshotFreshness(
+  snapshot: UniversityEvidenceSnapshot | undefined,
+  now = new Date(),
+) {
+  if (!snapshot) return "missing" as const;
+  return new Date(`${snapshot.reviewBy}T23:59:59Z`).getTime() < now.getTime()
+    ? ("stale" as const)
+    : ("current" as const);
 }
 
 export function updateUniversityShortlistStatus(

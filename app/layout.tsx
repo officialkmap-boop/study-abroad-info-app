@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getRequestLocale } from "@/lib/locale.server";
 import "./globals.css";
 
 const display = Inter({
@@ -30,16 +31,18 @@ export const metadata: Metadata = {
     template: "%s | StudyJatra",
   },
   description:
-    "A Bangladesh-first platform that helps students compare subjects, countries, universities, costs, work rules, and realistic next steps.",
+    "A Bangladesh-first study abroad Reality Check with verified-input BDT planning, scholarship dependency, official sources, and family-ready next steps.",
   keywords: [
     "study abroad from Bangladesh",
     "Bangladesh scholarship search",
-    "Germany Canada UK Sweden Japan Korea China study guide",
+    "study abroad reality check Bangladesh",
+    "study abroad cost Bangladesh BDT",
+    "Bangladesh scholarship and university guide",
   ],
   openGraph: {
     title: "StudyJatra",
     description:
-      "Compare subjects, destinations, scholarships, costs, and grounded student evidence in one Bangladesh-first research platform.",
+      "Build a source-backed cost plan, assess scholarship dependency, and understand risk before you apply abroad.",
     url: siteUrl,
     siteName: "StudyJatra",
     type: "website",
@@ -48,23 +51,25 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "StudyJatra",
     description:
-      "A Bangladesh-first platform for subject-first study planning, scholarships, and grounded source-backed decisions.",
+      "A Bangladesh-first Reality Check for source-backed study abroad decisions.",
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getRequestLocale();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${display.variable} ${body.variable} ${bengali.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full">
         <div className="relative flex min-h-full flex-col">
-          <SiteHeader />
+          <SiteHeader locale={locale} />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </div>

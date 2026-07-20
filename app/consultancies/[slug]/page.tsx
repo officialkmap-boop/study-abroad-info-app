@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { MotionReveal } from "@/components/motion-reveal";
 import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
-import { getConsultancyBySlug } from "@/lib/site-data";
+import { getPublicConsultancyProfiles } from "@/lib/site-data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -13,7 +13,7 @@ export default async function ConsultancyDetailPage({ params }: PageProps) {
   }
 
   const { slug } = await params;
-  const consultancy = getConsultancyBySlug(slug);
+  const consultancy = getPublicConsultancyProfiles().find((profile) => profile.slug === slug);
 
   if (!consultancy) {
     notFound();

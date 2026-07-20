@@ -1,51 +1,59 @@
 {
-  "generatedAt": "2026-04-18T12:17:46.091Z",
-  "count": 22,
+  "generatedAt": "2026-07-19T14:56:24.009Z",
+  "count": 33,
   "results": [
     {
-      "id": "de-study-work",
-      "label": "Study and work",
-      "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/work",
+      "id": "de-residence-act-study-work",
+      "label": "Residence Act: higher education",
+      "url": "https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html",
       "keywords": [
-        "work",
-        "student",
-        "hours",
-        "study"
+        "higher education",
+        "140 working days",
+        "20 hours",
+        "temporary residence permit"
       ],
+      "changeState": "unchanged",
+      "contentHash": "728a14faeb7e7d6bead132ef0891a9dcedeecdc84abfb7359c536d8c75cd7d75",
+      "previousContentHash": "728a14faeb7e7d6bead132ef0891a9dcedeecdc84abfb7359c536d8c75cd7d75",
       "status": "ok",
-      "title": "Study and work",
-      "description": "Do you want to earn money while studying? The Federal Government&#039;s portal lists different options for working alongside your academic studies.",
-      "snippet": "Study and work Go to main navigation Go to content area To the homepage of Make it in Germany For skilled workers For employers illustrated globe Switch language Language selection DE EN ES FR Hide menu DE EN ES FR magnifying glass Show/Hide search Menu closed envelope "
+      "title": "Act on the Residence, Economic Activity and Integration of Foreigners in the Federal Territory&#185; (Residence Act &#8211; AufenthG)",
+      "description": "",
+      "snippet": "nt in accordance with subsection (2), sentence 1 no. 3 is waived if the foreigner is in education or training which leads to a recognised school, vocational or higher education qualification. Sentence 1 applies accordingly in the cases of section 26 (4). (3a) A permanent settlement permit is to be granted to the spouse of a foreigner who possesses a permanent settlement permit pursuant to section 18c if the spouse 1."
     },
     {
-      "id": "de-daad-work",
-      "label": "DAAD side jobs",
-      "url": "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/",
+      "id": "de-dhaka-study-visa",
+      "label": "Bangladesh study visa",
+      "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
       "keywords": [
-        "side jobs",
-        "students",
-        "Germany",
-        "work"
+        "study visa",
+        "appointment",
+        "documents",
+        "application"
       ],
+      "changeState": "unchanged",
+      "contentHash": "13cd7b91ed3801c9dbcf31085a83d192dbfd11579dfb6c85d9d63fceece4a53c",
+      "previousContentHash": "13cd7b91ed3801c9dbcf31085a83d192dbfd11579dfb6c85d9d63fceece4a53c",
       "status": "ok",
-      "title": "Side jobs - DAAD",
-      "description": "There are many ways for international students in Germany to earn money while they study, for example as wait staff, academic assistants or private tutors.",
-      "snippet": "Side jobs - DAAD Jump to content Cookie Consent To improve the website, the DAAD and third parties set cookies and process usage data . In doing so, the DAAD and third parties transfer usage data to third countries in which there is no level of data protection"
+      "title": "Information regarding Study Visa - Federal Foreign Office",
+      "description": "All Bangladeshi nationals who intend to go to the Federal Republic of Germany require a visa prior to their departure. An application may only be filed at the German Embassy Dhaka under the provision&amp;hellip;",
+      "snippet": "Information regarding Study Visa - Federal Foreign Office Navigation and service Straight to: Content Main menu Search German Embassy Dhaka Page navigation DE EN Start search What are you looking for? Content Please enter a search term Search Number of results found No suitable key"
     },
     {
-      "id": "de-prospects-after",
-      "label": "Prospects after graduation",
-      "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/prospects-after",
+      "id": "de-daad-scholarships",
+      "label": "Scholarships & Funding",
+      "url": "https://www.daad.de/en/studying-in-germany/scholarships/",
       "keywords": [
-        "18 months",
-        "job",
-        "graduation",
-        "EU Blue Card"
+        "scholarships",
+        "funding",
+        "scholarship database"
       ],
-      "status": "ok",
-      "title": "Prospects after graduation",
-      "description": "Just graduated from university? Get more information on your prospects after graduation on the Federal Government&#039;s portal.",
-      "snippet": "opic in the section “ Information for EU citizens ”. If you are from a third country , you have the possibility of obtaining a residence permit valid for up to 18 months to look for qualified employment . During these 18 months, you are allowed to take up any type of job. Please note that this type of residence permit is not renewable. The following requirements must be met in order to obtain a residence permit for 1"
+      "changeState": "check-failed",
+      "contentHash": "",
+      "previousContentHash": "",
+      "status": "error",
+      "title": "",
+      "description": "",
+      "snippet": "fetch failed"
     },
     {
       "id": "se-fees-costs",
@@ -57,10 +65,13 @@
         "scholarship",
         "budget"
       ],
+      "changeState": "unchanged",
+      "contentHash": "421f49efad5ddead1568a311b006ab643214bb449d6586988c19d960b253f926",
+      "previousContentHash": "421f49efad5ddead1568a311b006ab643214bb449d6586988c19d960b253f926",
       "status": "ok",
       "title": "Fees &amp; costs - Study in Sweden",
       "description": "Studying abroad is a huge investment. And Sweden isn&#x27;t, let&#x27;s say, the cheapest place in the world. Here&#x27;s what it&#x27;ll cost you to study here.",
-      "snippet": "ch Fees &amp; costs Studying abroad is a big investment of your time. And your money. 💸 And this is exactly what it’ll cost you to study here. Application fee Tuition fees Scholarships Living costs We know money’s an important topic. And we want to be as up front about what to expect as we can. So you know what fees you’ll pay. And what it’ll cost to live here. And since Sweden isn’t, let’s say, the cheapest place i"
+      "snippet": " Events Events abroad Online fairs Livestreams Search Fees &amp; costs What does it cost to study a bachelor’s or master’s programme in Sweden? Application fee Tuition fees Scholarships Living costs Studying abroad starts with big questions – what, where, why… and yes, how much? Before you decide to apply, it’s important to understand what costs might be involved. If you’re from outside the EU/EEA, you’ll be required"
     },
     {
       "id": "se-permits",
@@ -72,6 +83,9 @@
         "arrival",
         "permit"
       ],
+      "changeState": "unchanged",
+      "contentHash": "80efcb8b41ef518264023db198426c9530de4117192039d304f8c3275ff4c8b4",
+      "previousContentHash": "80efcb8b41ef518264023db198426c9530de4117192039d304f8c3275ff4c8b4",
       "status": "ok",
       "title": "Residence permit &amp; visas - Study in Sweden",
       "description": "You&#x27;ll need to fix some things before coming to Sweden. Like getting admitted to a university here. And applying for a visa or residence permit, if needed.",
@@ -87,10 +101,13 @@
         "one year",
         "maintenance"
       ],
+      "changeState": "unchanged",
+      "contentHash": "90002330bd05dac13ede7683ccd5429c3176b0bd7b05eebec60d4c6a67213af9",
+      "previousContentHash": "90002330bd05dac13ede7683ccd5429c3176b0bd7b05eebec60d4c6a67213af9",
       "status": "ok",
       "title": "Apply for a residence permit to seek employment after completing your studies in Sweden – Swedish Migration Agency",
       "description": "You have completed your higher education studies in Sweden and want to apply for a residence permit to look for work or investigate the possibilities of starting your own business here.",
-      "snippet": " after completing your studies in Sweden – Swedish Migration Agency Start Layer 1 Search My page Svenska Menu Start You want to extend Study You want to extend Look for work after completing your studies in Sweden You want to extend Look for work after completing your studies in Sweden You have completed your higher education studies in Sweden and want to apply for a residence permit to look for work or investigate t"
+      "snippet": "completing your studies in Sweden – Swedish Migration Agency Start Layer 1 Search Search My page Svenska Menu Start You want to extend Study You want to extend Look for work after completing your studies in Sweden You want to extend Look for work after completing your studies in Sweden You have completed your higher education studies in Sweden and want to apply for a residence permit to look for work or investigate t"
     },
     {
       "id": "jp-mext",
@@ -102,6 +119,9 @@
         "eligibility",
         "scholarship"
       ],
+      "changeState": "unchanged",
+      "contentHash": "4c8698844de8864178eeef6c6e6ee6b4cddcb4b23c90f0b4d5d93ec4ad22c42a",
+      "previousContentHash": "4c8698844de8864178eeef6c6e6ee6b4cddcb4b23c90f0b4d5d93ec4ad22c42a",
       "status": "ok",
       "title": "Japanese Government (MEXT) Scholarship｜Study in Japan Official Website",
       "description": "Government-approvedwebsite with useful information on studying in Japan, such as the education system, exams, scholarships, and Japan",
@@ -117,6 +137,9 @@
         "earnings",
         "part-time"
       ],
+      "changeState": "unchanged",
+      "contentHash": "07a5c1ec75491b0521fb2a7a35156275bad928731c3e0d71b3d8414f706f579b",
+      "previousContentHash": "07a5c1ec75491b0521fb2a7a35156275bad928731c3e0d71b3d8414f706f579b",
       "status": "ok",
       "title": "Part-Time Work｜Study in Japan Official Website",
       "description": "Government-approvedwebsite with useful information on studying in Japan, such as the education system, exams, scholarships, and Japan",
@@ -132,10 +155,31 @@
         "work",
         "Graduate"
       ],
+      "changeState": "unchanged",
+      "contentHash": "8503d36a533e7d5b3afb010d7a18a0bcdcc23b15bf53f0721674b354763a9b66",
+      "previousContentHash": "8503d36a533e7d5b3afb010d7a18a0bcdcc23b15bf53f0721674b354763a9b66",
       "status": "ok",
       "title": "Student visa : Overview - GOV.UK",
       "description": "Apply for a Student visa to study in the UK if you&#39;re 16 or over - eligibility, extend or switch your visa, how much it costs and how long it takes",
       "snippet": "u travel to the UK Step 5 : Check what you can bring into the UK with you Check what you can bring in your hand luggage Check what to do if you&#39;re bringing cash with you Check what goods you can bring with you Check what food, animals or plants you can bring into the UK Step 6 : Check what you need to show at the UK border Check what you need to show at the UK border Step 7 : After you arrive in the UK You might "
+    },
+    {
+      "id": "uk-student-visa-money",
+      "label": "Student visa financial requirement",
+      "url": "https://www.gov.uk/student-visa/money",
+      "keywords": [
+        "course fee",
+        "financial requirement",
+        "support yourself",
+        "CAS"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "ad05ee46134293423bf8ade77e645886ac547e5211655e09452ec304b89eaab8",
+      "previousContentHash": "ad05ee46134293423bf8ade77e645886ac547e5211655e09452ec304b89eaab8",
+      "status": "ok",
+      "title": "Student visa : Money you need - GOV.UK",
+      "description": "Apply for a Student visa to study in the UK if you&#39;re 16 or over - eligibility, extend or switch your visa, how much it costs and how long it takes",
+      "snippet": "st have enough money to pay for your course and support yourself in the UK. How much money you need depends on your circumstances and what you’re applying for. Course fee You need enough money to pay for your course for 1 academic year (up to 9 months). The amount you need to pay will be on your Confirmation of Acceptance for Studies ( CAS ). If you’ve been in the UK with a valid visa for at least 12 months, you do n"
     },
     {
       "id": "uk-graduate-visa",
@@ -147,10 +191,30 @@
         "18 months",
         "work"
       ],
+      "changeState": "unchanged",
+      "contentHash": "d134b5cb7e440af44406ad65b9226832522b4ae5dd49cd960c197b4415d32ef8",
+      "previousContentHash": "d134b5cb7e440af44406ad65b9226832522b4ae5dd49cd960c197b4415d32ef8",
       "status": "ok",
       "title": "Graduate visa: Overview - GOV.UK",
       "description": "Apply for a Graduate route visa if you’ve been on a student visa and want to stay in the UK to work - eligibility, fees, documents, extend, bring your partner and children.",
       "snippet": "Graduate visa: Overview - GOV.UK Cookies on GOV.UK We use some essential cookies to make this website work. We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services. We also use cookies set by"
+    },
+    {
+      "id": "uk-chevening-bangladesh",
+      "label": "Chevening in Bangladesh",
+      "url": "https://www.chevening.org/scholarship/bangladesh/",
+      "keywords": [
+        "Chevening",
+        "Bangladesh",
+        "applications"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "a2a23226bfaaff6c0390e3726df59c35d04052d1aef2a37a5c0d8988fbe156c5",
+      "previousContentHash": "a2a23226bfaaff6c0390e3726df59c35d04052d1aef2a37a5c0d8988fbe156c5",
+      "status": "ok",
+      "title": "Bangladesh (Chevening Scholarship) | Chevening",
+      "description": "Chevening Scholarships for Bangladeshis looking to study in the UK",
+      "snippet": "Bangladesh (Chevening Scholarship) | Chevening End Facebook Pixel Code --> Skip to content End Google Tag Manager (noscript) --> Resource Hub Application guidance Scholar support Alumni resources Scholarships Why study in the UK? Who can apply? Application timeline Find a"
     },
     {
       "id": "ca-off-campus",
@@ -162,10 +226,48 @@
         "study permit",
         "work"
       ],
-      "status": "error",
-      "title": "",
-      "description": "",
-      "snippet": "request timed out"
+      "changeState": "unchanged",
+      "contentHash": "a30092b2af0a3f2bc9ddac68b541588055b62c32a46c4d7f7ff9b1358db99197",
+      "previousContentHash": "a30092b2af0a3f2bc9ddac68b541588055b62c32a46c4d7f7ff9b1358db99197",
+      "status": "ok",
+      "title": "Work off campus as an international student  - Canada.ca",
+      "description": "Work off campus",
+      "snippet": " you. You need one to work in Canada. To&nbsp; apply for a SIN to work off campus , you must have 1 of these conditions printed on your study permit: \"May work 24 hours per week off campus or full-time during regular breaks if meeting criteria outlined in&nbsp; paragraph 186(v) of the Immigration and Refugee Protection Regulations (IRPR). \" \"May accept employment on or off campus if meeting eligibility criteria, per&"
+    },
+    {
+      "id": "ca-study-costs",
+      "label": "International study costs",
+      "url": "https://www.educanada.ca/programs-programmes/education_cost-cout_education.aspx/articles/student-guide-what-is-the-cost-of-living-in-canada/?lang=eng",
+      "keywords": [
+        "tuition",
+        "living costs",
+        "international students",
+        "proof of financial support"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "1002133aed102c6949eff76841fa229188654faa6b41f8605017bb6c241dc462",
+      "previousContentHash": "1002133aed102c6949eff76841fa229188654faa6b41f8605017bb6c241dc462",
+      "status": "ok",
+      "title": "Study costs for international students in Canada",
+      "description": "How much does it cost to study in Canada? The good news is that it&rsquo;s affordable. Our tuition fees are generally lower than colleges and universities in Australia, the U.K. and the U.S.",
+      "snippet": "rams and costs Study costs for international students in Canada Study costs for international students in Canada Find out how much it costs to study in Canada. Tuition fees depend on your level of study, your program, and the school you choose to attend. International students in Canada pay less than they would pay in other Anglophone countries such as the&nbsp;United Kingdom, the United States,&nbsp;or Australia. ( "
+    },
+    {
+      "id": "ca-international-scholarships",
+      "label": "Scholarships for international applicants",
+      "url": "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+      "keywords": [
+        "scholarships",
+        "international applicants",
+        "study in Canada"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "ecb18f273c504c1462f6f87e5b6014a7c00fff94271e12a82334a49ff28a24eb",
+      "previousContentHash": "ecb18f273c504c1462f6f87e5b6014a7c00fff94271e12a82334a49ff28a24eb",
+      "status": "ok",
+      "title": "Scholarships for international applicants",
+      "description": "Scholarships and award opportunities for non-Canadians",
+      "snippet": "--> Scholarships for international applicants Skip to main content Skip to \"About government\" Language selection Français Government of Canada Search Search website Search Menu Main Menu Jobs Immigration and citizenship Travel and tourism Business Benefits Health "
     },
     {
       "id": "ca-on-campus",
@@ -177,10 +279,13 @@
         "work",
         "study permit"
       ],
-      "status": "error",
-      "title": "",
-      "description": "",
-      "snippet": "request timed out"
+      "changeState": "unchanged",
+      "contentHash": "0b8902a15334be8a0698f5e8f4346db7bb3cc885813fae400758b3af44a2e91d",
+      "previousContentHash": "0b8902a15334be8a0698f5e8f4346db7bb3cc885813fae400758b3af44a2e91d",
+      "status": "ok",
+      "title": "Work on campus as an international student - Canada.ca",
+      "description": "Work on campus",
+      "snippet": "Work on campus as an international student - Canada.ca Skip to main content Skip to &#34;About government&#34; Language selection Fran&ccedil;ais fr / Gouvernement du Canada Search Search IRCC Search Menu Main Menu Jobs and the workplace Immigration and citizenship"
     },
     {
       "id": "ca-pgwp",
@@ -192,10 +297,13 @@
         "permanent residence",
         "graduates"
       ],
-      "status": "error",
-      "title": "",
-      "description": "",
-      "snippet": "request timed out"
+      "changeState": "unchanged",
+      "contentHash": "24aa3c27ed8148bbfa460ad63f324df1f0c8f1860db64fac2c05df54b4acc28e",
+      "previousContentHash": "24aa3c27ed8148bbfa460ad63f324df1f0c8f1860db64fac2c05df54b4acc28e",
+      "status": "ok",
+      "title": "Post-graduation work permit - Canada.ca",
+      "description": "Work or live in Canada after you graduate",
+      "snippet": "ork in Canada after you graduate, you need a work permit. Graduates of certain designated learning institutions are eligible for a post-graduation work permit (PGWP). If you're not eligible for a PGWP, you may still be able to work in Canada after you graduate. The work experience you gain while working may help you qualify for permanent residence. Learn more about other types of work permits you may be eligible for."
     },
     {
       "id": "au-gs",
@@ -207,10 +315,48 @@
         "primary reason",
         "permanent residence"
       ],
+      "changeState": "unchanged",
+      "contentHash": "c336750ca1eac87321383bd657b0906eb8fb1c9608565892b2c05a0d27b97d89",
+      "previousContentHash": "c336750ca1eac87321383bd657b0906eb8fb1c9608565892b2c05a0d27b97d89",
       "status": "ok",
       "title": "Genuine Student requirement",
       "description": "The genuine student (GS) requirement is intended to include students who, after studying in Australia, develop skills Australia needs and who then go on to apply for permanent residence.",
       "snippet": "ment. All applicants for a&#160;student visa must&#58; be a genuine applicant for entry and stay as a student be able to demonstrate&#160;an understanding that studying in Australia is the primary reason for applying for a&#160;student visa.&#160; The GS requirement recognises that genuine students may develop skills Australia needs and may later choose to apply for permanent residence. Future intentions of this kind"
+    },
+    {
+      "id": "au-living-education-costs",
+      "label": "Living and education costs",
+      "url": "https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs.html",
+      "keywords": [
+        "living costs",
+        "education costs",
+        "financial requirements",
+        "tuition fees"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "1f88b45a6ccc60dfa4252a14e8b455909321e911c8e14d15569234059f522a82",
+      "previousContentHash": "1f88b45a6ccc60dfa4252a14e8b455909321e911c8e14d15569234059f522a82",
+      "status": "ok",
+      "title": "Living and education costs | Study Australia",
+      "description": "Find out about common costs to help you prepare for the average living costs as an international student in Australia.",
+      "snippet": "dying in Australia will help set you up for success. Home chevron_right keyboard_return Life in Australia chevron_right Living and education costs On this page Living costs Knowing the average living costs in Australia is an important part of your financial preparation. To get a better idea, check out our handy Cost of Living Calculator. The Cost of Living Calculator is designed to help you think about how you spend "
+    },
+    {
+      "id": "au-scholarships",
+      "label": "Scholarships",
+      "url": "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships",
+      "keywords": [
+        "scholarships",
+        "Australia Awards",
+        "international students"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "35e1d94229b4f1f5b1216ab9fc0b508f0987c58a87a2230a8d199c555571ed72",
+      "previousContentHash": "35e1d94229b4f1f5b1216ab9fc0b508f0987c58a87a2230a8d199c555571ed72",
+      "status": "ok",
+      "title": "Scholarships | Study Australia",
+      "description": "There are many grants, scholarships and bursaries available to assist you financially with your studies in Australia.",
+      "snippet": "Scholarships | Study Australia Skip to content or footer Australian Government logo - home Study Australia logo - home Search search language &nbsp; English expand_more English 简体中文 India Bahasa Indonesia 日本語 한국어 search language expand_more English 简体中文 India "
     },
     {
       "id": "au-work-restrictions",
@@ -222,6 +368,9 @@
         "illegal work",
         "visa"
       ],
+      "changeState": "unchanged",
+      "contentHash": "7b04e1fb8a909c86c9d515e72f9ea5b2e64a348ba1959d42e5a57d85c568f77c",
+      "previousContentHash": "7b04e1fb8a909c86c9d515e72f9ea5b2e64a348ba1959d42e5a57d85c568f77c",
       "status": "ok",
       "title": "Work restrictions",
       "description": "Learn about the work restrictions that might be attached to your visa",
@@ -237,6 +386,9 @@
         "qualification",
         "age"
       ],
+      "changeState": "unchanged",
+      "contentHash": "612a155eb301510ac5d1585cd0a3e29bea156984e5ea6b143869386d57f35dcd",
+      "previousContentHash": "612a155eb301510ac5d1585cd0a3e29bea156984e5ea6b143869386d57f35dcd",
       "status": "ok",
       "title": "Changes to the Temporary Graduate visa program – from 1 July 2024",
       "description": "Find out about Australian visas, immigration and citizenship.",
@@ -252,25 +404,118 @@
         "authorization",
         "on-campus"
       ],
+      "changeState": "unchanged",
+      "contentHash": "593f1c9135fe2a63a5fe5c477007ca2fab1e260b08bdafac6d114214065400f0",
+      "previousContentHash": "593f1c9135fe2a63a5fe5c477007ca2fab1e260b08bdafac6d114214065400f0",
       "status": "ok",
       "title": "Working in the United States | Study in the States",
       "description": "The U.S. government takes working illegally very seriously. This page will help you learn the basics of the work authorization process.",
       "snippet": "SSN). All students who wish to work must apply for a Social Security Number.&nbsp;&nbsp; If you participate in on-campus employment, you may not work more than 20 hours per week when school is in session. If you have additional questions, please visit the F-1 Student On-Campus page on ICE.gov . &nbsp;&nbsp; Off-Campus Off-campus employment is work that that takes place outside of a school campus. Off-campus employmen"
     },
     {
-      "id": "us-educationusa",
-      "label": "Research Your Options",
+      "id": "us-finance-your-studies",
+      "label": "Finance Your U.S. Studies",
+      "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies",
+      "keywords": [
+        "finance your studies",
+        "financial aid",
+        "international students"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "1a47e0ac78fef47bd593b9c5e511e93cddb12fa53c442fba5591018d08f03974",
+      "previousContentHash": "1a47e0ac78fef47bd593b9c5e511e93cddb12fa53c442fba5591018d08f03974",
+      "status": "ok",
+      "title": "Finance Your U.S. Studies",
+      "description": "Information on ways to fund studying in the United States.",
+      "snippet": "s from International Students Living on Campus For Parents Student Emergencies News Your 5 Steps to U.S. Study Your 5 Steps to U.S. Study Research Your Options Finance Your Studies Complete Your Application Apply for Your Student Visa Prepare for Your Departure Find an Event Find an Advising Center U.S. Higher Education Professionals Why Internationalize The EducationUSA Network EducationUSA Centers Washington D.C. a"
+    },
+    {
+      "id": "de-daad-programme-search",
+      "label": "DAAD International Programmes",
+      "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+      "keywords": [
+        "programmes",
+        "course type",
+        "subject groups",
+        "search"
+      ],
+      "changeState": "check-failed",
+      "contentHash": "",
+      "previousContentHash": "",
+      "status": "error",
+      "title": "",
+      "description": "",
+      "snippet": "fetch failed"
+    },
+    {
+      "id": "ca-educanada-programme-search",
+      "label": "Find programs and costs for international students in Canada",
+      "url": "https://www.educanada.ca/programs-programmes/index.aspx?lang=eng",
+      "keywords": [
+        "programs",
+        "costs",
+        "international students",
+        "search"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "9291c0b3bc87e519dec808c89d2e610b73a26960d88a77c50ad3b9e217c869b4",
+      "previousContentHash": "9291c0b3bc87e519dec808c89d2e610b73a26960d88a77c50ad3b9e217c869b4",
+      "status": "ok",
+      "title": "Find programs and costs for international students in Canada",
+      "description": "The possibilities are endless when it comes to finding study programs in Canada. Gather crucial details on the programs that interest you and what they cost.",
+      "snippet": "--> Find programs and costs for international students in Canada Skip to main content Skip to \"About government\" Language selection Français Government of Canada Search Search website Search Menu Main Menu Jobs Immigration and citizenship Travel and tourism Business Be"
+    },
+    {
+      "id": "uk-ucas-course-search",
+      "label": "UCAS course search",
+      "url": "https://www.ucas.com/explore/search/courses",
+      "keywords": [
+        "courses",
+        "search"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "8cd9059c3fb6c7321719c8475168cdae3edc1b3b0cd436a39ed1c05c9d805358",
+      "previousContentHash": "8cd9059c3fb6c7321719c8475168cdae3edc1b3b0cd436a39ed1c05c9d805358",
+      "status": "ok",
+      "title": "Search courses | UCAS",
+      "description": "Not sure what to do? Explore subjects, locations, universities, and colleges",
+      "snippet": "Search courses | UCAS Skip navigation Students Providers Advisers Businesses Staff UCAS logo Search Discover Where to start UCAS Hub Virtual Work Experiences Chat to students UCAS events What to do Courses Apprenticeships Subject guides Subject tasters Industry guide"
+    },
+    {
+      "id": "au-course-search",
+      "label": "Study Australia course search",
+      "url": "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study.html",
+      "keywords": [
+        "Course Search",
+        "education providers",
+        "fees",
+        "courses"
+      ],
+      "changeState": "unchanged",
+      "contentHash": "22bfacab3ac5194cf994443bdf9d144155d51ce5735bc3b10cd3c36f91d07f1b",
+      "previousContentHash": "22bfacab3ac5194cf994443bdf9d144155d51ce5735bc3b10cd3c36f91d07f1b",
+      "status": "ok",
+      "title": "How to apply to study | Study Australia",
+      "description": "Our helpful guide on how to apply at the Australian universities, education and training institutions, schools and colleges of your choice.",
+      "snippet": "o give you more information on popular areas of study and the types of careers they can lead to. Search education providers and courses Use the Study Australia Course Search tool to search: Australia’s education institutions, including schools, English language (ELICOS), vocational (VET) and higher education (university) providers the full range of courses available and their fees, start dates and duration all availa"
+    },
+    {
+      "id": "us-educationusa-research-options",
+      "label": "EducationUSA: Research Your Options",
       "url": "https://educationusa.state.gov/your-5-steps-us-study/research-your-options",
       "keywords": [
-        "fit",
-        "ranking",
-        "financial",
-        "12 to 18 months"
+        "Research Your Options",
+        "college",
+        "university",
+        "priorities"
       ],
+      "changeState": "initial",
+      "contentHash": "674daef0101c89a69427c5066f64c9292b045ad6d5bc7f152b95318ddf8616ba",
+      "previousContentHash": "",
       "status": "ok",
       "title": "Research Your Options for U.S. Study",
       "description": "Learn about the programs of study that are offered in the United States and how to choose a program.",
-      "snippet": "r Student Visa Prepare for Your Departure The first step to studying in the United States is researching your options to find a college or university that best fits your needs. You shouldn't try to match yourself to the school, but rather find the school that matches you and your priorities and long-term goals. Remember that no official ranking system exists for colleges and universities in the United States. The bes"
+      "snippet": "Research Your Options for U.S. Study Jump to navigation United States Department of State ECA Alumni American English EducationUSA Exchanges J-1 Visa StudyAbroad View Disclaimer Search form Search The Experience of Studying in the USA The Experience of Studyin"
     },
     {
       "id": "kr-gks",
@@ -282,6 +527,9 @@
         "language training",
         "monthly allowance"
       ],
+      "changeState": "unchanged",
+      "contentHash": "0ce0d6b6c1f9ab4529d0ffc8045fa8a066890918e2bbb08d8647337ef4dafc58",
+      "previousContentHash": "0ce0d6b6c1f9ab4529d0ffc8045fa8a066890918e2bbb08d8647337ef4dafc58",
       "status": "ok",
       "title": "Study in Korea | Run by Korean Government",
       "description": "The official portal for studying in Korea, operated by the Korean government. Information on studying in Korea, universities (language institutes), immigration procedures, student life, employment, and consultation.",
@@ -297,6 +545,9 @@
         "30 hours",
         "part-time"
       ],
+      "changeState": "unchanged",
+      "contentHash": "640afded17afdf8ec6710a6281ff77f651b158d8da9a7a957637c6ef9a2a3b88",
+      "previousContentHash": "640afded17afdf8ec6710a6281ff77f651b158d8da9a7a957637c6ef9a2a3b88",
       "status": "ok",
       "title": "Study in Korea | Run by Korean Government",
       "description": "The official portal for studying in Korea, operated by the Korean government. Information on studying in Korea, universities (language institutes), immigration procedures, student life, employment, and consultation.",
@@ -312,6 +563,9 @@
         "universities",
         "degree program"
       ],
+      "changeState": "check-failed",
+      "contentHash": "",
+      "previousContentHash": "",
       "status": "error",
       "title": "",
       "description": "",
@@ -327,6 +581,9 @@
         "accommodation",
         "insurance"
       ],
+      "changeState": "check-failed",
+      "contentHash": "",
+      "previousContentHash": "",
       "status": "error",
       "title": "",
       "description": "",

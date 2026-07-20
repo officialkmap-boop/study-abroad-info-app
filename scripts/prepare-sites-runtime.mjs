@@ -72,20 +72,21 @@ function toNodeSpecifier(specifier) {
 
 async function prepareDistDirectory() {
   const distPath = resolve("dist");
-  const distOpenNextPath = resolve("dist/.open-next");
   const distOpenAiPath = resolve("dist/.openai");
   const distServerPath = resolve("dist/server");
 
   await rm(distPath, { recursive: true, force: true });
   await mkdir(distOpenAiPath, { recursive: true });
   await mkdir(distServerPath, { recursive: true });
-  await cp(resolve(".open-next"), distOpenNextPath, { recursive: true });
+  await cp(resolve(".open-next"), resolve("dist/server/open-next"), {
+    recursive: true,
+  });
   await cp(resolve(".open-next/assets"), resolve("dist/client"), {
     recursive: true,
   });
   await writeFile(
     resolve("dist/server/index.js"),
-    'export { default } from "../.open-next/worker.js";\n',
+    'export { default } from "./open-next/worker.js";\n',
     "utf8",
   );
   await copyFile(

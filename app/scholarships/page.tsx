@@ -1,7 +1,7 @@
 import { MotionReveal } from "@/components/motion-reveal";
 import { ScholarshipExplorer } from "@/components/scholarship-explorer";
-import { getCheckedScholarshipResearchRoutes } from "@/lib/external-source-snapshots.server";
 import { getLaunchDestinationProfiles } from "@/lib/site-data";
+import { getScholarshipResearchRecords } from "@/lib/country-research";
 
 export const metadata = {
   title: "Scholarships",
@@ -13,15 +13,12 @@ type ScholarshipsPageProps = {
 
 export default async function ScholarshipsPage({ searchParams }: ScholarshipsPageProps) {
   const resolvedSearchParams = await searchParams;
-  const destinationOptions = getLaunchDestinationProfiles().map(
-    (destination) => destination.name,
-  );
-  const sources = getCheckedScholarshipResearchRoutes(destinationOptions);
-  const initialDestination = destinationOptions.includes(
-    resolvedSearchParams?.destination ?? "",
-  )
-    ? resolvedSearchParams?.destination
-    : undefined;
+  const destinations = getLaunchDestinationProfiles();
+  const destinationOptions = destinations.map((destination) => destination.slug);
+  const initialDestination = destinations.find(
+    (destination) => destination.name === resolvedSearchParams?.destination || destination.slug === resolvedSearchParams?.destination,
+  )?.slug;
+  const records = getScholarshipResearchRecords();
 
   return (
     <MotionReveal>
@@ -32,15 +29,15 @@ export default async function ScholarshipsPage({ searchParams }: ScholarshipsPag
             Start with current official scholarship routes.
           </h1>
           <p className="mt-4 text-lg leading-8 text-[var(--ink-soft)]">
-            These are successfully checked official discovery pages for the launch
-            destinations. A research-only route confirms where to look, not what you
-            will receive. StudyJatra does not publish award amounts, eligibility, or
-            deadlines until a human review has approved those details.
+            Compare named awards and clearly labelled official research routes by
+            Bangladesh eligibility, coverage, deadline, application route and funding
+            realism. Research-only routes are not award records, and unknown terms
+            stay visible instead of blanking the whole record.
           </p>
         </div>
         <div data-motion-item>
           <ScholarshipExplorer
-            sources={sources}
+            records={records}
             destinationOptions={destinationOptions}
             initialDestination={initialDestination}
           />

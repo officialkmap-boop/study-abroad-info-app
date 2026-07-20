@@ -132,26 +132,19 @@ function firstIncomplete(selections: Selections): StepKey {
 
 function getRouteStatus(
   country: RecommendationCountry,
-  destination: DestinationProfile | undefined,
-  budget: number,
   funding: FundingNeed,
 ) {
-  void country;
-  void destination;
-  void budget;
-
-  if (funding === "must-have") {
-    return {
-      label: "Funding to verify",
-      tone: "warning" as const,
-      note: "Treat funding as unresolved until the current provider page confirms eligibility, availability, and terms.",
-    };
-  }
-
+  const tone = country.budgetStatus === "Plausible for deeper research"
+    ? "ready" as const
+    : country.budgetStatus === "Funding gap likely"
+      ? "risk" as const
+      : "careful" as const;
   return {
-    label: "Cost plan required",
-    tone: "careful" as const,
-    note: "Enter current programme and city costs before using your family budget to judge this route.",
+    label: country.budgetStatus,
+    tone,
+    note: funding === "must-have"
+      ? "Funding is unresolved until a named award confirms eligibility, value and terms. Do not pay a deposit on a scholarship-dependent plan."
+      : "Use the sourced floor as a screen, then replace every programme-specific unknown with an official quote.",
   };
 }
 
@@ -198,10 +191,13 @@ export function RealityCheck({ destinations, locale }: RealityCheckProps) {
     }
     return {
       budget: selections.budget,
+      english: selections.english ?? undefined,
+      funding: selections.funding ?? undefined,
       level: selections.level,
       locale,
       priority: selections.priority,
       subject: selections.subject,
+      timeline: selections.timeline ?? undefined,
       track: selections.track,
     };
   }, [complete, locale, selections]);
@@ -375,9 +371,15 @@ export function RealityCheck({ destinations, locale }: RealityCheckProps) {
             <div className="mt-4 flex flex-wrap gap-2"><span className="chip">{recommendation.profileLine}</span><span className="chip">{locale === "bn" ? "পরিবারের বাজেট" : "Family budget"}: BDT {formatBDT(profile.budget, locale)}</span></div>
           </div>
           <div className="rounded-[1.4rem] border border-[rgba(176,77,52,0.14)] bg-[rgba(176,77,52,0.055)] p-4"><p className="text-sm font-semibold text-[var(--foreground)]">{locale === "bn" ? "এটি ভর্তি, ভিসা বা স্কলারশিপের নিশ্চয়তা নয়।" : "This is not an admission, visa, or scholarship guarantee."}</p><p className="mt-2 text-sm leading-6 text-[var(--muted)]">{locale === "bn" ? "এটি আপনার বাজেট, লক্ষ্য ও প্রস্তুতির ভিত্তিতে কোন পথে আগে সময় দেওয়া উচিত তা দেখায়।" : "It shows where to invest research time based on budget, priorities and readiness."}</p></div>
+          <section className={`rounded-[1.4rem] border p-4 ${toneClass(recommendation.readiness.tone)}`}>
+            <p className="text-sm font-semibold">{recommendation.readiness.label}</p>
+            <ul className="mt-3 space-y-2 text-sm leading-6">
+              {recommendation.readiness.items.map((item) => <li key={item}>• {item}</li>)}
+            </ul>
+          </section>
           <div className="space-y-4">{recommendation.countries.map((country, index) => {
             const destination = destinations.find((item) => item.slug === country.slug);
-            const status = getRouteStatus(country, destination, profile.budget, selections.funding ?? "important");
+            const status = getRouteStatus(country, selections.funding ?? "important");
             const sources = destination?.sourceCards.slice(0, 2) ?? [];
             return <section key={country.slug} className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5"><div className="flex flex-wrap items-start justify-between gap-4"><div className="flex min-w-0 items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] text-sm font-semibold text-[var(--brand)]">{index + 1}</div><div><div className="flex flex-wrap items-center gap-2"><h3 className="display-copy text-2xl font-semibold leading-[1.08]">{country.name}</h3><span className={`rounded-full border px-3 py-1 text-xs font-semibold ${toneClass(status.tone)}`}>{status.label}</span></div><p className="mt-3 text-sm leading-7 text-[var(--foreground)]">{country.whyFits}</p></div></div><Link href={country.detailHref} className="cta-secondary cta-sm">{locale === "bn" ? "দেশের তথ্য" : "See country"}</Link></div><div className="mt-4 grid gap-3 sm:grid-cols-2"><div className="rounded-[1.2rem] border border-[var(--line)] bg-white/70 p-3"><p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">{locale === "bn" ? "খরচের পরিকল্পনা" : "Cost plan"}</p><p className="mt-2 text-sm font-semibold">{country.annualCostLine}</p></div><div className="rounded-[1.2rem] border border-[var(--line)] bg-white/70 p-3"><p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">{locale === "bn" ? "বাস্তবতা" : "Reality check"}</p><p className="mt-2 text-sm leading-6 text-[var(--foreground)]">{status.note}</p></div></div><div className="mt-3 rounded-[1.2rem] border border-[var(--line)] bg-white/65 p-3"><p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">{locale === "bn" ? "পরিবারের সাথে আলোচনা" : "Explain at home"}</p><p className="mt-2 text-sm leading-6 text-[var(--foreground)]">{country.familyBlock.budget}</p><p className="mt-2 text-sm leading-6 text-[var(--muted)]">{country.familyBlock.caution}</p></div>{sources.length ? <div className="mt-3"><p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">{locale === "bn" ? "অফিশিয়াল সোর্স" : "Official sources"}</p><div className="mt-2 flex flex-wrap gap-2">{sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="chip text-[var(--brand)]">{source.label} <span aria-hidden="true">↗</span></a>)}</div><p className="mt-2 text-xs text-[var(--muted)]">{locale === "bn" ? "ডেটা যাচাই:" : "Data verified:"} {destination?.lastVerifiedAt}</p></div> : null}</section>;
           })}</div>

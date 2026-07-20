@@ -166,7 +166,7 @@ export async function syncUniversityShortlist(
   const synced = await persistEntries(
     supabase,
     "replace_user_university_shortlist",
-    entries,
+    entries.map(({ slug, status }) => ({ slug, status })),
   );
 
   return {

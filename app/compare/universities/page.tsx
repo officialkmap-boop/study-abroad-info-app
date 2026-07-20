@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityCompareShortlistStatus } from "@/components/university-compare-shortlist-status";
+import { UniversityProgrammeComparison } from "@/components/university-programme-comparison";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
 import { getRequestLocale } from "@/lib/locale.server";
 import { getMainCopy } from "@/lib/main-copy";
 import { getUniversitiesBySlugs } from "@/lib/university-data";
+import {
+  getProgrammeEvidenceSnapshot,
+  getUniversityProgrammeResearch,
+} from "@/lib/university-programme-research";
 
 export const metadata = {
   title: "Compare universities",
@@ -105,7 +110,17 @@ export default async function CompareUniversitiesPage({
             </section>
 
             <div className="mt-10 grid gap-4 md:gap-5 xl:grid-cols-3" data-motion-item>
-            {universities.map((university) => (
+            {universities.map((university) => {
+              const programmeResearch = getUniversityProgrammeResearch(
+                university.name,
+                track,
+              );
+              const evidenceSnapshot = getProgrammeEvidenceSnapshot(
+                university.name,
+                track,
+              );
+
+              return (
               <article
                 key={university.slug}
                 className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6"
@@ -126,6 +141,20 @@ export default async function CompareUniversitiesPage({
                 </div>
 
                 <div className="mt-4 space-y-3 text-sm md:mt-5 md:space-y-4">
+                  {programmeResearch ? (
+                    <UniversityProgrammeComparison research={programmeResearch} />
+                  ) : (
+                    <div className="rounded-[1.4rem] border border-dashed border-[var(--line)] bg-white/70 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                        Research lead only
+                      </p>
+                      <p className="mt-2 leading-7 text-[var(--muted)]">
+                        This profile is not comparison-ready because its current programme,
+                        fee, entry, application, deposit, and scholarship fields have not
+                        completed official review.
+                      </p>
+                    </div>
+                  )}
                   <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Best for
@@ -141,27 +170,26 @@ export default async function CompareUniversitiesPage({
                       ranking in your decision.
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Cost lens
-                    </p>
-                    <p className="mt-2 leading-7">{university.totalCostLabel}</p>
-                    <p className="mt-2 leading-7 text-[var(--muted)]">
-                      {university.livingCostLabel}
-                    </p>
-                  </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Scholarship lens
-                    </p>
-                    <p className="mt-2 leading-7">{university.scholarshipRealityHeadline}</p>
-                    <p className="mt-2 leading-7">{university.scholarshipCompetitiveness}</p>
-                    <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
-                      {university.scholarshipPlaybook.slice(0, 2).map((item) => (
-                        <li key={item}>- {item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {!programmeResearch ? (
+                    <>
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                          Cost research required
+                        </p>
+                        <p className="mt-2 leading-7">{university.totalCostLabel}</p>
+                        <p className="mt-2 leading-7 text-[var(--muted)]">
+                          {university.livingCostLabel}
+                        </p>
+                      </div>
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                          Scholarship research required
+                        </p>
+                        <p className="mt-2 leading-7">{university.scholarshipRealityHeadline}</p>
+                        <p className="mt-2 leading-7">{university.scholarshipCompetitiveness}</p>
+                      </div>
+                    </>
+                  ) : null}
                   <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       City and housing
@@ -183,21 +211,22 @@ export default async function CompareUniversitiesPage({
                       {university.outcomeLens}
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Community signals, not official facts
-                    </p>
-                    <p className="mt-2 leading-7 text-[var(--muted)]">
-                      Use these as prompts for questions, not proof of fees,
-                      admissions, work rights, or outcomes.
-                    </p>
-                    <p className="mt-2 leading-7">{university.communityPulse}</p>
-                    <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
-                      {university.communityHighlights.slice(0, 2).map((item) => (
-                        <li key={item}>- {item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {university.communityHighlights.length ? (
+                    <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                      <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                        Community signals, not official facts
+                      </p>
+                      <p className="mt-2 leading-7 text-[var(--muted)]">
+                        Use these as prompts for questions, not proof of fees,
+                        admissions, work rights, or outcomes.
+                      </p>
+                      <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
+                        {university.communityHighlights.slice(0, 2).map((item) => (
+                          <li key={item}>- {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                   <UniversityCompareShortlistStatus slug={university.slug} />
                   <div className="rounded-[1.4rem] border border-[rgba(155,61,45,0.18)] bg-[rgba(155,61,45,0.06)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--danger)]">
@@ -226,10 +255,16 @@ export default async function CompareUniversitiesPage({
                   >
                     Open country page
                   </Link>
-                  <UniversityShortlistButton slug={university.slug} compact locale={locale} />
+                  <UniversityShortlistButton
+                    slug={university.slug}
+                    compact
+                    evidenceSnapshot={evidenceSnapshot}
+                    locale={locale}
+                  />
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           </>
         ) : (

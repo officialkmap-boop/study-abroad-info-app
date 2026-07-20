@@ -50,3 +50,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .gstack/
+
+# account-specific ChatGPT Sites hosting linkage
+/.openai/hosting.json
+
+# generated local knowledge graph
+/graphify-out/

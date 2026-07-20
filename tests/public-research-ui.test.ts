@@ -59,7 +59,7 @@ test("the core journey exposes checked official links as research-only routes", 
 
   assert.match(destinationPage, /getCheckedOfficialResearchRoutesForDestination/);
   assert.match(comparisonPage, /getCheckedOfficialResearchRoutesForDestination/);
-  assert.match(scholarshipsPage, /getCheckedScholarshipResearchRoutes/);
+  assert.match(scholarshipsPage, /getScholarshipResearchRecords/);
   assert.match(costPlannerPage, /getCheckedProgrammeSearchRoutesForDestination/);
   assert.match(destinationUniversitiesPage, /getCheckedProgrammeSearchRoutesForDestination/);
 

@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f4ee;
-  --foreground: #23201c;
+  --background: #f5f1e9;
+  --foreground: #1f1c18;
   --surface: rgba(255, 255, 255, 0.82);
   --surface-strong: #fffdf9;
   --reading-surface: rgba(255, 252, 247, 0.95);
   --line: rgba(57, 48, 39, 0.08);
   --line-strong: rgba(57, 48, 39, 0.14);
-  --brand: #b76528;
+  --brand: #a95324;
   --brand-soft: rgba(183, 101, 40, 0.08);
   --gold: #c58b4f;
   --sand: rgba(72, 57, 41, 0.04);
@@ -48,6 +48,18 @@ body {
   overflow-x: hidden;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(58, 43, 28, 0.16) 0.55px, transparent 0.55px);
+  background-size: 5px 5px;
+  mask-image: linear-gradient(180deg, black, transparent 72%);
+}
+
 p {
   text-wrap: pretty;
 }
@@ -69,7 +81,7 @@ a {
 }
 
 .page-shell {
-  width: min(1380px, calc(100vw - 2.25rem));
+  width: min(1380px, calc(100% - 2.25rem));
   margin-inline: auto;
 }
 
@@ -79,7 +91,7 @@ a {
   backdrop-filter: blur(12px);
   border: 1px solid var(--line-strong);
   box-shadow:
-    0 18px 50px rgba(29, 20, 10, 0.06),
+    0 24px 70px rgba(29, 20, 10, 0.075),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
@@ -88,7 +100,7 @@ a {
     linear-gradient(180deg, rgba(255, 253, 249, 0.96), rgba(255, 250, 244, 0.94));
   border: 1px solid var(--line-strong);
   box-shadow:
-    0 18px 46px rgba(29, 20, 10, 0.05),
+    0 22px 58px rgba(29, 20, 10, 0.065),
     inset 0 1px 0 rgba(255, 255, 255, 0.62);
 }
 
@@ -108,6 +120,152 @@ a {
   transform: translateY(-3px);
   box-shadow: 0 20px 42px rgba(29, 20, 10, 0.08);
   border-color: rgba(183, 101, 40, 0.18);
+}
+
+.premium-home {
+  isolation: isolate;
+  min-height: calc(100vh - 5rem);
+}
+
+.premium-orb {
+  position: absolute;
+  z-index: -1;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  filter: blur(84px);
+  pointer-events: none;
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.premium-orb-one {
+  top: -12rem;
+  left: -8rem;
+  background: rgba(213, 132, 70, 0.48);
+}
+
+.premium-orb-two {
+  top: 8rem;
+  right: -10rem;
+  background: rgba(102, 121, 103, 0.38);
+}
+
+.premium-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.9), transparent 18rem),
+    radial-gradient(circle at 5% 100%, rgba(183, 101, 40, 0.12), transparent 24rem),
+    linear-gradient(145deg, rgba(255, 254, 251, 0.98), rgba(246, 236, 222, 0.92));
+  box-shadow:
+    0 32px 90px rgba(42, 27, 13, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.premium-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.34) 48%, transparent 66%);
+  transform: translateX(-60%);
+  opacity: 0.55;
+}
+
+.premium-evidence-panel {
+  position: relative;
+  border-color: rgba(106, 78, 48, 0.14);
+  background: rgba(255, 253, 248, 0.84);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 28px 72px rgba(50, 31, 13, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  will-change: transform;
+}
+
+.decision-compass {
+  position: relative;
+  width: min(16rem, 72vw);
+  aspect-ratio: 1;
+  margin: -1rem auto 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.decision-compass-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 83, 36, 0.2);
+  box-shadow: inset 0 0 42px rgba(169, 83, 36, 0.05);
+}
+
+.decision-compass-ring-one {
+  inset: 8%;
+}
+
+.decision-compass-ring-two {
+  inset: 25%;
+  border-style: dashed;
+}
+
+.decision-compass-core {
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 999px;
+  color: white;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  background: linear-gradient(145deg, #302820, #15120f);
+  box-shadow: 0 18px 38px rgba(27, 18, 10, 0.22), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
+.decision-compass-label {
+  position: absolute;
+  padding: 0.38rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 83, 36, 0.16);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--brand);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(42, 27, 13, 0.08);
+}
+
+.decision-compass-cost { top: 4%; left: 50%; transform: translateX(-50%); }
+.decision-compass-risk { right: 0; bottom: 22%; }
+.decision-compass-fit { left: 0; bottom: 22%; }
+
+.premium-feature-card,
+.premium-step-card {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.premium-feature-card:hover,
+.premium-step-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(169, 83, 36, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 46px rgba(42, 27, 13, 0.09);
+}
+
+.premium-step-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-step-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--brand), transparent);
 }
 
 .section-label {
@@ -175,7 +333,7 @@ a {
 }
 
 .cta-primary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.01);
   filter: none;
   box-shadow:
     0 18px 34px rgba(23, 18, 12, 0.16),
@@ -323,7 +481,7 @@ a {
     linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(255, 249, 242, 0.95));
   border: 1px solid rgba(57, 48, 39, 0.1);
   box-shadow:
-    0 22px 52px rgba(29, 20, 10, 0.06),
+    0 28px 72px rgba(29, 20, 10, 0.075),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
@@ -522,6 +680,15 @@ a {
   html {
     scroll-behavior: auto;
   }
+
+  .premium-feature-card,
+  .premium-step-card,
+  .panel-link,
+  .cta-primary,
+  .cta-secondary,
+  .cta-saved {
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -536,7 +703,7 @@ a {
   }
 
   .page-shell {
-    width: min(100vw - 1rem, 1380px);
+    width: min(calc(100% - 1rem), 1380px);
   }
 
   .section-label {
@@ -566,7 +733,7 @@ a {
 
 @media (max-width: 640px) {
   .page-shell {
-    width: min(100vw - 0.85rem, 1380px);
+    width: min(calc(100% - 0.85rem), 1380px);
   }
 
   .mobile-nav-panel {

@@ -52,6 +52,26 @@ export default function SourcesAndMethodPage() {
 
               <article data-motion-item className="reading-panel rounded-[2rem] p-6">
                 <h2 className="display-copy text-2xl font-semibold">
+                  Community aggregation safeguards
+                </h2>
+                <p className="mt-4 leading-7 text-[var(--muted)]">
+                  Community signals are a separate evidence class. One author counts
+                  once per topic, duplicate links are removed, upvotes never determine
+                  sentiment, and only topic-relevant observations enter the denominator.
+                </p>
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--foreground)]">
+                  <li>• Fewer than 5 independent observations or fewer than 2 communities: limited evidence, with no percentage.</li>
+                  <li>• 5-11 independent observations across at least 2 communities: publishable pattern with moderate confidence.</li>
+                  <li>• 12 or more observations across at least 3 communities: strong pattern, still not a population survey.</li>
+                  <li>• Tuition, visa rules, work limits, deadlines, admission requirements, refunds, and scholarship values always require official evidence.</li>
+                </ul>
+                <p className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-white p-3 text-sm leading-6 text-[var(--muted)]">
+                  StudyJatra links to public discussions instead of republishing usernames or long comment text. Production-scale Reddit use also requires compliance review against Reddit&apos;s current API, attribution, privacy, and removal terms.
+                </p>
+              </article>
+
+              <article data-motion-item className="reading-panel rounded-[2rem] p-6">
+                <h2 className="display-copy text-2xl font-semibold">
                   Scraped official snapshots
                 </h2>
                 <p className="mt-4 leading-7 text-[var(--muted)]">

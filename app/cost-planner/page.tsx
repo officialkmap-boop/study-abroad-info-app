@@ -6,6 +6,7 @@ import {
 } from "@/lib/external-source-snapshots.server";
 import { programmeSearchSourceIds } from "@/lib/programme-search-sources";
 import { getLaunchDestinationProfiles } from "@/lib/site-data";
+import { getCountryResearch } from "@/lib/country-research";
 
 export const metadata = {
   title: "Cost Planner",
@@ -20,7 +21,10 @@ type CostPlannerPageProps = {
 
 export default async function CostPlannerPage({ searchParams }: CostPlannerPageProps) {
   const resolvedSearchParams = await searchParams;
-  const destinationProfiles = getLaunchDestinationProfiles().map((destination) => ({
+  const destinationProfiles = getLaunchDestinationProfiles().map((destination) => {
+    const research = getCountryResearch(destination.slug);
+    if (!research) throw new Error(`Missing country research for ${destination.slug}`);
+    return ({
     name: destination.name,
     slug: destination.slug,
     sourceCards: getCheckedOfficialResearchRoutesForDestination(destination.slug)
@@ -37,7 +41,16 @@ export default async function CostPlannerPage({ searchParams }: CostPlannerPageP
       reviewStatus: source.reviewStatus,
       url: source.url,
     })),
-  }));
+    preset: {
+      currency: research.currency,
+      exchangeRateBdt: research.bdtRate.value ?? 0,
+      exchangeRateDate: research.bdtRate.effectiveFrom ?? research.bdtRate.checkedAt,
+      proofFunds: research.costs.proofOfFunds.value,
+      proofFundsLabel: research.costs.proofOfFunds.display,
+      visaFee: research.costs.visaFee.value,
+    },
+  });
+  });
   const parsedBudget = Number(resolvedSearchParams?.budget ?? "");
   const initialFamilyBudget =
     Number.isFinite(parsedBudget) && parsedBudget > 0 ? Math.round(parsedBudget) : undefined;

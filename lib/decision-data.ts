@@ -1,4 +1,10 @@
 import type { DestinationProfile } from "@/lib/site-data";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
 
 export type StudyLevel = "Undergraduate" | "Masters" | "PhD" | "Other";
 
@@ -1444,36 +1450,44 @@ export function getCountryTrackInsight(
   const priority = getPriorityOrDefault(priorityValue);
   const level = normalizeLevel(levelValue);
   const activeSubject = getActiveSubject(track, subjectValue);
-  const levelLens = `Confirm the current official programme availability, entry requirements, and qualification fit for ${level.toLowerCase()} study.`;
+  const research = getCountryResearch(destination.slug);
+
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
+
+  const tuition = getTuitionFact(research, level);
+  const levelLens = level === "Undergraduate"
+    ? research.education.undergraduate
+    : research.education.postgraduate;
   const subjectLens = activeSubject
-    ? `Confirm that current official programme pages cover ${activeSubject} at the degree level and intake you need.`
-    : `Choose an exact subject before treating any ${track.shortLabel.toLowerCase()} country comparison as a fit decision.`;
-  const scholarshipLens =
-    "Use only current approved official scholarship routes; funding is not assumed in this comparison.";
+    ? `${activeSubject} availability and prerequisites remain programme-specific; use the exact official programme page.`
+    : `Choose an exact ${track.shortLabel.toLowerCase()} subject before checking institution-specific entry and fees.`;
+  const scholarshipLens = research.scholarships[0]
+    ? `${research.scholarships[0].name}: ${research.scholarships[0].realism}`
+    : "No evidence-backed national scholarship record is published for this route.";
 
   return {
     track,
-    fitBand: "Evidence review required",
+    fitBand: tuition.claimKind === "institution-specific-unknown"
+      ? "Programme quote required"
+      : "Country evidence available",
     score: 0,
-    topSubjects: [],
-    summary: `StudyJatra does not publish a country fit rating for ${track.shortLabel.toLowerCase()} until current programme, cost, scholarship, and official-policy evidence is reviewed.`,
+    topSubjects: activeSubject ? [activeSubject] : track.subjectExamples.slice(0, 3),
+    summary: research.decision.fit,
     levelLens,
     subjectLens,
     scholarshipLens,
-    priorityLens: `Use ${priority.label.toLowerCase()} as a planning lens, then confirm the current programme, funding, and policy details on attributable sources.`,
-    familyLens:
-      "Explain this option with a current programme fee, city-level plan, and source-checked policy details before committing family money.",
-    outcomeLens:
-      "Post-study outcomes are conditional; verify the current official route before using one in a decision.",
-    workLens:
-      "Student-work conditions can change. Confirm the current official rule before including income in a funding plan.",
-    watchOut:
-      "Do not make a financial commitment until programme, funding, and current official policy checks are complete.",
+    priorityLens: `${priority.label}: tuition ${tuition.display}; living ${research.costs.living.display}.`,
+    familyLens: `${research.decision.caution} FX snapshot: ${research.bdtRate.display}.`,
+    outcomeLens: research.postStudy.display,
+    workLens: research.work.display,
+    watchOut: research.decision.risks[0],
     decisionReasons: [
-      "No static country score is used in this comparison.",
+      `Tuition signal: ${tuition.display}`,
+      `Visa/liquidity signal: ${research.costs.proofOfFunds.display}`,
       levelLens,
       subjectLens,
-      `Use ${priority.label.toLowerCase()} as a planning lens and confirm the current evidence.`,
     ],
   };
 }
@@ -1483,35 +1497,34 @@ export function getFamilySummary(
   trackValue?: string,
 ): FamilySummary {
   const trackInsight = getCountryTrackInsight(destination, trackValue);
+  const research = getCountryResearch(destination.slug);
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
   return {
-    headline: `${destination.name}: evidence review required before it can be treated as a fit for ${trackInsight.track.shortLabel.toLowerCase()} students.`,
-    totalCostLabel:
-      "Build a first-year plan from a current programme fee quote, living estimate, insurance, and setup costs before you count on part-time work.",
-    workLabel:
-      "Confirm current official student-work conditions before including any earnings in the funding plan.",
-    outcomeLabel:
-      "Post-study and longer-term routes are conditional; confirm the current official route before relying on one.",
-    caution:
-      "Do not make a financial commitment until programme, funding, and current official policy checks are complete.",
-    nextStep:
-      "Shortlist two or three universities only, then pressure-test the city cost and work reality before you fall in love with the ranking.",
+    headline: `${destination.name} for ${trackInsight.track.shortLabel}: ${research.decision.fit}`,
+    totalCostLabel: `${research.costs.tuitionPostgraduate.display}; ${research.costs.living.display}. ${research.bdtRate.display}.`,
+    workLabel: research.work.display,
+    outcomeLabel: research.postStudy.display,
+    caution: research.decision.caution,
+    nextStep: research.nextActions[0],
   };
 }
 
 export function getDestinationOutcomeSnapshot(
   destination: DestinationProfile,
 ): DestinationOutcomeSnapshot {
-  void destination;
+  const research = getCountryResearch(destination.slug);
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
 
   return {
-    workRules:
-      "Confirm current official student-work conditions before including earnings in a funding plan.",
+    workRules: research.work.display,
     payRange:
       "No earnings estimate is published until attributable source inputs receive human review.",
-    complianceRisk:
-      "Do not commit until programme, funding, and current official policy checks are complete.",
-    outcomeLens:
-      "Post-study outcomes are conditional; verify the current official route before relying on one.",
+    complianceRisk: research.decision.risks.join(" "),
+    outcomeLens: research.postStudy.display,
     prLens:
       "Longer-term residence routes must be confirmed against current official rules.",
     citizenshipLens:
@@ -1566,9 +1579,6 @@ export function getDestinationResearchRoutes(
   levelValue?: string,
   subjectValue?: string,
 ): DestinationDecisionMatch[] {
-  void priorityValue;
-  void budget;
-
   return destinations
     .map((destination) => {
       const insight = getCountryTrackInsight(
@@ -1578,11 +1588,20 @@ export function getDestinationResearchRoutes(
         levelValue,
         subjectValue,
       );
-      // Generic BDT ranges are withheld until a human reviews source inputs.
-      // Do not turn an unreviewed estimate into a budget ranking signal.
-      const fitsBudget = false;
-      const withinBudget = false;
-      const score = 0;
+      const assessment = getBudgetAssessment(destination.slug, levelValue ?? "Masters", budget);
+      const fitsBudget = assessment.status === "plausible";
+      const withinBudget = fitsBudget;
+      const score = assessment.status === "plausible"
+        ? 2
+        : assessment.status === "programme-quote-required"
+          ? 1
+          : 0;
+
+      insight.decisionReasons.unshift(
+        assessment.planningFloorBdt
+          ? `${assessment.label}: sourced planning floor ${formatBdtCompact(assessment.planningFloorBdt)} before institution-specific charges.`
+          : `${assessment.label}: ${assessment.explanation}`,
+      );
 
       return {
         destination,
@@ -1591,7 +1610,8 @@ export function getDestinationResearchRoutes(
         withinBudget,
         score,
       };
-    });
+    })
+    .sort((left, right) => right.score - left.score);
 }
 
 export function getStudentSelectedDestinationRoutes(

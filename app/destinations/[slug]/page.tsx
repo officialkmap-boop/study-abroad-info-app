@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountryShortlistButton } from "@/components/country-shortlist-button";
+import { CountryEvidence } from "@/components/country-evidence";
+import { CommunitySignalPanel } from "@/components/community-signal-panel";
 import {
   buildUniversityDecisionCards,
   getCountryTrackInsight,
@@ -94,6 +96,7 @@ export default async function DestinationDetailPage({
   );
   const selectedTrackLabel = getStudyTrack(selectedTrack).label;
   const selectedPriorityLabel = getPriorityOption(selectedPriority).label;
+  const familyBudget = Number(resolvedSearchParams?.budget ?? "0");
   const scholarships = getCheckedScholarshipResearchRoutesForDestination(
     destination.slug,
   );
@@ -625,6 +628,16 @@ export default async function DestinationDetailPage({
           ) : null}
         </aside>
       </div>
+      <CountryEvidence
+        budget={Number.isFinite(familyBudget) ? familyBudget : 0}
+        level={selectedLevel}
+        slug={destination.slug}
+      />
+      <CommunitySignalPanel
+        entityName={destination.name}
+        entitySlug={destination.slug}
+        entityType="country"
+      />
     </section>
     </MotionReveal>
   );

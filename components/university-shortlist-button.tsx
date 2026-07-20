@@ -8,12 +8,14 @@ import {
   parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
+  type UniversityEvidenceSnapshot,
 } from "@/lib/university-shortlist";
 import { syncUniversityShortlist } from "@/lib/shortlist-sync";
 
 type UniversityShortlistButtonProps = {
   slug: string;
   compact?: boolean;
+  evidenceSnapshot?: Omit<UniversityEvidenceSnapshot, "savedAt"> | null;
   locale?: Locale;
 };
 
@@ -31,6 +33,7 @@ function writeEntries(entries: ReturnType<typeof readSavedSlugs>) {
 export function UniversityShortlistButton({
   slug,
   compact = false,
+  evidenceSnapshot,
   locale = "en",
 }: UniversityShortlistButtonProps) {
   const [saved, setSaved] = useState(false);
@@ -63,6 +66,7 @@ export function UniversityShortlistButton({
       current,
       slug,
       current.some((item) => item.slug === slug) ? "remove" : "add",
+      evidenceSnapshot ?? undefined,
     );
 
     writeEntries(next);

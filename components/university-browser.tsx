@@ -341,7 +341,11 @@ export function UniversityBrowser({
                     ? "Remove from compare"
                     : "Add to compare"}
                 </button>
-                <UniversityShortlistButton slug={university.slug} compact />
+                <UniversityShortlistButton
+                  slug={university.slug}
+                  compact
+                  evidenceSnapshot={university.programmeEvidenceSnapshot}
+                />
               </div>
             </article>
         ))}

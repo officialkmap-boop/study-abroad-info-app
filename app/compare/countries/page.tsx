@@ -21,6 +21,12 @@ import {
   getCheckedOfficialResearchRoutesForDestination,
   getCheckedScholarshipResearchRoutesForDestination,
 } from "@/lib/external-source-snapshots.server";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
 
 export const metadata = {
   title: "Compare countries",
@@ -86,6 +92,13 @@ export default async function CompareCountriesPage({
       const relatedPosts = getLaunchCommunityPosts()
         .filter((post) => post.destinationSlug === item.destination.slug)
         .slice(0, 2);
+      const research = getCountryResearch(item.destination.slug);
+      if (!research) return null;
+      const assessment = getBudgetAssessment(
+        item.destination.slug,
+        level,
+        Number.isNaN(budget) ? 0 : budget,
+      );
 
       return {
         ...item,
@@ -93,8 +106,11 @@ export default async function CompareCountriesPage({
         scholarships,
         officialRoutes,
         relatedPosts,
+        research,
+        assessment,
       };
-    });
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <MotionReveal>
@@ -192,6 +208,8 @@ export default async function CompareCountriesPage({
                   insight,
                   officialRoutes,
                   relatedPosts,
+                  research,
+                  assessment,
                   scholarships,
                 }) => (
                   <article
@@ -207,7 +225,7 @@ export default async function CompareCountriesPage({
                       </div>
                       <div className="flex flex-wrap gap-2">
                         <span className="chip">{insight.fitBand}</span>
-                        <span className="chip">Cost plan required</span>
+                        <span className="chip">{assessment.label}</span>
                       </div>
                     </div>
 
@@ -227,8 +245,7 @@ export default async function CompareCountriesPage({
                           Scholarship practicality
                         </p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          Scholarship availability, funding, eligibility, and
-                          deadlines need confirmation on the official provider page.
+                          {research.scholarships[0]?.name}: {research.scholarships[0]?.realism}
                         </p>
                         {scholarships.length ? (
                           <div className="mt-3 flex flex-wrap gap-2">
@@ -254,13 +271,16 @@ export default async function CompareCountriesPage({
                           Cost and housing pressure
                         </p>
                         <p className="mt-2 leading-7">
-                          A generic BDT range is not published until its fee and living
-                          inputs complete human source review.
+                          <strong>{getTuitionFact(research, level).display}</strong>
                         </p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          Build a plan from the current programme fee, city living
-                          estimate, insurance, and setup costs instead.
+                          {research.costs.living.display}. {research.bdtRate.display}.
                         </p>
+                        {assessment.planningFloorBdt ? (
+                          <p className="mt-2 leading-7 text-[var(--foreground)]">
+                            Sourced planning floor: {formatBdtCompact(assessment.planningFloorBdt)} before programme-specific charges and contingency.
+                          </p>
+                        ) : null}
                         <p className="mt-2 leading-7 text-[var(--muted)]">
                           {family.totalCostLabel}
                         </p>
@@ -271,8 +291,10 @@ export default async function CompareCountriesPage({
                           Work and long-term reality
                         </p>
                         <p className="mt-2 leading-7 text-[var(--muted)]">
-                          Confirm the current official rules for student work and
-                          any post-study pathway before using either in your plan.
+                          <strong>Work:</strong> {research.work.display}
+                        </p>
+                        <p className="mt-2 leading-7 text-[var(--muted)]">
+                          <strong>Post-study:</strong> {research.postStudy.display}
                         </p>
                       </div>
 

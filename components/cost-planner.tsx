@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
-  calculateFirstYearBdt,
+  calculateFinancialExposure,
   getFundingDifference,
   readBdtAmount,
 } from "@/lib/cost-plan";
@@ -17,6 +17,14 @@ type CostResearchRoute = Pick<
 type CostPlannerDestination = Pick<DestinationProfile, "name" | "slug"> & {
   sourceCards: CostResearchRoute[];
   programmeSearchSources: CostResearchRoute[];
+  preset: {
+    currency: string;
+    exchangeRateBdt: number;
+    exchangeRateDate: string;
+    proofFunds?: number;
+    proofFundsLabel: string;
+    visaFee?: number;
+  };
 };
 
 type CostPlannerProps = {
@@ -37,12 +45,20 @@ export function CostPlanner({
   const hasInitialDestination = destinations.some(
     (destination) => destination.slug === initialDestinationSlug,
   );
+  const initialPreset = destinations.find((destination) => destination.slug === initialDestinationSlug)?.preset;
   const [destinationSlug, setDestinationSlug] = useState(
     hasInitialDestination ? initialDestinationSlug! : "",
   );
+  const [currency, setCurrency] = useState(initialPreset?.currency ?? "BDT");
+  const [exchangeRateBdt, setExchangeRateBdt] = useState(String(initialPreset?.exchangeRateBdt ?? 1));
+  const [exchangeRateDate, setExchangeRateDate] = useState(initialPreset?.exchangeRateDate ?? "");
+  const [applicationFees, setApplicationFees] = useState("");
   const [tuition, setTuition] = useState("");
   const [living, setLiving] = useState("");
-  const [setup, setSetup] = useState("");
+  const [visaAndInsurance, setVisaAndInsurance] = useState(initialPreset?.visaFee ? String(initialPreset.visaFee) : "");
+  const [travelAndSetup, setTravelAndSetup] = useState("");
+  const [deposits, setDeposits] = useState("");
+  const [proofFunds, setProofFunds] = useState(initialPreset?.proofFunds ? String(initialPreset.proofFunds) : "");
   const [familyBudget, setFamilyBudget] = useState(
     initialFamilyBudget ? String(initialFamilyBudget) : "",
   );
@@ -50,13 +66,24 @@ export function CostPlanner({
   const selectedDestination = destinations.find(
     (destination) => destination.slug === destinationSlug,
   );
-  const total = useMemo(
-    () => calculateFirstYearBdt({ tuition, living, setup }),
-    [living, setup, tuition],
+  const exposure = useMemo(
+    () => calculateFinancialExposure({
+      applicationFees,
+      deposits,
+      exchangeRateBdt,
+      living,
+      proofFunds,
+      travelAndSetup,
+      tuition,
+      visaAndInsurance,
+    }),
+    [applicationFees, deposits, exchangeRateBdt, living, proofFunds, travelAndSetup, tuition, visaAndInsurance],
   );
   const budget = readBdtAmount(familyBudget);
-  const fundingDifference = getFundingDifference(total, budget);
-  const hasInputs = total > 0;
+  const fundingDifference = getFundingDifference(exposure.totalCashExposureBdt, budget);
+  const liquidityDifference = getFundingDifference(exposure.liquidityEvidenceBdt, budget);
+  const hasInputs = exposure.totalCashExposureBdt > 0;
+  const amountLabel = currency === "BDT" ? "BDT" : currency;
 
   return (
     <div className="space-y-6">
@@ -66,18 +93,30 @@ export function CostPlanner({
           Build a first-year BDT total from the numbers you can verify today.
         </h2>
         <p className="mt-4 max-w-3xl leading-7 text-[var(--muted)]">
-          StudyJatra does not publish a generic BDT range while its source inputs
-          are awaiting human review. Enter the current programme fee and city
-          costs you have checked instead. This calculator never treats expected
-          part-time income or a possible scholarship as guaranteed funding.
+          Choosing a country loads its dated BDT rate, official visa-funds figure
+          and any verified visa charge. Add the exact programme fee, city costs,
+          deposits and refund terms. Expected work income and possible scholarships
+          are never treated as guaranteed funding.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <label className="block text-sm font-semibold text-[var(--muted)]">
             Destination
             <select
+              name="destination"
               value={destinationSlug}
-              onChange={(event) => setDestinationSlug(event.target.value)}
+              onChange={(event) => {
+                const nextSlug = event.target.value;
+                const preset = destinations.find((destination) => destination.slug === nextSlug)?.preset;
+                setDestinationSlug(nextSlug);
+                if (preset) {
+                  setCurrency(preset.currency);
+                  setExchangeRateBdt(String(preset.exchangeRateBdt));
+                  setExchangeRateDate(preset.exchangeRateDate);
+                  setProofFunds(preset.proofFunds ? String(preset.proofFunds) : "");
+                  setVisaAndInsurance(preset.visaFee ? String(preset.visaFee) : "");
+                }
+              }}
               className="soft-field mt-2"
             >
               <option value="">Choose a destination</option>
@@ -91,6 +130,7 @@ export function CostPlanner({
           <label className="block text-sm font-semibold text-[var(--muted)]">
             Family funding available for year one (BDT)
             <input
+              name="familyBudgetBdt"
               inputMode="numeric"
               min="0"
               onChange={(event) => setFamilyBudget(event.target.value)}
@@ -101,8 +141,50 @@ export function CostPlanner({
             />
           </label>
           <label className="block text-sm font-semibold text-[var(--muted)]">
-            Current programme tuition and mandatory fees (BDT)
+            Currency used by your official quotes
+            <select
+              name="quoteCurrency"
+              value={currency}
+              onChange={(event) => {
+                const nextCurrency = event.target.value;
+                setCurrency(nextCurrency);
+                setExchangeRateBdt(nextCurrency === "BDT" ? "1" : "");
+              }}
+              className="soft-field mt-2"
+            >
+              {['BDT', 'EUR', 'GBP', 'CAD', 'AUD', 'USD'].map((code) => <option key={code}>{code}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            BDT for 1 {currency}
             <input
+              name="exchangeRateBdt"
+              inputMode="decimal"
+              min="0"
+              step="0.0001"
+              onChange={(event) => setExchangeRateBdt(event.target.value)}
+              placeholder={currency === "BDT" ? "1" : "Enter a dated rate you verified"}
+              type="number"
+              value={exchangeRateBdt}
+              className="soft-field mt-2"
+              readOnly={currency === "BDT"}
+            />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)] md:col-span-2">
+            Exchange-rate date
+            <input
+              name="exchangeRateDate"
+              onChange={(event) => setExchangeRateDate(event.target.value)}
+              type="date"
+              value={exchangeRateDate}
+              className="soft-field mt-2"
+            />
+            <span className="mt-2 block text-xs font-normal leading-5">This identifies your conversion input; StudyJatra is not supplying the rate.</span>
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Current programme tuition and mandatory fees ({amountLabel})
+            <input
+              name="tuition"
               inputMode="numeric"
               min="0"
               onChange={(event) => setTuition(event.target.value)}
@@ -113,8 +195,9 @@ export function CostPlanner({
             />
           </label>
           <label className="block text-sm font-semibold text-[var(--muted)]">
-            12-month housing and living plan (BDT)
+            12-month housing and living plan ({amountLabel})
             <input
+              name="living"
               inputMode="numeric"
               min="0"
               onChange={(event) => setLiving(event.target.value)}
@@ -124,17 +207,35 @@ export function CostPlanner({
               className="soft-field mt-2"
             />
           </label>
-          <label className="block text-sm font-semibold text-[var(--muted)] md:col-span-2">
-            Insurance, visa, travel, deposit, and other setup costs (BDT)
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Application and admission fees ({amountLabel})
             <input
+              name="applicationFees"
               inputMode="numeric"
               min="0"
-              onChange={(event) => setSetup(event.target.value)}
-              placeholder="Enter only costs you can explain to your family"
+              onChange={(event) => setApplicationFees(event.target.value)}
+              placeholder="Usually sunk once paid"
               type="number"
-              value={setup}
+              value={applicationFees}
               className="soft-field mt-2"
             />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Visa, biometrics and insurance ({amountLabel})
+            <input name="visaAndInsurance" inputMode="numeric" min="0" onChange={(event) => setVisaAndInsurance(event.target.value)} placeholder="Only current verified amounts" type="number" value={visaAndInsurance} className="soft-field mt-2" />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Travel and initial setup ({amountLabel})
+            <input name="travelAndSetup" inputMode="numeric" min="0" onChange={(event) => setTravelAndSetup(event.target.value)} placeholder="Flights, arrival and setup" type="number" value={travelAndSetup} className="soft-field mt-2" />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)]">
+            Deposits not included above ({amountLabel})
+            <input name="deposits" inputMode="numeric" min="0" onChange={(event) => setDeposits(event.target.value)} placeholder="Check refund and credit terms" type="number" value={deposits} className="soft-field mt-2" />
+          </label>
+          <label className="block text-sm font-semibold text-[var(--muted)] md:col-span-2">
+            Official proof-of-funds or liquidity figure ({amountLabel})
+            <input name="proofFunds" inputMode="numeric" min="0" onChange={(event) => setProofFunds(event.target.value)} placeholder="Keep separate from expected study spending" type="number" value={proofFunds} className="soft-field mt-2" />
+            {selectedDestination ? <span className="mt-2 block text-xs font-normal leading-5">Preset source: {selectedDestination.preset.proofFundsLabel}. Editable if your case differs.</span> : null}
           </label>
         </div>
       </section>
@@ -143,12 +244,10 @@ export function CostPlanner({
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
           First-year plan
         </p>
-        <p className="display-copy mt-3 text-4xl font-semibold">
-          {hasInputs ? formatBDT(total) : "Add verified inputs"}
-        </p>
+        <p className="display-copy mt-3 text-4xl font-semibold">{hasInputs ? formatBDT(exposure.totalCashExposureBdt) : "Add verified inputs"}</p>
         <p className="mt-3 max-w-2xl leading-7 text-[var(--foreground)]">
           {hasInputs
-            ? "This total is arithmetic over the values you entered, not a StudyJatra cost claim."
+            ? `This is arithmetic over your inputs${currency !== "BDT" ? ` using ${formatBDT(readBdtAmount(exchangeRateBdt))} per ${currency}${exchangeRateDate ? ` as dated ${exchangeRateDate}` : ""}` : ""}; it is not a StudyJatra cost or FX claim.`
             : "Start with a programme fee quote and a city-level living estimate; leave unknown values blank until you can verify them."}
         </p>
         {fundingDifference !== null ? (
@@ -158,6 +257,14 @@ export function CostPlanner({
               : `${formatBDT(Math.abs(fundingDifference))} is still unfunded before a contingency buffer.`}
           </p>
         ) : null}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="signal-metric rounded-[1.2rem] p-4"><p className="kicker-stat">Study spending</p><p className="mt-2 text-xl font-semibold">{formatBDT(exposure.studyCostBdt)}</p></div>
+          <div className="signal-metric rounded-[1.2rem] p-4"><p className="kicker-stat">Deposit exposure</p><p className="mt-2 text-xl font-semibold">{formatBDT(exposure.depositExposureBdt)}</p></div>
+          <div className="signal-metric rounded-[1.2rem] p-4"><p className="kicker-stat">Cash exposure</p><p className="mt-2 text-xl font-semibold">{formatBDT(exposure.totalCashExposureBdt)}</p></div>
+          <div className="signal-metric rounded-[1.2rem] p-4"><p className="kicker-stat">Liquidity evidence</p><p className="mt-2 text-xl font-semibold">{formatBDT(exposure.liquidityEvidenceBdt)}</p></div>
+        </div>
+        {liquidityDifference !== null ? <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{liquidityDifference >= 0 ? `${formatBDT(liquidityDifference)} remains after the entered liquidity figure.` : `${formatBDT(Math.abs(liquidityDifference))} more liquidity would be needed against the entered figure.`}</p> : null}
+        <p className="mt-4 text-xs leading-6 text-[var(--muted)]">Liquidity evidence is shown separately and is not automatically added to spending. Deposit refundability and whether it is credited toward tuition must be confirmed from the official terms.</p>
       </section>
 
       <section className="rounded-[2rem] border border-[var(--line)] bg-white p-6">

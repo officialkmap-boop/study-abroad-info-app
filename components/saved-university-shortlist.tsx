@@ -7,6 +7,7 @@ import { type Locale } from "@/lib/locale";
 import { getMainCopy } from "@/lib/main-copy";
 import {
   parseUniversityShortlistEntries,
+  getUniversitySnapshotFreshness,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
   universityShortlistStatusOptions,
@@ -154,6 +155,9 @@ export function SavedUniversityShortlist({
           const selectedStatus =
             universityShortlistStatusOptions.find((option) => option.value === entry.status) ??
             universityShortlistStatusOptions[0];
+          const snapshotFreshness = getUniversitySnapshotFreshness(
+            entry.evidenceSnapshot,
+          );
 
           return (
           <article
@@ -178,6 +182,31 @@ export function SavedUniversityShortlist({
             <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
               {university.outcomeLens}
             </p>
+            <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                  Saved evidence snapshot
+                </p>
+                <span className="chip">
+                  {snapshotFreshness === "current"
+                    ? "Current on this device"
+                    : snapshotFreshness === "stale"
+                      ? "Recheck required"
+                      : "No evidence snapshot"}
+                </span>
+              </div>
+              {entry.evidenceSnapshot ? (
+                <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">
+                  {entry.evidenceSnapshot.programmeName} was checked {entry.evidenceSnapshot.checkedAt}
+                  {` and saved ${entry.evidenceSnapshot.savedAt.slice(0, 10)}. Review by ${entry.evidenceSnapshot.reviewBy}.`}
+                </p>
+              ) : (
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                  This item was saved before field-level programme evidence was attached.
+                  Reopen the university page before treating it as application-ready.
+                </p>
+              )}
+            </div>
             <div className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                 Why this is still saved
@@ -215,7 +244,12 @@ export function SavedUniversityShortlist({
               >
                 {locale === "bn" ? "বিশ্ববিদ্যালয়ের পেজ খুলুন" : "Open university page"}
               </Link>
-              <UniversityShortlistButton slug={university.slug} compact locale={locale} />
+              <UniversityShortlistButton
+                slug={university.slug}
+                compact
+                evidenceSnapshot={university.programmeEvidenceSnapshot}
+                locale={locale}
+              />
             </div>
           </article>
           );

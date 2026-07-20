@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
+import { UniversityProgrammeEvidence } from "@/components/university-programme-evidence";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
 import {
   getPublishedExternalSourceSnapshotsForDestination,
@@ -13,6 +14,10 @@ import {
   getLaunchUniversityProfiles,
   getUniversitiesBySlugs,
 } from "@/lib/university-data";
+import {
+  getProgrammeEvidenceSnapshot,
+  getUniversityProgrammeResearch,
+} from "@/lib/university-programme-research";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -74,6 +79,8 @@ export default async function UniversityDetailPage({
     university.destinationSlug,
   ).slice(0, 2);
   const communityInsight = getPublishedUniversityCommunityInsight();
+  const programmeResearch = getUniversityProgrammeResearch(university.name, track);
+  const evidenceSnapshot = getProgrammeEvidenceSnapshot(university.name, track);
 
   return (
     <MotionReveal>
@@ -97,7 +104,11 @@ export default async function UniversityDetailPage({
           >
             Back to country page
           </Link>
-          <UniversityShortlistButton slug={university.slug} compact />
+          <UniversityShortlistButton
+            slug={university.slug}
+            compact
+            evidenceSnapshot={evidenceSnapshot}
+          />
           <Link
             href={{
               pathname: "/reality-check",
@@ -610,7 +621,10 @@ export default async function UniversityDetailPage({
                 without rebuilding the list.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <UniversityShortlistButton slug={university.slug} />
+                <UniversityShortlistButton
+                  slug={university.slug}
+                  evidenceSnapshot={evidenceSnapshot}
+                />
                 <Link
                   href={{
                     pathname: "/shortlist",
@@ -709,6 +723,9 @@ export default async function UniversityDetailPage({
             </section>
           </aside>
         </div>
+        {programmeResearch ? (
+          <UniversityProgrammeEvidence research={programmeResearch} />
+        ) : null}
       </section>
     </MotionReveal>
   );

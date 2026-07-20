@@ -39,6 +39,53 @@ export type CoverageSummary = {
   verified: number;
 };
 
+export type ClaimReviewStatus = "draft" | "human-reviewed" | "rejected";
+
+export type ClaimLicenseStatus =
+  | "display-allowed"
+  | "link-only"
+  | "permission-required";
+
+export type ClaimValue = boolean | number | string;
+
+export type SourceClaim<TValue extends ClaimValue = ClaimValue> = {
+  academicContext?: string;
+  applicantScope: string;
+  currency?: string;
+  effectiveFrom?: string;
+  effectiveTo?: string;
+  entityId: string;
+  field: string;
+  id: string;
+  licenseStatus: ClaimLicenseStatus;
+  locator: string;
+  reviewStatus: ClaimReviewStatus;
+  reviewedAt?: string;
+  reviewer?: string;
+  sourceId: string;
+  unit?: string;
+  value: TValue;
+};
+
+export type DerivedDecisionValue<TValue extends ClaimValue = ClaimValue> = {
+  asOf: string;
+  formula: string;
+  id: string;
+  inputClaimIds: string[];
+  label: string;
+  value: TValue;
+};
+
+export type ClaimPublicationResult = {
+  canDisplayValue: boolean;
+  reason:
+    | "display-allowed"
+    | "invalid-effective-date"
+    | "license-restricted"
+    | "not-human-reviewed"
+    | "source-not-publishable";
+};
+
 const refreshPolicies: Record<RefreshRisk, { maxAgeDays: number; dueAfterDays: number }> = {
   critical: { maxAgeDays: 7, dueAfterDays: 5 },
   high: { maxAgeDays: 30, dueAfterDays: 24 },
@@ -124,4 +171,54 @@ export function summarizeCoverage(
     total: results.length,
     verified: count("verified"),
   };
+}
+
+function isValidOptionalDate(value?: string) {
+  return value === undefined || toDate(value) !== null;
+}
+
+export function evaluateClaimPublication(
+  claim: SourceClaim,
+  source: SourceFact,
+  now: Date = new Date(),
+): ClaimPublicationResult {
+  if (claim.reviewStatus !== "human-reviewed") {
+    return { canDisplayValue: false, reason: "not-human-reviewed" };
+  }
+
+  if (claim.licenseStatus !== "display-allowed") {
+    return { canDisplayValue: false, reason: "license-restricted" };
+  }
+
+  if (
+    !isValidOptionalDate(claim.effectiveFrom) ||
+    !isValidOptionalDate(claim.effectiveTo) ||
+    (claim.effectiveFrom && now < new Date(claim.effectiveFrom)) ||
+    (claim.effectiveTo && now > new Date(claim.effectiveTo))
+  ) {
+    return { canDisplayValue: false, reason: "invalid-effective-date" };
+  }
+
+  if (
+    claim.sourceId !== source.id ||
+    !evaluateFreshness(source, now).canSupportPublicFact
+  ) {
+    return { canDisplayValue: false, reason: "source-not-publishable" };
+  }
+
+  return { canDisplayValue: true, reason: "display-allowed" };
+}
+
+export function validateDerivedDecisionValue(
+  derived: DerivedDecisionValue,
+  claims: SourceClaim[],
+) {
+  const availableClaimIds = new Set(claims.map((claim) => claim.id));
+
+  return Boolean(
+    derived.formula.trim() &&
+      derived.inputClaimIds.length > 0 &&
+      derived.inputClaimIds.every((claimId) => availableClaimIds.has(claimId)) &&
+      toDate(derived.asOf),
+  );
 }

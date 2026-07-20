@@ -13,6 +13,11 @@ import {
   type EvidenceQuote,
   type SourceRecord,
 } from "@/lib/site-data";
+import {
+  getProgrammeEvidenceSnapshot,
+  getProgrammeSourceCards,
+  getUniversityProgrammeResearch,
+} from "@/lib/university-programme-research";
 
 export type UniversityProfile = {
   slug: string;
@@ -22,7 +27,7 @@ export type UniversityProfile = {
   destinationName: string;
   region: string;
   track: StudyTrackSlug;
-  band: "Programme review required";
+  band: "Official programme evidence available" | "Programme review required";
   institutionType: string;
   strongestSubjects: string[];
   internationalStudentSignal: string;
@@ -34,6 +39,7 @@ export type UniversityProfile = {
   rankingBenchmarkHeadline: string;
   rankingBadges: string[];
   programStrength: string;
+  programmeEvidenceSnapshot: ReturnType<typeof getProgrammeEvidenceSnapshot>;
   verdict: string;
   bestFor: string;
   avoidIf: string;
@@ -856,17 +862,23 @@ function buildUniversityProfile(
 ): UniversityProfile {
   const track = normalizeTrack(trackValue);
   const university = destination.universities[index];
+  const programmeResearch = getUniversityProgrammeResearch(university.name, track);
   const familySummary = getFamilySummary(destination, track);
   const decisionCard = buildUniversityDecisionCards(destination, track)[index];
-  const verdict = `${university.name} is a research candidate until its current official programme, entry requirements, fee, funding, and city plan are reviewed.`;
+  const verdict = programmeResearch
+    ? `${programmeResearch.programmeName} has current official programme evidence. Compare the checked fields with your transcript and keep city living costs separate.`
+    : `${university.name} is a research candidate until its current official programme, entry requirements, fee, funding, and city plan are reviewed.`;
   const rankingLens =
     "Do not use a ranking as a decision input until the current publisher and official programme pages are reviewed.";
-  const programStrength =
-    "Programme strength is not published until current official programme evidence is reviewed.";
-  const bestFor =
-    "Students who will verify programme fit, entry requirements, fee, funding, and city plan before shortlisting.";
-  const avoidIf =
-    "Avoid treating this as a fit or value recommendation before current official evidence is reviewed.";
+  const programStrength = programmeResearch
+    ? `${programmeResearch.programmeName}: ${programmeResearch.specialisations.join(", ")}.`
+    : "Programme strength is not published until current official programme evidence is reviewed.";
+  const bestFor = programmeResearch
+    ? "Students whose transcript matches the published academic prerequisites and who can fund the programme without assuming part-time income."
+    : "Students who will verify programme fit, entry requirements, fee, funding, and city plan before shortlisting.";
+  const avoidIf = programmeResearch
+    ? "Avoid shortlisting until language, curriculum equivalence, fees, and the exact application window all match your case."
+    : "Avoid treating this as a fit or value recommendation before current official evidence is reviewed.";
 
   const decisionChecklist = [
     "Check whether the city cost still makes sense after tuition and setup expenses are counted together.",
@@ -875,7 +887,9 @@ function buildUniversityProfile(
   ];
   // Current official destination sources are attached by server routes. Do not
   // surface the older static university-source collection as verified evidence.
-  const sourceCards: SourceRecord[] = [];
+  const sourceCards: SourceRecord[] = programmeResearch
+    ? getProgrammeSourceCards(programmeResearch)
+    : [];
 
   return {
     slug: `${destination.slug}-${slugify(university.name)}`,
@@ -885,10 +899,18 @@ function buildUniversityProfile(
     destinationName: destination.name,
     region: destination.region,
     track,
-    band: decisionCard.band,
-    institutionType: "Verify official university profile",
-    strongestSubjects: decisionCard.strongestSubjects,
-    internationalStudentSignal: "Planning prompt — verify the current programme page",
+    band: programmeResearch
+      ? "Official programme evidence available"
+      : decisionCard.band,
+    institutionType: programmeResearch
+      ? programmeResearch.institutionType
+      : "Verify official university profile",
+    strongestSubjects: programmeResearch
+      ? programmeResearch.specialisations
+      : decisionCard.strongestSubjects,
+    internationalStudentSignal: programmeResearch
+      ? `Checked ${programmeResearch.programmeName} on official university sources`
+      : "Planning prompt — verify the current programme page",
     rankingLens,
     rankingLabel: "Ranking review required",
     rankingSnapshotLabel: "Ranking review required",
@@ -897,11 +919,13 @@ function buildUniversityProfile(
     rankingBenchmarkHeadline: "Official programme review required",
     rankingBadges: ["Official programme page required"],
     programStrength,
+    programmeEvidenceSnapshot: getProgrammeEvidenceSnapshot(university.name, track),
     verdict,
     bestFor,
     avoidIf,
-    totalCostLabel:
-      "No programme-specific BDT range is published here until its fee and living inputs complete human source review.",
+    totalCostLabel: programmeResearch
+      ? programmeResearch.tuition.display
+      : "No programme-specific BDT range is published here until its fee and living inputs complete human source review.",
     livingCostLabel:
       "Use the current university fee page and a city-level living source to build your own plan; do not assume part-time income will close the gap.",
     scholarshipCompetitiveness:
@@ -929,10 +953,12 @@ function buildUniversityProfile(
       "Citizenship eligibility depends on individual circumstances and current law.",
     mobilityLabel:
       "Verify any post-study mobility route on the current official source.",
-    languageReality:
-      "Confirm current language of instruction and any language requirements on the official programme page.",
-    applicationReality:
-      "Confirm the current entry requirements, intake, documents, and deadline on the official programme page.",
+    languageReality: programmeResearch
+      ? programmeResearch.language.display
+      : "Confirm current language of instruction and any language requirements on the official programme page.",
+    applicationReality: programmeResearch
+      ? `${programmeResearch.application.display} ${programmeResearch.entryRequirements.display}`
+      : "Confirm the current entry requirements, intake, documents, and deadline on the official programme page.",
     housingReality:
       "Use current university and city sources to assess housing availability and cost before committing.",
     afterGradAngle:
@@ -952,8 +978,9 @@ function buildUniversityProfile(
     communitySourceCards: [],
     caution: decisionCard.caution,
     decisionChecklist,
-    note:
-      "No university-specific assessment is published without current official evidence.",
+    note: programmeResearch
+      ? "Programme fields shown here were checked individually; city costs, admission outcomes, and student experiences remain separate uncertainties."
+      : "No university-specific assessment is published without current official evidence.",
     sourceCards,
     evidence: [],
   };

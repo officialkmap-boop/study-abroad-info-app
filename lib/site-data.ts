@@ -1,3 +1,5 @@
+import { getCountryResearch } from "@/lib/country-research";
+
 export type SourceRecord = {
   label: string;
   url: string;
@@ -1308,47 +1310,44 @@ export function getLaunchDestinationProfiles() {
         destination.slug as (typeof launchDestinationSlugs)[number],
       ),
     )
-    .map((destination) => ({
-      ...destination,
-      // The seeded destination summaries contained unsupported fit and value
-      // assertions. Public launch routes now publish only an evidence boundary.
-      overview:
-        "StudyJatra does not publish a destination assessment until current programme, cost, scholarship, and official-policy evidence is reviewed.",
-      banglaSummary:
-        "চূড়ান্ত সিদ্ধান্তের আগে বর্তমান প্রোগ্রাম, খরচ, স্কলারশিপ এবং অফিসিয়াল নীতিমালা যাচাই করুন।",
-      bestFitProfiles: [],
-      admissionRoute: [],
-      consultancyNotes:
-        "Consultancy support is optional. Verify any provider separately and keep official sources as the decision authority.",
-      tags: ["Official evidence review required"],
-      // These fields formerly carried static financial and policy claims. Public
-      // routes now receive only review-safe guidance; the server supplies approved
-      // official source cards separately.
-      tuitionBand:
-        "Confirm the current programme fee and mandatory charges directly with the university.",
-      livingBand:
-        "Build a city-level plan from current attributable living inputs before relying on a generic range.",
-      scholarshipsNote:
-        "Funding availability, value, eligibility, and deadlines must be confirmed on the current provider page.",
-      visaBasics:
-        "Confirm current visa requirements through approved official source cards.",
-      workReality:
-        "Confirm current student-work conditions through approved official source cards before including income in a plan.",
-      lastVerifiedAt: "Review pending",
-      sourceCards: [],
-      // Seed quotes are not attributable public community evidence. Keep them
-      // out of all launch routes until a moderator can verify a source trail.
-      evidence: [] as EvidenceQuote[],
-      // The former BDT ranges have no traceable source inputs or approved review
-      // record. Never send those values into a public route until that evidence exists.
-      annualCostBDT: {
-        annualLow: null,
-        annualHigh: null,
-        monthlyLow: null,
-        monthlyHigh: null,
-        snapshotDate: "Human cost review required",
-      },
-    }));
+    .map((destination) => {
+      const research = getCountryResearch(destination.slug);
+
+      if (!research) {
+        return destination;
+      }
+
+      return {
+        ...destination,
+        overview: research.decision.fit,
+        banglaSummary: research.decision.caution,
+        bestFitProfiles: research.decision.advantages,
+        admissionRoute: [
+          research.education.undergraduate,
+          research.education.postgraduate,
+          research.education.bangladeshCaveat,
+        ],
+        consultancyNotes:
+          "Consultancy support is optional. Keep official sources and the institution as the decision authority.",
+        tags: ["Sources checked 20 Jul 2026", research.currency, "Bangladesh planning"],
+        tuitionBand: `${research.costs.tuitionUndergraduate.display} Undergraduate. ${research.costs.tuitionPostgraduate.display} Postgraduate.`,
+        livingBand: research.costs.living.display,
+        scholarshipsNote:
+          research.scholarships[0]?.realism ?? "No published national award record yet.",
+        visaBasics: research.costs.proofOfFunds.display,
+        workReality: research.work.display,
+        lastVerifiedAt: "20 July 2026",
+        sourceCards: [],
+        evidence: [] as EvidenceQuote[],
+        annualCostBDT: {
+          annualLow: null,
+          annualHigh: null,
+          monthlyLow: null,
+          monthlyHigh: null,
+          snapshotDate: "Human cost review required",
+        },
+      };
+    });
 }
 
 export function getLaunchDestinationBySlug(slug: string) {

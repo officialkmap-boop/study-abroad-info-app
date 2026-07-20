@@ -18,13 +18,22 @@ import {
 } from "@/lib/main-copy";
 import type { DestinationProfile } from "@/lib/site-data";
 import { getUniversitiesForDestination } from "@/lib/university-data";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
 
 export type StudyProfile = {
   budget: number;
+  english?: "ready" | "booking" | "not-yet";
+  funding?: "must-have" | "important" | "not-needed";
   level: StudyLevel;
   locale: Locale;
   priority: PrioritySlug;
   subject?: string;
+  timeline?: "next-intake" | "six-months" | "planning";
   track: StudyTrackSlug;
 };
 
@@ -64,39 +73,57 @@ export type RecommendationResult = {
   countryCountLine: string;
   countries: RecommendationCountry[];
   profileLine: string;
+  readiness: {
+    items: string[];
+    label: string;
+    tone: "careful" | "ready" | "warning";
+  };
   shortlistHref: string;
   surfacedBody: string;
   surfacedTitle: string;
 };
 
-function getBudgetStatus(
-  locale: Locale,
-  fitsBudget: boolean,
-  withinBudget: boolean,
-) {
-  void fitsBudget;
-  void withinBudget;
-  return locale === "bn" ? "খরচের পরিকল্পনা দরকার" : "Cost plan required";
-}
+function getReadinessGuidance(profile: StudyProfile) {
+  const items: string[] = [];
 
-function getLocalizedCountryReason(
-  locale: Locale,
-  destinationName: string,
-  fitBandLabel: string,
-  trackLabel: string,
-  subjectLabel: string,
-) {
-  if (locale === "bn") {
-    return subjectLabel
-      ? `${destinationName} নিয়ে সিদ্ধান্তের আগে ${subjectLabel} প্রোগ্রাম, খরচ, স্কলারশিপ ও অফিসিয়াল নীতিমালা যাচাই করুন।`
-      : `${destinationName} নিয়ে সিদ্ধান্তের আগে বর্তমান প্রোগ্রাম, খরচ, স্কলারশিপ ও অফিসিয়াল নীতিমালা যাচাই করুন।`;
+  if (profile.funding === "must-have") {
+    items.push("Do not pay application or offer deposits until a realistic funding route is documented.");
+  } else if (profile.funding === "important") {
+    items.push("Compare the plan both with and without scholarship support before committing family money.");
   }
 
-  void fitBandLabel;
-  void trackLabel;
-  return subjectLabel
-    ? `Before treating ${destinationName} as a ${subjectLabel} option, review current programme, cost, scholarship, and official-policy evidence.`
-    : `Before treating ${destinationName} as an option, review current programme, cost, scholarship, and official-policy evidence.`;
+  if (profile.english === "not-yet") {
+    items.push("Make English-test preparation the first milestone before choosing a near intake.");
+  } else if (profile.english === "booking") {
+    items.push("Match the test date and expected result date against programme and scholarship deadlines.");
+  }
+
+  if (profile.timeline === "next-intake") {
+    items.push("Treat every deadline as unverified until the current programme page confirms it.");
+  } else if (profile.timeline === "six-months") {
+    items.push("Use the next 6–12 months to close academic, English, funding, and document gaps in that order.");
+  } else if (profile.timeline === "planning") {
+    items.push("Use the extra time to validate programme fit and financial exposure before paying for applications.");
+  }
+
+  if (!items.length) {
+    items.push("Validate programme availability and the full financial plan before choosing a route.");
+  }
+
+  const tone = profile.funding === "must-have" ||
+    (profile.english === "not-yet" && profile.timeline === "next-intake")
+    ? "warning" as const
+    : profile.english === "ready" && profile.timeline !== "next-intake"
+      ? "ready" as const
+      : "careful" as const;
+
+  const label = tone === "warning"
+    ? "Resolve readiness blockers first"
+    : tone === "ready"
+      ? "Ready for evidence-led shortlisting"
+      : "Build the missing evidence before committing";
+
+  return { items, label, tone };
 }
 
 function getLocalizedCountryNextStep(
@@ -164,8 +191,9 @@ export function buildRecommendationResult(
   const subjectLabel = activeSubject
     ? getLocalizedSubjectLabel(activeSubject, profile.locale)
     : "";
+  const readiness = getReadinessGuidance(profile);
 
-  const countries = researchRoutes.map(({ destination, fitsBudget, withinBudget }) => {
+  const countries = researchRoutes.map(({ destination }) => {
     const localizedInsight = getCountryTrackInsight(
       destination,
       profile.track,
@@ -177,6 +205,17 @@ export function buildRecommendationResult(
       localizedInsight.fitBand,
       profile.locale,
     );
+    const research = getCountryResearch(destination.slug);
+    if (!research) {
+      throw new Error(`Missing country research for ${destination.slug}`);
+    }
+    const assessment = getBudgetAssessment(
+      destination.slug,
+      profile.level,
+      profile.budget,
+    );
+    const budgetStatus = assessment.label;
+    const tuition = getTuitionFact(research, profile.level);
     const universities = getUniversitiesForDestination(destination.slug, profile.track)
       .slice(0, 2)
       .map((university) => ({
@@ -202,10 +241,10 @@ export function buildRecommendationResult(
 
     return {
       annualCostLine:
-        profile.locale === "bn"
-          ? "খরচের পরিকল্পনা: বর্তমান ফি ও শহরভিত্তিক খরচ দিয়ে তৈরি করুন"
-          : "Cost plan: build one from current fee and city-cost inputs",
-      budgetStatus: getBudgetStatus(profile.locale, fitsBudget, withinBudget),
+        assessment.planningFloorBdt
+          ? `Sourced planning floor: ${formatBdtCompact(assessment.planningFloorBdt)} before programme-specific charges and a family contingency.`
+          : `Tuition: ${tuition.display} Living/funds: ${research.costs.living.display}`,
+      budgetStatus,
       compareUniversitySlugs: universities.map((university) => university.slug),
       detailHref: localeHref(`/destinations/${destination.slug}`, {
         budget: profile.budget > 0 ? profile.budget : undefined,
@@ -224,19 +263,13 @@ export function buildRecommendationResult(
       nextStep: getLocalizedCountryNextStep(
         profile.locale,
         destination.name,
-        getBudgetStatus(profile.locale, fitsBudget, withinBudget),
+        budgetStatus,
         priorityLabel,
       ),
       region: destination.region,
       slug: destination.slug,
       universities,
-      whyFits: getLocalizedCountryReason(
-        profile.locale,
-        destination.name,
-        fitBandLabel,
-        trackLabel,
-        subjectLabel,
-      ),
+      whyFits: `${assessment.explanation} ${localizedInsight.summary}`,
     };
   });
 
@@ -256,6 +289,7 @@ export function buildRecommendationResult(
         : `This screen shows ${countries.length} launch-country research lanes.`,
     countries,
     profileLine: `${getLocalizedLevelLabel(profile.level, profile.locale)} • ${trackLabel}${subjectLabel ? ` • ${subjectLabel}` : ""} • ${priorityLabel}`,
+    readiness,
     shortlistHref: localeHref("/shortlist", {
       budget: profile.budget > 0 ? profile.budget : undefined,
       level: profile.level,

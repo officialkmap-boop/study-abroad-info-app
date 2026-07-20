@@ -16,6 +16,12 @@ import {
   type StudyTrackSlug,
 } from "@/lib/decision-data";
 import type { DestinationProfile } from "@/lib/site-data";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
 
 gsap.registerPlugin(useGSAP);
 
@@ -78,8 +84,11 @@ export function DestinationBrowser({
           level,
           subject,
         );
-        const fitsBudget = false;
-        const withinBudget = false;
+        const research = getCountryResearch(destination.slug);
+        if (!research) return null;
+        const assessment = getBudgetAssessment(destination.slug, level, budget);
+        const fitsBudget = assessment.status === "plausible";
+        const withinBudget = fitsBudget;
         const qMatch =
           !q ||
           destination.name.toLowerCase().includes(q) ||
@@ -90,13 +99,15 @@ export function DestinationBrowser({
         return {
           destination,
           insight,
+          assessment,
+          research,
           fitsBudget,
           withinBudget,
           visible: qMatch && regionMatch,
         };
       })
-      .filter((item) => item.visible);
-  }, [deferredQuery, destinations, level, priority, region, subject, track]);
+      .filter((item): item is NonNullable<typeof item> => Boolean(item?.visible));
+  }, [budget, deferredQuery, destinations, level, priority, region, subject, track]);
 
   const compareItems = useMemo(
     () =>
@@ -285,8 +296,8 @@ export function DestinationBrowser({
               Working lens
             </p>
             <p className="mt-2 text-sm leading-7 text-[var(--foreground)]">
-              Filter the launch destinations by your subject and region, then verify
-              the current programme, cost, scholarship, and policy evidence yourself.
+              Compare sourced country-level costs and rules first. Programme fees,
+              entry requirements and deadlines stay clearly marked when institution-specific.
             </p>
           </div>
         </div>
@@ -336,7 +347,7 @@ export function DestinationBrowser({
           </div>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-3">
-            {compareItems.map(({ destination, insight }) => (
+            {compareItems.map(({ destination, insight, assessment, research }) => (
               <article
                 key={destination.slug}
                 className="rounded-[1.6rem] border border-[var(--line)] bg-white p-5"
@@ -357,11 +368,12 @@ export function DestinationBrowser({
                       Budget lens
                     </p>
                     <p className="mt-2 font-semibold">
-                      Build a verified-input BDT plan
+                      {assessment.label}
                     </p>
                     <p className="mt-2 text-sm leading-6 text-[var(--foreground)]">
-                      Generic BDT ranges are withheld until their source inputs have
-                      completed human review. Use the cost planner before deciding.
+                      {assessment.planningFloorBdt
+                        ? `${formatBdtCompact(assessment.planningFloorBdt)} sourced floor before programme-specific charges and contingency.`
+                        : assessment.explanation}
                     </p>
                   </div>
                   <div>
@@ -384,6 +396,7 @@ export function DestinationBrowser({
                     </p>
                     <p className="mt-2 leading-7">{insight.scholarshipLens}</p>
                     <p className="mt-2 leading-7 text-[var(--muted)]">{insight.workLens}</p>
+                    <a href={research.work.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold underline">Official work source</a>
                   </div>
                 </div>
               </article>
@@ -401,7 +414,7 @@ export function DestinationBrowser({
       />
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map(({ destination, insight }) => {
+        {filtered.map(({ destination, insight, assessment, research }) => {
           const isSelected = selectedSlugs.includes(destination.slug);
 
           return (
@@ -413,7 +426,7 @@ export function DestinationBrowser({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="chip">{destination.region}</span>
                 <span className="text-sm font-semibold text-[var(--muted)]">
-                  Research route
+                  Checked {research.costs.proofOfFunds.checkedAt}
                 </span>
               </div>
               <h2 className="display-copy mt-5 text-3xl font-semibold">
@@ -437,12 +450,19 @@ export function DestinationBrowser({
                     Budget view
                   </p>
                   <p className="mt-2 font-semibold">
-                    Build a verified-input BDT plan
+                    {assessment.label}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    Enter current programme and city inputs in the cost planner before
-                    treating this as affordable.
+                    {assessment.planningFloorBdt
+                      ? `${formatBdtCompact(assessment.planningFloorBdt)} sourced floor; add programme-specific charges and contingency.`
+                      : assessment.explanation}
                   </p>
+                </div>
+                <div className="rounded-[1.4rem] border border-[var(--line)] bg-white p-4">
+                  <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">Country evidence</p>
+                  <p className="mt-2 text-sm leading-7"><strong>Tuition:</strong> {getTuitionFact(research, level).display}</p>
+                  <p className="mt-2 text-sm leading-7"><strong>Living/funds:</strong> {research.costs.living.display}</p>
+                  <p className="mt-2 text-sm leading-7"><strong>Work:</strong> {research.work.display}</p>
                 </div>
               </div>
 

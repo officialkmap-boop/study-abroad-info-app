@@ -15,6 +15,7 @@ test("Sites packaging preserves OpenNext Node compatibility", async () => {
   assert.match(runtimeBridge, /Unsupported runtime require/);
   assert.match(runtimeBridge, /dist\/.open-next/);
   assert.match(runtimeBridge, /dist\/.openai\/hosting.json/);
+  assert.match(runtimeBridge, /dist\/server\/index.js/);
   assert.match(wranglerConfig, /"main": "\.open-next\/worker\.js"/);
   assert.match(wranglerConfig, /"nodejs_compat"/);
 });

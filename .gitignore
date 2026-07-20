@@ -19,6 +19,7 @@
 /.sites-bundle/
 /.wrangler/
 /out/
+/dist/
 
 # local nested workspace copy
 /study-abroad-info-app/

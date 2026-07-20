@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const marker = "/* StudyJatra Sites Node built-in bridge */";
@@ -61,10 +61,26 @@ function require(specifier) {
 `;
 
 await writeFile(handlerPath, `${bridge}\n${source}`, "utf8");
+await prepareDistDirectory();
 console.log(
   `Added a Sites runtime bridge for ${canonicalModules.length} Node built-ins.`,
 );
 
 function toNodeSpecifier(specifier) {
   return specifier.startsWith("node:") ? specifier : `node:${specifier}`;
+}
+
+async function prepareDistDirectory() {
+  const distPath = resolve("dist");
+  const distOpenNextPath = resolve("dist/.open-next");
+  const distOpenAiPath = resolve("dist/.openai");
+
+  await rm(distPath, { recursive: true, force: true });
+  await mkdir(distOpenAiPath, { recursive: true });
+  await cp(resolve(".open-next"), distOpenNextPath, { recursive: true });
+  await copyFile(
+    resolve(".openai/hosting.json"),
+    resolve("dist/.openai/hosting.json"),
+  );
+  await copyFile(resolve("wrangler.jsonc"), resolve("dist/wrangler.jsonc"));
 }

@@ -13,6 +13,8 @@ test("Sites packaging preserves OpenNext Node compatibility", async () => {
   assert.match(packageJson, /prepare-sites-runtime\.mjs/);
   assert.match(runtimeBridge, /StudyJatra Sites Node built-in bridge/);
   assert.match(runtimeBridge, /Unsupported runtime require/);
+  assert.match(runtimeBridge, /dist\/.open-next/);
+  assert.match(runtimeBridge, /dist\/.openai\/hosting.json/);
   assert.match(wranglerConfig, /"main": "\.open-next\/worker\.js"/);
   assert.match(wranglerConfig, /"nodejs_compat"/);
 });

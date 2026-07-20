@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     ".sites-bundle/**",
     ".wrangler/**",
     "out/**",
+    "dist/**",
     "build/**",
     "next-env.d.ts",
   ]),

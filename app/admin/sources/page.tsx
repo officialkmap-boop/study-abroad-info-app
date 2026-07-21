@@ -4,6 +4,7 @@ import {
   getSourceRegistry,
   getSourceReviewQueue,
 } from "@/lib/external-source-snapshots.server";
+import { getProgrammeResearchReviewQueue } from "@/lib/university-programme-research";
 
 export const metadata = {
   title: "Admin Sources",
@@ -22,6 +23,7 @@ export default function AdminSourcesPage() {
   const sourceCoverage = getSourceCoverage();
   const sourceRegistry = getSourceRegistry();
   const sourceReviewQueue = getSourceReviewQueue();
+  const programmeReviewQueue = getProgrammeResearchReviewQueue();
 
   return (
     <section className="page-shell py-12 md:py-16">
@@ -117,6 +119,64 @@ export default function AdminSourcesPage() {
         ) : (
           <p className="reading-panel rounded-[1.6rem] p-5 text-[var(--muted)]">
             No sources need attention. Keep the scheduled refresh job running.
+          </p>
+        )}
+      </section>
+
+      <section className="mt-12">
+        <div className="mb-5 max-w-3xl">
+          <span className="section-label">Programme-field queue</span>
+          <h2 className="display-copy mt-4 text-3xl font-semibold">
+            Recheck deadlines, fees, deposits, and other dated programme facts.
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+            This queue is generated from the review date attached to every
+            published university field. Recheck the official page, update the
+            field-level checked and review dates, and keep explicit unknowns when
+            the university still does not publish a stable answer.
+          </p>
+        </div>
+
+        {programmeReviewQueue.length ? (
+          <div className="space-y-4">
+            {programmeReviewQueue.map((item) => (
+              <article
+                key={`${item.universityName}:${item.sourceUrl}:${item.reviewBy}`}
+                className="reading-panel rounded-[2rem] p-6"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      <span className="chip">{item.country}</span>
+                      <span className="chip">{item.status}</span>
+                      <span className="chip">review by {item.reviewBy}</span>
+                    </div>
+                    <h3 className="display-copy mt-4 text-2xl font-semibold">
+                      {item.universityName}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                      {item.programmeName} · {item.fields.join(", ")}
+                    </p>
+                  </div>
+                  <a
+                    href={item.sourceUrl}
+                    className="cta-secondary cta-sm"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open {item.sourceTitle}
+                  </a>
+                </div>
+                <p className="mt-4 text-sm leading-7">
+                  Last checked {item.checkedAt}. Confirm that the displayed fields
+                  still match this official source before extending their review date.
+                </p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="reading-panel rounded-[1.6rem] p-5 text-[var(--muted)]">
+            No programme fields are overdue or due within 30 days.
           </p>
         )}
       </section>

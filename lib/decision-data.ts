@@ -5,6 +5,7 @@ import {
   getCountryResearch,
   getTuitionFact,
 } from "@/lib/country-research";
+import { getUniversityProgrammeResearch } from "@/lib/university-programme-research";
 
 export type StudyLevel = "Undergraduate" | "Masters" | "PhD" | "Other";
 
@@ -68,7 +69,7 @@ export type FamilySummary = {
 export type UniversityDecisionCard = {
   name: string;
   city: string;
-  band: "Programme review required";
+  band: "Official programme evidence available" | "Programme review required";
   strongestSubjects: string[];
   costLens: string;
   internationalStudentSignal: string;
@@ -1541,12 +1542,37 @@ export function getTopTracks(destinationSlug: DestinationProfile["slug"]) {
 
 export function buildUniversityDecisionCards(
   destination: DestinationProfile,
-  _trackValue?: string,
+  trackValue?: string,
 ): UniversityDecisionCard[] {
-  void _trackValue;
+  const track = normalizeTrack(trackValue);
+
   return destination.universities.map((university) => {
+    const programmeResearch = getUniversityProgrammeResearch(
+      university.name,
+      track,
+    );
     const costLens =
+      programmeResearch?.tuition.display ??
       "Add the current programme fee and a city-level living estimate to your own BDT plan before treating this as affordable.";
+
+    if (programmeResearch) {
+      return {
+        name: university.name,
+        city: university.city,
+        band: "Official programme evidence available",
+        strongestSubjects: programmeResearch.specialisations,
+        costLens,
+        internationalStudentSignal: `Checked ${programmeResearch.programmeName} on official university sources.`,
+        partTimeReality:
+          "Do not use expected work income to close the first-year funding gap; verify current authorization separately.",
+        outcomeLens:
+          "Post-study outcomes remain conditional and separate from the programme evidence bundle.",
+        caution:
+          "Recheck the field-level review dates before paying an application fee or deposit.",
+        note:
+          "Programme, language, tuition, application, entry, deposit, and scholarship fields are published with their own official source and review date.",
+      };
+    }
 
     return {
       name: university.name,

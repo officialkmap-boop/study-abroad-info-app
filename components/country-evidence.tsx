@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BangladeshPreparation } from "@/components/bangladesh-preparation";
 import {
   formatBdtCompact,
   getBudgetAssessment,
@@ -88,6 +89,8 @@ export function CountryEvidence({ budget, level, slug }: CountryEvidenceProps) {
           </ul>
         </article>
       </div>
+
+      <BangladeshPreparation countrySlug={slug} />
 
       {research.scholarships.map((award) => (
         <article key={award.name} className="reading-panel rounded-[2rem] p-6">

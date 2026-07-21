@@ -84,6 +84,83 @@ test("Canada CS master's tranche publishes four decision-useful official bundles
   }
 });
 
+test("Australia CS master's tranche publishes four dated official bundles", () => {
+  const records = getCountryComputerScienceProgrammeResearch("Australia");
+  assert.deepEqual(
+    records.map((record) => record.universityName),
+    [
+      "Monash University",
+      "UNSW Sydney",
+      "University of Queensland",
+      "Queensland University of Technology",
+    ],
+  );
+
+  for (const record of records) {
+    const facts = getProgrammeResearchFacts(record);
+    assert.equal(facts.length, 8);
+    assert.ok(record.tuition.display.includes("AUD"));
+    assert.equal(record.tuition.status, "published");
+    assert.equal(record.tuition.checkedAt, "2026-07-21");
+    assert.equal(record.entryRequirements.status, "published");
+    assert.ok(record.specialisations.length >= 4);
+    assert.ok(getProgrammeSourceCards(record).length >= 1);
+
+    const snapshot = getProgrammeEvidenceSnapshot(
+      record.universityName,
+      "computer-science",
+    );
+    assert.equal(snapshot?.status, "official-programme-evidence");
+    assert.equal(snapshot?.checkedAt, "2026-07-21");
+    assert.match(snapshot?.reviewBy ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  }
+
+  const priorCanadaRecord = getUniversityProgrammeResearch(
+    "University of Toronto",
+    "computer-science",
+  );
+  assert.equal(priorCanadaRecord?.tuition.checkedAt, "2026-07-20");
+});
+
+test("USA CS master's tranche publishes four dated public-university bundles", () => {
+  const records = getCountryComputerScienceProgrammeResearch("USA");
+  assert.deepEqual(
+    records.map((record) => record.universityName),
+    [
+      "Arizona State University",
+      "University of Illinois Chicago",
+      "University of Texas at Arlington",
+      "University of Florida",
+    ],
+  );
+
+  for (const record of records) {
+    const facts = getProgrammeResearchFacts(record);
+    assert.equal(facts.length, 8);
+    assert.equal(record.institutionType, "Public university");
+    assert.ok(record.tuition.display.includes("USD"));
+    assert.equal(record.tuition.status, "published");
+    assert.equal(record.tuition.checkedAt, "2026-07-21");
+    assert.equal(record.entryRequirements.status, "published");
+    assert.ok(record.specialisations.length >= 4);
+    assert.ok(getProgrammeSourceCards(record).length >= 1);
+
+    const snapshot = getProgrammeEvidenceSnapshot(
+      record.universityName,
+      "computer-science",
+    );
+    assert.equal(snapshot?.status, "official-programme-evidence");
+    assert.equal(snapshot?.checkedAt, "2026-07-21");
+    assert.match(snapshot?.reviewBy ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  }
+
+  const priorAustraliaRecord = getUniversityProgrammeResearch(
+    "Monash University",
+    "computer-science",
+  );
+  assert.equal(priorAustraliaRecord?.tuition.checkedAt, "2026-07-21");
+});
+
 test("programme evidence is track-specific and preserves explicit unknowns", () => {
   assert.equal(
     getUniversityProgrammeResearch("Technical University of Munich", "engineering"),

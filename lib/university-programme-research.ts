@@ -29,16 +29,41 @@ export type UniversityProgrammeResearch = {
   universityName: string;
 };
 
+export type ProgrammeResearchReviewItem = {
+  checkedAt: string;
+  country: UniversityProgrammeResearch["country"];
+  fields: string[];
+  programmeName: string;
+  reviewBy: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  status: "due-soon" | "overdue";
+  universityName: string;
+};
+
 const checkedAt = "2026-07-20";
 const policyReviewBy = "2026-08-19";
 const programmeReviewBy = "2026-09-18";
+const australiaCheckedAt = "2026-07-21";
+const australiaPolicyReviewBy = "2026-08-20";
+const australiaProgrammeReviewBy = "2026-09-19";
+const usaCheckedAt = "2026-07-21";
+const usaPolicyReviewBy = "2026-08-20";
+const usaProgrammeReviewBy = "2026-09-19";
+
+type ProgrammeResearchFactMetadata = Partial<
+  Pick<
+    ProgrammeResearchFact,
+    "checkedAt" | "effectiveAt" | "notes" | "reviewBy"
+  >
+>;
 
 function fact(
   display: string,
   sourceTitle: string,
   sourceUrl: string,
   reviewBy = programmeReviewBy,
-  metadata?: Pick<ProgrammeResearchFact, "effectiveAt" | "notes">,
+  metadata?: ProgrammeResearchFactMetadata,
 ): ProgrammeResearchFact {
   return {
     checkedAt,
@@ -55,7 +80,7 @@ function unknown(
   display: string,
   sourceTitle: string,
   sourceUrl: string,
-  metadata?: Pick<ProgrammeResearchFact, "effectiveAt" | "notes">,
+  metadata?: ProgrammeResearchFactMetadata,
 ): ProgrammeResearchFact {
   return {
     checkedAt,
@@ -66,6 +91,58 @@ function unknown(
     status: "unknown",
     ...metadata,
   };
+}
+
+function australiaFact(
+  display: string,
+  sourceTitle: string,
+  sourceUrl: string,
+  reviewBy = australiaProgrammeReviewBy,
+  metadata?: ProgrammeResearchFactMetadata,
+) {
+  return fact(display, sourceTitle, sourceUrl, reviewBy, {
+    checkedAt: australiaCheckedAt,
+    ...metadata,
+  });
+}
+
+function australiaUnknown(
+  display: string,
+  sourceTitle: string,
+  sourceUrl: string,
+  metadata?: ProgrammeResearchFactMetadata,
+) {
+  return unknown(display, sourceTitle, sourceUrl, {
+    checkedAt: australiaCheckedAt,
+    reviewBy: australiaPolicyReviewBy,
+    ...metadata,
+  });
+}
+
+function usaFact(
+  display: string,
+  sourceTitle: string,
+  sourceUrl: string,
+  reviewBy = usaProgrammeReviewBy,
+  metadata?: ProgrammeResearchFactMetadata,
+) {
+  return fact(display, sourceTitle, sourceUrl, reviewBy, {
+    checkedAt: usaCheckedAt,
+    ...metadata,
+  });
+}
+
+function usaUnknown(
+  display: string,
+  sourceTitle: string,
+  sourceUrl: string,
+  metadata?: ProgrammeResearchFactMetadata,
+) {
+  return unknown(display, sourceTitle, sourceUrl, {
+    checkedAt: usaCheckedAt,
+    reviewBy: usaPolicyReviewBy,
+    ...metadata,
+  });
 }
 
 const programmeResearch: UniversityProgrammeResearch[] = [
@@ -795,6 +872,493 @@ const programmeResearch: UniversityProgrammeResearch[] = [
       "Software systems",
     ],
   },
+  {
+    universityName: "Monash University",
+    country: "Australia",
+    programmeName: "Master of Information Technology",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: australiaFact(
+      "1.5 or 2 years full-time depending on prior study, with February, July and November starts; the course is accredited by the Australian Computer Society",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+      australiaProgrammeReviewBy,
+      { effectiveAt: "Current course structure checked for 2026 planning" },
+    ),
+    language: australiaUnknown(
+      "The course page requires applicants to meet Monash's English-language rules but does not publish a programme-specific score. Check the linked qualification and test rules for the intake you will use.",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+    ),
+    tuition: australiaFact(
+      "AUD 55,500 for one standard year of full-time international study in 2026; the amount is an annual fee rather than a guaranteed whole-program total",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+      australiaPolicyReviewBy,
+      {
+        effectiveAt: "2026 fee schedule",
+        notes: "Duration and future-year fee changes affect the eventual programme total.",
+      },
+    ),
+    application: australiaUnknown(
+      "The course lists February, July and November starts but no single final international deadline. Confirm the live closing date and place availability before preparing a submission.",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+    ),
+    applicationFee: australiaUnknown(
+      "The reviewed course page does not state a separate application fee. Confirm the live application route before submitting.",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+    ),
+    depositAndRefund: australiaUnknown(
+      "The reviewed course page does not publish a programme deposit or refund rule. Use only the payment and refund terms in the official offer and fee notices.",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+    ),
+    entryRequirements: australiaFact(
+      "The 2-year route accepts a recognised bachelor's degree in any discipline with at least a 60% average. The 1.5-year route requires a cognate IT degree or major, at least 60%, and prior study in Java and Python, algorithms, computer architecture, operating systems and networks, and databases.",
+      "Master of Information Technology",
+      "https://www.monash.edu/study/courses/find-a-course/information-technology-c6001?international=true",
+      australiaProgrammeReviewBy,
+      { notes: "Qualification equivalence and recognition of prior study remain applicant-specific." },
+    ),
+    scholarships: australiaFact(
+      "For 2027 entry, eligible new international undergraduate and postgraduate coursework applicants with an offer are automatically considered for a one-off Monash Award of AUD 10,000 or AUD 15,000 across the first two semesters; selection is competitive and an award is not guaranteed.",
+      "Monash Awards",
+      "https://www.monash.edu/study/fees-scholarships/monash-awards",
+      australiaPolicyReviewBy,
+      { effectiveAt: "2027 entry" },
+    ),
+    specialisations: [
+      "Advanced IT problem-solving",
+      "Complex software systems",
+      "IT strategy and digital transformation",
+      "Independent or applied research",
+    ],
+  },
+  {
+    universityName: "UNSW Sydney",
+    country: "Australia",
+    programmeName: "Master of Information Technology",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: australiaFact(
+      "2 years full-time and 96 units of credit, with Term 1, Term 2 and Term 3 entry and the option to complete up to two specialisations",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+    ),
+    language: australiaUnknown(
+      "The programme page requires applicants to meet UNSW's English-language standard but does not publish the applicable score table on the course page. Check the linked current test and exemption rules.",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+    ),
+    tuition: australiaFact(
+      "The 2026 indicative international first-year full fee is AUD 63,000 and the indicative full fee to complete the degree is AUD 130,500; these estimates can change and exclude living costs",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology#fees",
+      australiaPolicyReviewBy,
+      {
+        effectiveAt: "2026 fee schedule",
+        notes: "Treat the completion figure as indicative, not a locked tuition quote.",
+      },
+    ),
+    application: australiaUnknown(
+      "At the time checked, new overseas commencement applications for 2026 were closed because programmes were at capacity, while all 2027 intakes were open. The course page does not state a final 2027 deadline, so recheck availability before applying.",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology#apply",
+      { effectiveAt: "2026-27 intake status" },
+    ),
+    applicationFee: australiaUnknown(
+      "The reviewed programme page does not state a current application fee. Confirm any non-refundable charge in the official application route before submitting.",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+    ),
+    depositAndRefund: australiaUnknown(
+      "The reviewed programme page does not publish an acceptance deposit or its refund rules. Follow only the terms in the official offer and UNSW fee notices.",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+    ),
+    entryRequirements: australiaFact(
+      "A cognate three-year bachelor's degree or a non-cognate three-year bachelor's degree with at least a 65% average can qualify. Non-cognate applicants enter through a packaged Graduate Certificate/Master pathway and must pass 18 units of credit before articulating to the master's.",
+      "Master of Information Technology",
+      "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology#entry-requirements",
+      australiaProgrammeReviewBy,
+      { notes: "UNSW assesses qualification relevance and equivalence during admission." },
+    ),
+    scholarships: australiaFact(
+      "For Term 1 2027, the International Scientia Coursework Scholarship offers either full tuition or AUD 20,000 per year for the minimum programme duration. It requires an eligible offer and application by 30 October 2026 AEST and is competitive, not guaranteed.",
+      "International Scholarships for Term 1, 2027",
+      "https://www.scholarships.unsw.edu.au/scholarships/id/1988/7272",
+      australiaPolicyReviewBy,
+      { effectiveAt: "Term 1 2027" },
+    ),
+    specialisations: [
+      "Artificial Intelligence",
+      "Database Systems",
+      "Cyber Security Engineering",
+      "Internetworking",
+    ],
+  },
+  {
+    universityName: "University of Queensland",
+    country: "Australia",
+    programmeName: "Master of Computer Science",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: australiaFact(
+      "1 or 1.5 years full-time depending on prior qualifications, with Semester 1 and Semester 2 starts and a flexible course plan that can include an advanced research project",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522",
+      australiaProgrammeReviewBy,
+      { effectiveAt: "2027 course structure" },
+    ),
+    language: australiaFact(
+      "IELTS Academic 6.5 overall with at least 6.0 in reading, writing, speaking and listening, or a listed UQ equivalent",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522#entry-requirements",
+      australiaPolicyReviewBy,
+    ),
+    tuition: australiaFact(
+      "AUD 60,952 indicative annual international tuition for 16 units in 2026; the total varies with course selection and study load and fees are reviewed each year",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522#fees-scholarships",
+      australiaPolicyReviewBy,
+      { effectiveAt: "2026 fee schedule" },
+    ),
+    application: australiaFact(
+      "International closing dates are 30 November of the previous year for Semester 1 and 31 May of the commencement year for Semester 2; UQ advises applying early for visa processing",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522#how-to-apply",
+      australiaPolicyReviewBy,
+    ),
+    applicationFee: australiaUnknown(
+      "The reviewed programme page does not state an application fee. Confirm the live international application charge before submitting.",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522",
+    ),
+    depositAndRefund: australiaUnknown(
+      "The reviewed programme page does not publish a programme deposit or refund rule. Use only the terms in the official offer and UQ fee notices.",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522",
+    ),
+    entryRequirements: australiaFact(
+      "The 1.5-year route requires a computer-science, software-engineering or equivalent bachelor's background with specified discipline content; the 1-year route requires a relevant honours degree. Both routes require a UQ-equivalent GPA of 5.0 on a 7-point scale.",
+      "Master of Computer Science",
+      "https://study.uq.edu.au/study-options/programs/master-computer-science-5522#entry-requirements",
+      australiaProgrammeReviewBy,
+      {
+        notes: "The detailed discipline-content list and international GPA conversion remain part of applicant assessment.",
+      },
+    ),
+    scholarships: australiaFact(
+      "For 2027 entry, the UQ International Excellence Scholarship provides a 25% tuition reduction each semester for the programme duration. Eligible international coursework applicants are assessed automatically, but the award is competitive and cannot be assumed in the base budget.",
+      "UQ International Excellence Scholarship",
+      "https://scholarships.uq.edu.au/scholarship/uq-international-excellence-scholarship",
+      australiaPolicyReviewBy,
+      { effectiveAt: "2027 entry" },
+    ),
+    specialisations: [
+      "Algorithms and Data Structures",
+      "Artificial Intelligence",
+      "Advanced Topics in Security",
+      "Machine Learning",
+    ],
+  },
+  {
+    universityName: "Queensland University of Technology",
+    country: "Australia",
+    programmeName: "Master of Information Technology",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: australiaFact(
+      "2 years full-time and 192 credit points, or 1.5 years for eligible prior study or experience, with February and July starts and a 48-credit-point major",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international",
+    ),
+    language: australiaFact(
+      "IELTS Academic 6.5 overall with at least 6.0 in listening, reading, writing and speaking; QUT states that accepted tests must be no more than two years old at course commencement",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international#requirements",
+      australiaPolicyReviewBy,
+    ),
+    tuition: australiaFact(
+      "AUD 45,000 per year for full-time international study at 96 credit points in 2026, before student services and amenities charges",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international#fees",
+      australiaPolicyReviewBy,
+      { effectiveAt: "2026 fee schedule" },
+    ),
+    application: australiaUnknown(
+      "The course lists February and July starts but no single final international deadline. Confirm the live closing date and place availability before applying.",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international",
+    ),
+    applicationFee: australiaUnknown(
+      "The reviewed course page does not state a separate application fee. Confirm any current charge in QUT's international application route.",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international",
+    ),
+    depositAndRefund: australiaUnknown(
+      "The reviewed course page does not publish an acceptance deposit or refund rule. Use only the payment terms in the official offer and QUT fee notices.",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international",
+    ),
+    entryRequirements: australiaFact(
+      "The 2-year route requires a recognised bachelor's degree in any discipline with a QUT-equivalent GPA of 4.0 on 7. The 1.5-year route requires either a recognised IT degree with GPA 4.0, or another degree with GPA 4.0 plus three full-time years of post-degree professional IT experience.",
+      "Master of Information Technology",
+      "https://www.qut.edu.au/courses/master-of-information-technology?international#requirements",
+      australiaProgrammeReviewBy,
+      { notes: "QUT automatically assesses applicants for the shorter route when eligible." },
+    ),
+    scholarships: australiaFact(
+      "QUT's International Merit Scholarship can cover 25% of tuition for the full programme for eligible courses and applicants, subject to entry and ongoing academic conditions; eligibility must be confirmed and the reduction is not guaranteed.",
+      "International scholarship opportunities",
+      "https://www.qut.edu.au/study/international/scholarship-opportunities",
+      australiaPolicyReviewBy,
+    ),
+    specialisations: [
+      "Computer Science",
+      "Data Science",
+      "Process Analytics and Automation",
+      "Software Development",
+    ],
+  },
+  {
+    universityName: "Arizona State University",
+    country: "USA",
+    programmeName: "MS Computer Science",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: usaFact(
+      "30 credit hours on the Tempe campus, completed through a thesis, applied project or course-based route; ASU identifies the programme as eligible for the STEM-OPT extension",
+      "Computer Science, MS",
+      "https://degrees.apps.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/v2?init=false&nopassive=true",
+    ),
+    language: usaFact(
+      "IELTS 6.5, Duolingo 105, or TOEFL iBT 80 for tests taken before 21 January 2026; the programme page also publishes ASU's new 1-6 TOEFL scale requirement of 4",
+      "Computer Science, MS",
+      "https://degrees.apps.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/v2?init=false&nopassive=true",
+      usaPolicyReviewBy,
+    ),
+    tuition: usaFact(
+      "USD 29,196 nonresident graduate base tuition for 2026-27 at 9 credits per semester, plus published university fees and any programme-specific or differential tuition; use ASU's estimator for the applicant-specific total",
+      "Graduate student tuition",
+      "https://admission.asu.edu/cost-aid/graduate",
+      usaPolicyReviewBy,
+      { effectiveAt: "2026-27 academic year" },
+    ),
+    application: usaFact(
+      "The live degree page currently lists 1 August 2026 as the next application deadline. Because the displayed intake changes dynamically, re-check the intended term before submitting.",
+      "Computer Science, MS",
+      "https://degrees.apps.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/v2?init=false&nopassive=true",
+      usaPolicyReviewBy,
+    ),
+    applicationFee: usaFact(
+      "USD 120 nonrefundable graduate application fee for international applicants studying in the US on a nonimmigrant visa; ASU lists USD 75 for international online students studying outside the US",
+      "Graduate student admission",
+      "https://admission.asu.edu/apply/graduate/admission",
+      usaPolicyReviewBy,
+    ),
+    depositAndRefund: usaFact(
+      "USD 250 graduate enrollment deposit: USD 150 is credited to the first-semester bill and USD 100 supports services. ASU says partial refunds depend on cancelling through the official process before the applicable deadline.",
+      "Enrollment deposit",
+      "https://admission.asu.edu/deposit",
+      usaPolicyReviewBy,
+    ),
+    entryRequirements: usaFact(
+      "A CS, software-engineering, STEM or related degree; at least 3.25/4.00 across the final 60 bachelor's hours or an applicable master's degree; two semesters of calculus, with discrete mathematics recommended",
+      "Computer Science, MS",
+      "https://degrees.apps.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/v2?init=false&nopassive=true",
+    ),
+    scholarships: usaUnknown(
+      "The reviewed MS Computer Science page does not promise a programme scholarship. Do not apply ASU's undergraduate New American University award to a graduate budget; check the live graduate funding search and offer letter instead.",
+      "Computer Science, MS",
+      "https://degrees.apps.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms/v2?init=false&nopassive=true",
+    ),
+    specialisations: [
+      "Artificial intelligence and machine learning",
+      "Big data and data mining",
+      "Cybersecurity and cryptography",
+      "Systems and networking",
+    ],
+  },
+  {
+    universityName: "University of Illinois Chicago",
+    country: "USA",
+    programmeName: "MS in Computer Science",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: usaFact(
+      "36 semester hours through a thesis, project or coursework-only route; the catalogue requires at least 28 coursework hours with a thesis, 32 with a project or all 36 as coursework",
+      "MS in Computer Science",
+      "https://catalog.uic.edu/gcat/colleges-schools/engineering/cs/ms/",
+    ),
+    language: usaFact(
+      "IELTS Academic 6.5 overall with every section at least 6.0, or TOEFL iBT 80 with published section minimums for tests before 21 January 2026; UIC also lists requirements for the new TOEFL scale and PTE Academic",
+      "MS admissions",
+      "https://cs.uic.edu/graduate/admissions/ms/",
+      usaPolicyReviewBy,
+    ),
+    tuition: usaFact(
+      "USD 38,478 estimated tuition and fees for the 2026-27 academic year, based on 12 credits per semester for international MS Computer Science students; actual charges depend on registration and UIC rates",
+      "Estimated expenses",
+      "https://ois.uic.edu/immigration/estimated-expenses/",
+      usaPolicyReviewBy,
+      { effectiveAt: "2026-27 academic year" },
+    ),
+    application: usaFact(
+      "Fall international applications: 15 January recommended and 1 April final. Spring international deadline: 15 July. Reviews are rolling until places are filled.",
+      "MS admissions",
+      "https://cs.uic.edu/graduate/admissions/ms/",
+      usaPolicyReviewBy,
+    ),
+    applicationFee: usaFact(
+      "USD 80 nonrefundable graduate application fee for Fall 2026 onward, plus a USD 100 international credential-evaluation fee. Event-based waivers may remove only the application fee when their published conditions are met.",
+      "International graduate requirements",
+      "https://admissions.uic.edu/graduate-professional/requirements-deadlines/international-requirements",
+      usaPolicyReviewBy,
+    ),
+    depositAndRefund: usaFact(
+      "USD 300 nonrefundable intent-to-enroll deposit for master's students; it is credited to the student account after enrollment and forfeited if the student does not enroll",
+      "Admitted graduate students",
+      "https://cs.uic.edu/graduate/admitted-students/",
+      usaPolicyReviewBy,
+    ),
+    entryRequirements: usaFact(
+      "A bachelor's in computer science, computer engineering or a closely related field; at least 3.0/4.0 overall or 3.5 across the final 60 semester hours. International MS applicants normally need GRE 300 combined with verbal 140 unless they are UIC graduates.",
+      "MS admissions",
+      "https://cs.uic.edu/graduate/admissions/ms/",
+    ),
+    scholarships: usaFact(
+      "All CS graduate applicants are considered for competitive fellowships, assistantships, and tuition or fee waivers without a separate application. Only selected applicants are contacted, so no award should be included in the base budget.",
+      "Graduate admissions FAQ",
+      "https://cs.uic.edu/graduate/admissions/faq/",
+      usaPolicyReviewBy,
+    ),
+    specialisations: [
+      "Artificial intelligence",
+      "Computer systems",
+      "Data science",
+      "Software engineering",
+    ],
+  },
+  {
+    universityName: "University of Texas at Arlington",
+    country: "USA",
+    programmeName: "MS in Computer Science",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: usaFact(
+      "A 30-credit thesis route, a selective 30-credit non-thesis route for applicants with a strong CS background, or a 36-credit non-thesis route that can accommodate other STEM backgrounds",
+      "Computer Science MS",
+      "https://www.uta.edu/academics/programs/computer-science-ms",
+    ),
+    language: usaFact(
+      "IELTS 6.5, Duolingo 100, or TOEFL iBT 79 with published section minimums for the former scale; UTA also publishes a requirement of 4 with section minimums on the new TOEFL scale",
+      "International graduate application",
+      "https://www.uta.edu/admissions/apply/international-graduate",
+      usaPolicyReviewBy,
+    ),
+    tuition: usaFact(
+      "USD 23,486 planning estimate for 2026-27 nonresident graduate tuition and fees across fall and spring; UTA warns that actual charges vary and directs students to its tuition estimator",
+      "Average cost",
+      "https://www.uta.edu/administration/fao/average-cost",
+      usaPolicyReviewBy,
+      { effectiveAt: "2026-27 academic year" },
+    ),
+    application: usaFact(
+      "University priority dates for international master's applicants are 15 March for fall, 15 August for spring and 15 February for summer; a programme may impose an earlier deadline",
+      "International graduate application",
+      "https://www.uta.edu/admissions/apply/international-graduate",
+      usaPolicyReviewBy,
+    ),
+    applicationFee: usaUnknown(
+      "UTA states that the graduate application fee is nonrefundable but the reviewed programme page does not publish one stable base amount. International coursework also requires a nonrefundable USD 90 evaluation charge; confirm the portal total before paying.",
+      "Graduate admission regulations",
+      "https://catalog.uta.edu/academicregulations/admissions/graduate/",
+    ),
+    depositAndRefund: usaUnknown(
+      "The reviewed programme and international application pages do not publish a programme enrollment deposit or refund rule. Follow only the official admission offer and student-account notices.",
+      "International graduate application",
+      "https://www.uta.edu/admissions/apply/international-graduate",
+    ),
+    entryRequirements: usaFact(
+      "Admission is competitive and considers GPA, computer-science preparation, English, GRE, institution and work experience. The selective 30-credit non-thesis route states a CS or computer-related degree, no deficiencies and GRE 305 or higher.",
+      "Computer Science MS",
+      "https://www.uta.edu/academics/programs/computer-science-ms",
+    ),
+    scholarships: usaUnknown(
+      "No guaranteed MS Computer Science scholarship amount is published on the reviewed programme page. Assistantships and fellowships are competitive; confirm any funding only from a written award.",
+      "Computer Science MS",
+      "https://www.uta.edu/academics/programs/computer-science-ms",
+    ),
+    specialisations: [
+      "Data analytics",
+      "Intelligent systems",
+      "Information and cybersecurity",
+      "Software engineering",
+    ],
+  },
+  {
+    universityName: "University of Florida",
+    country: "USA",
+    programmeName: "MS in Computer Science",
+    track: "computer-science",
+    institutionType: "Public university",
+    programmeStructure: usaFact(
+      "30 credits through a thesis or non-thesis route; the thesis route includes 6 research credits and the programme permits up to 9 approved transfer credits",
+      "Master's program",
+      "https://www.cise.ufl.edu/academics/graduate/masters-program/",
+    ),
+    language: usaFact(
+      "CISE requires TOEFL iBT 90 with at least 19 in each section for applicants who must demonstrate English proficiency; consult UF's current policy for exemptions and other accepted tests",
+      "CISE graduate program FAQ",
+      "https://www.cise.ufl.edu/resources-help/resources-for-students/cise-graduate-program-faq/",
+      usaPolicyReviewBy,
+    ),
+    tuition: usaFact(
+      "USD 34,780 estimated 2026-27 out-of-state graduate tuition and fees. This is a cost-of-attendance planning figure, not a fixed MS Computer Science programme price.",
+      "Graduate cost of attendance",
+      "https://www.sfa.ufl.edu/cost/graduate-costs/",
+      usaPolicyReviewBy,
+      { effectiveAt: "2026-27 academic year" },
+    ),
+    application: usaFact(
+      "Fall MS deadlines: 5 January priority, 1 February international and 31 May domestic. Spring MS deadlines: 1 August international and 30 September domestic.",
+      "CISE graduate admissions",
+      "https://www.cise.ufl.edu/admissions/graduate/",
+      usaPolicyReviewBy,
+    ),
+    applicationFee: usaFact(
+      "USD 30 nonrefundable graduate application fee; the current CISE FAQ states that its graduate programmes do not offer application-fee waivers",
+      "Graduate admission",
+      "https://gradcatalog.ufl.edu/graduate/admission/",
+      usaPolicyReviewBy,
+    ),
+    depositAndRefund: usaFact(
+      "CISE states that its graduate students are not required to pay a tuition deposit",
+      "CISE graduate program FAQ",
+      "https://www.cise.ufl.edu/resources-help/resources-for-students/cise-graduate-program-faq/",
+      usaPolicyReviewBy,
+    ),
+    entryRequirements: usaFact(
+      "A minimum 3.0 GPA is enforced; the application includes a statement of purpose and three recommendations. GRE submission is optional for the current CISE graduate cycle.",
+      "CISE graduate admissions",
+      "https://www.cise.ufl.edu/admissions/graduate/",
+    ),
+    scholarships: usaFact(
+      "Qualified new out-of-state or international MS Computer Science and Computer Engineering students may receive the Academic Achievement Award of USD 1,500 per semester for three semesters. It is not guaranteed and requires 9 credits per semester.",
+      "CISE graduate program FAQ",
+      "https://www.cise.ufl.edu/resources-help/resources-for-students/cise-graduate-program-faq/",
+      usaPolicyReviewBy,
+    ),
+    specialisations: [
+      "Artificial intelligence",
+      "Computer and network security",
+      "Database systems",
+      "Distributed systems",
+    ],
+  },
 ];
 
 export function getUniversityProgrammeResearch(
@@ -868,4 +1432,50 @@ export function getProgrammeSourceCards(
       note: `Checked ${item.checkedAt}; review by ${item.reviewBy}.`,
       lastVerifiedAt: item.checkedAt,
     }));
+}
+
+export function getProgrammeResearchReviewQueue(
+  now = new Date(),
+  dueSoonDays = 30,
+): ProgrammeResearchReviewItem[] {
+  const queue = new Map<string, ProgrammeResearchReviewItem>();
+  const millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+  for (const research of programmeResearch) {
+    for (const [field, fact] of getProgrammeResearchFacts(research)) {
+      const dueAt = new Date(`${fact.reviewBy}T23:59:59Z`);
+      const daysUntilReview = Math.ceil(
+        (dueAt.getTime() - now.getTime()) / millisecondsPerDay,
+      );
+
+      if (daysUntilReview > dueSoonDays) continue;
+
+      const status = dueAt.getTime() < now.getTime() ? "overdue" : "due-soon";
+      const key = `${research.universityName}:${fact.sourceUrl}:${fact.reviewBy}`;
+      const existing = queue.get(key);
+
+      if (existing) {
+        existing.fields.push(field);
+        continue;
+      }
+
+      queue.set(key, {
+        checkedAt: fact.checkedAt,
+        country: research.country,
+        fields: [field],
+        programmeName: research.programmeName,
+        reviewBy: fact.reviewBy,
+        sourceTitle: fact.sourceTitle,
+        sourceUrl: fact.sourceUrl,
+        status,
+        universityName: research.universityName,
+      });
+    }
+  }
+
+  return [...queue.values()].sort((left, right) => {
+    if (left.status !== right.status) return left.status === "overdue" ? -1 : 1;
+    return left.reviewBy.localeCompare(right.reviewBy) ||
+      left.universityName.localeCompare(right.universityName);
+  });
 }

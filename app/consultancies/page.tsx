@@ -2,14 +2,16 @@ import { notFound } from "next/navigation";
 import { ConsultancyBrowser } from "@/components/consultancy-browser";
 import { MotionReveal } from "@/components/motion-reveal";
 import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
-import { consultancyProfiles } from "@/lib/site-data";
+import { getPublicConsultancyProfiles } from "@/lib/site-data";
 
 export const metadata = {
   title: "Consultancies",
 };
 
 export default function ConsultanciesPage() {
-  if (!isConsultancyDirectoryEnabled()) {
+  const consultancies = getPublicConsultancyProfiles();
+
+  if (!isConsultancyDirectoryEnabled() || !consultancies.length) {
     notFound();
   }
 
@@ -29,7 +31,7 @@ export default function ConsultanciesPage() {
         </div>
 
         <div data-motion-item>
-          <ConsultancyBrowser consultancies={consultancyProfiles} />
+          <ConsultancyBrowser consultancies={consultancies} />
         </div>
       </section>
     </MotionReveal>

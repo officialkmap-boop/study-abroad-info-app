@@ -16,7 +16,7 @@ type AdvisorPayload = {
   answer?: string;
   citations?: Array<{ label: string; url: string }>;
   confidence?: string;
-  lastVerified?: string;
+  sourceCheckedAt?: string;
   mode?: string;
   notice?: string;
   remainingQuestions?: number;
@@ -27,7 +27,7 @@ type AdvisorPayload = {
 export function AdvisorPanel() {
   const answerRef = useRef<HTMLDivElement | null>(null);
   const [question, setQuestion] = useState(
-    "I want a realistic shortlist for my subject, not a generic top-university list. My budget is limited, and my family cares about the total cost in BDT.",
+    "Compare Germany and Canada for a master's in my subject. I need to check the total first-year cost in BDT, realistic scholarship routes, and current visa and work evidence.",
   );
   const [cgpa, setCgpa] = useState("3.35/4.00");
   const [budget, setBudget] = useState("BDT 25 lakh or below");
@@ -101,13 +101,13 @@ export function AdvisorPanel() {
           Ask with your real decision context
         </h2>
         <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-          Use this for shortlist help, country comparison, or the next move your
-          family should check. The response stays tied to the same destination,
-          scholarship, and source cards shown across the rest of the app.
+          Name one or two destinations for source-linked research help. For an
+          open-ended country choice, begin with Reality Check rather than asking
+          this preview to rank countries from profile labels.
         </p>
         <p className="mt-4 rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--muted)]">
-          Advisor responses are still in preview. They are useful for narrowing
-          the next step, but request history and usage limits are not account-backed yet.
+          This is a source-linked preview for narrowing the next step. Do not
+          enter passport, financial-account, or other sensitive personal details.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -119,6 +119,7 @@ export function AdvisorPanel() {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               rows={6}
+              maxLength={1200}
               className="soft-field min-h-[10rem]"
             />
           </label>
@@ -131,6 +132,7 @@ export function AdvisorPanel() {
               <input
                 value={cgpa}
                 onChange={(event) => setCgpa(event.target.value)}
+                maxLength={120}
                 className="soft-field"
               />
             </label>
@@ -141,6 +143,7 @@ export function AdvisorPanel() {
               <input
                 value={budget}
                 onChange={(event) => setBudget(event.target.value)}
+                maxLength={120}
                 className="soft-field"
               />
             </label>
@@ -151,6 +154,7 @@ export function AdvisorPanel() {
               <input
                 value={focus}
                 onChange={(event) => setFocus(event.target.value)}
+                maxLength={120}
                 className="soft-field"
               />
             </label>
@@ -236,8 +240,8 @@ export function AdvisorPanel() {
                 {answer.confidence ? (
                   <span className="chip">Confidence: {answer.confidence}</span>
                 ) : null}
-                {answer.lastVerified ? (
-                  <span className="chip">Last verified: {answer.lastVerified}</span>
+                {answer.sourceCheckedAt ? (
+                  <span className="chip">Official source check: {answer.sourceCheckedAt}</span>
                 ) : null}
                 {answer.mode ? (
                   <span className="chip">Mode: {answer.mode}</span>

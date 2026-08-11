@@ -7,6 +7,18 @@ import {
 } from "@/lib/supabase-config";
 
 export async function proxy(request: NextRequest) {
+  // Better Auth owns its session cookie and validates it at the protected
+  // server boundary. The proxy only keeps the legacy Supabase refresh path
+  // alive for an intentional compatibility deployment.
+  if (
+    process.env.DATABASE_URL &&
+    process.env.BETTER_AUTH_SECRET &&
+    process.env.GOOGLE_CLIENT_ID &&
+    process.env.GOOGLE_CLIENT_SECRET
+  ) {
+    return NextResponse.next();
+  }
+
   if (!hasSupabaseBrowserEnv()) {
     return NextResponse.next();
   }

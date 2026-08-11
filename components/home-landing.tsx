@@ -1,371 +1,158 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { StudyPathFinder } from "@/components/study-path-finder";
-import { getTopTracks } from "@/lib/decision-data";
-import type {
-  CommunityPost,
-  DestinationProfile,
-  ScholarshipListing,
-} from "@/lib/site-data";
+import Link from "next/link";
+import { type Locale } from "@/lib/locale";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type HomeLandingProps = {
-  destinations: DestinationProfile[];
-  scholarships: ScholarshipListing[];
-  communityPosts: CommunityPost[];
+  locale: Locale;
 };
 
-export function HomeLanding({
-  destinations,
-  scholarships,
-  communityPosts,
-}: HomeLandingProps) {
+export function HomeLanding({ locale }: HomeLandingProps) {
   const containerRef = useRef<HTMLElement | null>(null);
-  const universityCount = destinations.reduce(
-    (total, destination) => total + destination.universities.length,
-    0,
-  );
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const intro = gsap.timeline({
-          defaults: { duration: 0.85, ease: "power3.out" },
+        gsap.from("[data-home-intro]", {
+          y: 28,
+          autoAlpha: 0,
+          duration: 0.82,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "opacity,visibility,transform",
         });
 
-        gsap.to("[data-ambient-orb='left']", {
-          x: 18,
-          y: 14,
-          duration: 8.2,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-        });
-
-        gsap.to("[data-ambient-orb='right']", {
-          x: -16,
-          y: -12,
-          duration: 9.4,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-        });
-
-        intro
-          .from("[data-hero-badge]", { y: 24, autoAlpha: 0 })
-          .from(
-            "[data-hero-word]",
-            { yPercent: 110, autoAlpha: 0, stagger: 0.06 },
-            "-=0.4",
-          )
-          .from("[data-hero-copy]", { y: 22, autoAlpha: 0 }, "-=0.45")
-          .from(
-            "[data-hero-stat]",
-            { y: 28, autoAlpha: 0, stagger: 0.08 },
-            "-=0.45",
-          );
-
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-          gsap.from(element, {
-            y: 44,
+        gsap.utils.toArray<HTMLElement>("[data-home-step]").forEach((step) => {
+          gsap.from(step, {
+            y: 38,
             autoAlpha: 0,
-            duration: 0.8,
-            ease: "power2.out",
+            duration: 0.75,
+            ease: "power3.out",
+            clearProps: "opacity,visibility,transform",
             scrollTrigger: {
-              trigger: element,
-              start: "top 84%",
+              trigger: step,
+              start: "clamp(top 88%)",
               once: true,
             },
           });
         });
+
       });
+
+      return () => {
+        mm.revert();
+      };
     },
     { scope: containerRef },
   );
 
   return (
-    <section ref={containerRef} className="relative overflow-hidden">
-      <div
-        data-ambient-orb="left"
-        className="signal-orb left-[-6rem] top-[6rem] bg-[rgba(183,101,40,0.18)]"
-      />
-      <div
-        data-ambient-orb="right"
-        className="signal-orb right-[-4rem] top-[14rem] bg-[rgba(197,139,79,0.14)]"
-      />
+    <section ref={containerRef} className="premium-home relative overflow-hidden">
       <div className="grid-fade" />
-
-      <div className="page-shell py-8 md:py-20">
-        <section className="signal-panel relative overflow-hidden rounded-[2rem] px-4 py-6 sm:px-5 sm:py-7 md:rounded-[2.75rem] md:px-12 md:py-14">
-          <div className="grid gap-7 md:gap-10 xl:grid-cols-[0.84fr_1.16fr] xl:items-start xl:gap-12">
-            <div className="reading-measure-wide">
-              <div data-hero-badge className="section-label">
-                Built for Bangladeshi students and the families funding the decision
-              </div>
-              <h1 className="display-copy mt-5 max-w-[12ch] text-balance text-[clamp(2.45rem,9.5vw,5rem)] font-semibold leading-[0.98] sm:mt-7">
-                <span className="sr-only">
-                  Start with your subject, your budget, and what happens after graduation.
-                </span>
-                <span aria-hidden="true">
-                <span data-hero-word className="inline-block">
-                  Start
-                </span>{" "}
-                <span data-hero-word className="inline-block">
-                  with
-                </span>
-                <br />
-                <span data-hero-word className="inline-block">
-                  your subject,
-                </span>{" "}
-                <span data-hero-word className="inline-block">
-                  your budget,
-                </span>{" "}
-                <span data-hero-word className="inline-block text-[var(--brand)]">
-                  and what happens after graduation.
-                </span>
-                </span>
+      <div className="page-shell py-7 md:py-14">
+        <section className="premium-hero signal-panel overflow-hidden rounded-[2rem] px-5 py-7 sm:px-7 md:rounded-[2.8rem] md:px-10 md:py-12">
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,0.96fr)_minmax(20rem,0.74fr)] xl:items-center">
+            <div className="reading-measure" data-home-intro>
+              <span className="section-label">
+                {locale === "bn"
+                  ? "বাংলাদেশি শিক্ষার্থী ও পরিবারের জন্য"
+                  : "For Bangladeshi students and families"}
+              </span>
+              <h1 className="display-copy mt-5 max-w-[17ch] text-[clamp(2.45rem,6vw,4.6rem)] font-semibold leading-[0.98] text-[var(--foreground)]">
+                {locale === "bn"
+                  ? "আবেদন করার আগে আপনার পথটি বাস্তব কি না দেখুন।"
+                  : "Build a source-backed cost plan and understand the risk before you apply anywhere."}
               </h1>
-              <p data-hero-copy className="hero-subcopy mt-4 sm:mt-6">
-                StudyJatra helps you choose a study path without guessing from
-                rankings alone. Pick a subject lane, compare countries honestly,
-                inspect the universities that actually fit, and pressure-test the
-                full money story before you invest more time or hope.
+              <p className="hero-subcopy mt-5 max-w-[58ch] text-[var(--ink-soft)]">
+                {locale === "bn"
+                  ? "StudyJatra আপনার বিষয়, পরিবারের বাজেট, স্কলারশিপের প্রয়োজন ও প্রস্তুতির ভিত্তিতে কোন পথে আগে সময় দেওয়া যুক্তিযুক্ত তা দেখায়।"
+                  : "StudyJatra turns your subject, family budget, scholarship dependency and readiness into a source-backed decision plan."}
               </p>
+              <p className="mt-4 hidden max-w-[56ch] text-sm leading-7 text-[var(--foreground)]/70 sm:block">
+                {locale === "bn"
+                  ? "ভর্তি, ভিসা বা স্কলারশিপের কোনো নিশ্চয়তা নয়। আগে বাস্তবতা বুঝুন, তারপর আবেদন বা এজেন্টের কাছে যান।"
+                  : "No admission, visa or scholarship promises. Understand the reality first, then decide whether to apply or seek human support."}
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Link href="/reality-check" className="cta-primary w-full sm:w-auto">
+                  {locale === "bn" ? "আমার রিয়েলিটি চেক শুরু করুন" : "Start my Reality Check"}
+                </Link>
+                <Link href="/sources-and-method" className="cta-secondary w-full sm:w-auto">
+                  {locale === "bn" ? "সোর্স ও পদ্ধতি দেখুন" : "See our sources"}
+                </Link>
+              </div>
+            </div>
 
-              <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
+            <div data-home-intro data-home-visual className="premium-evidence-panel reading-panel rounded-[1.8rem] p-5 sm:p-6">
+              <div className="rounded-[1.35rem] border border-[rgba(41,102,79,0.22)] bg-[rgba(41,102,79,0.08)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#29664f]">Example result</span>
+                  <span className="rounded-full border border-[rgba(41,102,79,0.2)] px-3 py-1 text-xs font-semibold text-[#29664f]">Proceed with evidence</span>
+                </div>
+                <p className="display-copy mt-3 text-2xl font-semibold leading-tight">Germany deserves your next hour.</p>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">One clear route, the evidence still missing, and the next action your family can discuss.</p>
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">
+                {locale === "bn" ? "আপনি যা পাবেন" : "What you get"}
+              </p>
+              <div className="mt-5 space-y-4">
                 {[
-                  [`${destinations.length}`, "country scorecards live"],
-                  [`${universityCount}`, "universities in the decision set"],
-                  [`${scholarships.length}`, "scholarship routes seeded"],
-                  [`${communityPosts.length}`, "student evidence threads to pressure-test decisions"],
-                ].map(([value, label]) => (
-                  <article
-                    key={label}
-                    data-hero-stat
-                    className="signal-metric rounded-[1.35rem] p-4 sm:rounded-[1.75rem] sm:p-5"
-                  >
-                    <p className="kicker-stat">Live signal</p>
-                    <p className="display-copy mt-2 text-[2rem] font-semibold sm:mt-3 sm:text-4xl">{value}</p>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3 sm:leading-7">
-                      {label}
-                    </p>
-                  </article>
+                  locale === "bn"
+                    ? ["BDT-তে পুরো টাকা", "টিউশন নয়, প্রথম বছরের মোট খরচের রেঞ্জ দেখুন।"]
+                    : ["A verified-input BDT plan", "Build a first-year plan from current fees and city costs, not tuition alone."],
+                  locale === "bn"
+                    ? ["স্কলারশিপের বাস্তবতা", "যেখানে ফান্ডিং ছাড়া পরিকল্পনা ভেঙে যেতে পারে, তা পরিষ্কার দেখুন।"]
+                    : ["Scholarship reality", "See when funding is essential rather than a nice headline."],
+                  locale === "bn"
+                    ? ["পরিবারের জন্য ব্যাখ্যা", "দেশ, খরচ ও ঝুঁকি নিয়ে বাসায় কথা বলার সহজ ভাষা।"]
+                    : ["A family-ready explanation", "Plain language for discussing country, cost and risk at home."],
+                  locale === "bn"
+                    ? ["অফিশিয়াল সোর্স", "প্রতিটি পথ থেকে প্রাসঙ্গিক অফিসিয়াল তথ্যের লিংক।"]
+                    : ["Official-source links", "Relevant official sources attached to each route."],
+                ].map(([title, body]) => (
+                  <div key={title} className="premium-feature-card rounded-[1.25rem] border border-[var(--line)] bg-white/70 p-4">
+                    <p className="font-semibold">{title}</p>
+                    <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{body}</p>
+                  </div>
                 ))}
               </div>
-            </div>
-
-            <div data-hero-stat className="min-w-0">
-              <StudyPathFinder destinations={destinations} />
+              <div className="mt-5 rounded-[1.25rem] border border-[rgba(176,77,52,0.14)] bg-[rgba(176,77,52,0.055)] p-4 text-sm leading-6 text-[var(--foreground)]">
+                {locale === "bn"
+                  ? "আমরা এখনো কোনো কনসালটেন্সি তালিকা বা পেইড রাউটিং দেখাচ্ছি না। সিদ্ধান্তটি আগে আপনার হওয়া উচিত।"
+                  : "We do not show a consultancy directory or paid routing here. The decision should belong to you before it belongs to a seller."}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="mt-10 grid gap-4 md:mt-14 md:gap-6 md:grid-cols-3">
+        <section className="mt-7 grid gap-4 md:grid-cols-3">
           {[
-            {
-              title: "Start from your real path",
-              text: "Students do not think in generic country names. They think in terms like BBA, MBA, CSE, EEE, Public Health, budget pressure, and whether the degree changes life after graduation.",
-            },
-            {
-              title: "Keep cost in BDT first",
-              text: "Family budget pressure should stay visible from the first click. It is better to kill a weak option early than waste months on a path that never fit the money story.",
-            },
-            {
-              title: "Use sources without drowning in them",
-              text: "Official rules, curated student evidence, and clear ranking or cost signals should sit in separate lanes. That keeps the product useful instead of noisy.",
-            },
-          ].map((item) => (
-            <article
-              key={item.title}
-              data-reveal
-              className="leaderboard-row rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-7"
-            >
-              <h2 className="display-copy text-[1.45rem] font-semibold leading-[1.15] md:text-[1.65rem]">
-                {item.title}
-              </h2>
-              <p className="mt-3 leading-7 text-[var(--muted)] md:mt-4 md:leading-8">{item.text}</p>
+            [
+              locale === "bn" ? "১. প্রোফাইল" : "1. Profile",
+              locale === "bn" ? "বিষয়, ডিগ্রি স্তর, বাজেট ও প্রস্তুতি দিন।" : "Tell us your subject, level, budget and readiness.",
+            ],
+            [
+              locale === "bn" ? "২. বাস্তবতা" : "2. Reality",
+              locale === "bn" ? "কোন পথ বাস্তব, সতর্ক বা আর্থিকভাবে ঝুঁকিপূর্ণ দেখুন।" : "See which routes are realistic, careful or financially risky.",
+            ],
+            [
+              locale === "bn" ? "৩. সিদ্ধান্ত" : "3. Decide",
+              locale === "bn" ? "সোর্স দেখে পরিবারকে নিয়ে পরের পদক্ষেপ ঠিক করুন।" : "Use the sources and decide the next step with your family.",
+            ],
+          ].map(([title, body]) => (
+            <article key={title} data-home-step className="premium-step-card reading-panel rounded-[1.55rem] p-5">
+              <p className="text-sm font-semibold text-[var(--brand)]">{title}</p>
+              <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{body}</p>
             </article>
           ))}
-        </section>
-
-        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6 lg:grid-cols-[0.6fr_0.4fr]">
-          <article className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8" data-reveal>
-            <span className="section-label">How to use it</span>
-            <h2 className="display-copy mt-5 max-w-3xl text-4xl font-semibold leading-[1.08]">
-              One clear path, not a dozen disconnected tabs
-            </h2>
-            <div className="mt-5 space-y-3 md:mt-7 md:space-y-4">
-              {[
-                "Pick your study level, subject lane, and budget before you read anything long.",
-                "Get a shortlist of countries with a reason for each one, not a wall of random options.",
-                "Open only the countries that still make sense after cost, scholarship, work, and outcome checks.",
-                "Compare prestige, balanced, and value university picks before you spend more time or money.",
-              ].map((item) => (
-                <div key={item} className="editorial-note">
-                  {item}
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8" data-reveal>
-            <span className="section-label">What this should save you from</span>
-            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
-              You should not need to restart the search after every click
-            </h2>
-            <p className="mt-5 reading-measure leading-8 text-[var(--muted)]">
-              The point is not endless browsing. The point is a smaller, stronger
-              set of decisions: which country fits, which universities deserve the
-              attention, and where the family should be careful before committing.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
-              <Link href="/shortlist" className="cta-primary cta-sm w-full sm:w-auto">
-                Build my shortlist
-              </Link>
-              <Link href="/sources-and-method" className="cta-secondary cta-sm w-full sm:w-auto">
-                See sources and method
-              </Link>
-            </div>
-          </article>
-        </section>
-
-        <section className="mt-12 md:mt-20">
-          <div className="mb-5 flex flex-col items-start gap-4 md:mb-6 md:flex-row md:flex-wrap md:items-end md:justify-between">
-            <div>
-              <span className="section-label">Country scorecards</span>
-              <h2 className="display-copy mt-5 max-w-3xl text-4xl font-semibold leading-[1.08]">
-                Country pages that answer the questions families actually ask
-              </h2>
-            </div>
-            <Link href="/destinations" className="cta-secondary cta-sm w-full sm:w-auto">
-              See the full destination shortlist
-            </Link>
-          </div>
-          <div className="grid gap-4 md:gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {destinations.slice(0, 6).map((destination) => (
-              <Link
-                key={destination.slug}
-                href={{
-                  pathname: `/destinations/${destination.slug}`,
-                  query: { track: getTopTracks(destination.slug)[0]?.slug },
-                }}
-                data-reveal
-                className="leaderboard-row panel-link rounded-[1.5rem] p-5 md:rounded-[2rem] md:p-6"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="chip">{destination.region}</span>
-                  <span className="text-sm font-semibold text-[var(--muted)]">
-                    Verified {destination.lastVerifiedAt}
-                  </span>
-                </div>
-                <h3 className="display-copy mt-5 text-3xl font-semibold leading-[1.12]">
-                  {destination.name}
-                </h3>
-                <p className="mt-4 text-base leading-8 text-[var(--muted)]">
-                  {destination.overview}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {getTopTracks(destination.slug).map((track) => (
-                    <span key={track.slug} className="chip">
-                      {track.shortLabel}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
-                  Subject fit, budget pressure, legal work reality, and what the
-                  student can reasonably do after graduation sit on one page.
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6 lg:grid-cols-[0.58fr_0.42fr]">
-          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
-            <span className="section-label">Scholarships</span>
-            <h2 className="display-copy mt-5 max-w-2xl text-3xl font-semibold leading-[1.12]">
-              Scholarships matter when they change the decision, not when they only look good on a brochure.
-            </h2>
-            <p className="mt-5 reading-measure text-sm leading-8 text-[var(--muted)]">
-              We surface the routes that are actually worth checking first, so
-              students do not waste time on every shiny scholarship headline.
-            </p>
-            <div className="mt-6 grid gap-4">
-              {scholarships.slice(0, 5).map((scholarship) => (
-                <div
-                  key={scholarship.slug}
-                  className="leaderboard-row rounded-[1.4rem] px-4 py-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold">{scholarship.name}</p>
-                    <span className="chip">{scholarship.destinationName}</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    {scholarship.fitSignal}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
-            <span className="section-label">Student evidence</span>
-            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
-              What students say once the brochure story ends
-            </h2>
-            <p className="mt-5 reading-measure text-sm leading-8 text-[var(--muted)]">
-              These are the field notes that help with housing, budgeting, and
-              expectation-setting, not random panic threads.
-            </p>
-            <div className="mt-6 space-y-4">
-              {communityPosts.slice(0, 3).map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/community/${post.slug}`}
-                  className="leaderboard-row block rounded-[1.4rem] px-4 py-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold">{post.title}</p>
-                    <span className="chip">{post.type}</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    {post.excerpt}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </article>
-        </section>
-
-        <section className="mt-12 grid gap-4 md:mt-20 md:gap-6">
-          <article data-reveal className="leaderboard-row rounded-[1.6rem] p-5 md:rounded-[2rem] md:p-8">
-            <span className="section-label">Advisor</span>
-            <h2 className="display-copy mt-5 max-w-xl text-3xl font-semibold leading-[1.12]">
-              Ask a calmer question once you already have a shortlist
-            </h2>
-            <p className="mt-5 reading-measure leading-8 text-[var(--muted)]">
-              Use the advisor when you want help reducing the noise. It should
-              help you compare options, spot the weak path early, and decide
-              what to check next. It is support for the research workflow, not a
-              replacement for source reading.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
-              <span className="chip">Which countries fit my subject and budget?</span>
-              <span className="chip">Compare Germany vs Sweden for engineering</span>
-              <span className="chip">What should my family check next?</span>
-            </div>
-            <Link href="/advisor" className="cta-primary mt-7 w-full sm:mt-9 sm:w-auto">
-              Open advisor
-            </Link>
-          </article>
         </section>
       </div>
     </section>

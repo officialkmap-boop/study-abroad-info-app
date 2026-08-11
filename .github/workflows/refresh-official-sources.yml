@@ -1,0 +1,64 @@
+name: Refresh official study-abroad sources
+
+on:
+  schedule:
+    # Twice weekly keeps critical visa/work evidence inside its seven-day window
+    # even when an individual scheduled run is delayed or fails.
+    - cron: "17 4 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: official-source-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the current source registry
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh official source snapshots
+        run: npm run scrape:official-sources
+
+      - name: Verify the fact-ledger rules
+        run: npm test
+
+      - name: Lint the refreshed application
+        run: npm run lint
+
+      - name: Build the production application
+        run: npm run build
+
+      - name: Smoke every sitemap route in production mode
+        run: npm run smoke:production-routes
+
+      - name: Open a review pull request when source evidence changes
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/official-source-refresh
+          commit-message: "chore(data): refresh official source snapshots"
+          title: "Review refreshed official study-abroad sources"
+          body: |
+            Automated source check completed.
+
+            Review every `initial`, `changed`, or `check-failed` entry in the Source Review dashboard before merging. A source refresh is evidence, not automatic publication of a new fact.
+
+            After independently checking an `initial` or `changed` official page, run `npm run approve:official-source -- --id <source-id> --confirm-official-review` in this pull request. The helper can only record a successful current hash; it refuses failed checks. Re-run the refresh before merging so the page must still match the approved hash.
+          labels: data-review, automated
+          add-paths: data/external-source-snapshots.scraped.json

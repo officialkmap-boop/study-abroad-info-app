@@ -1,29 +1,23 @@
 import {
   buildUniversityDecisionCards,
-  getCountryTrackInsight,
-  getDestinationOutcomeSnapshot,
   getFamilySummary,
   normalizeTrack,
   type StudyTrackSlug,
 } from "@/lib/decision-data";
 import {
   destinationProfiles,
-  getDestinationBySlug,
+  getLaunchDestinationBySlug,
+  getLaunchDestinationProfiles,
   getScholarshipsForDestination,
   type DestinationProfile,
   type EvidenceQuote,
   type SourceRecord,
 } from "@/lib/site-data";
-import { getOfficialSourceCardsForDestination } from "@/lib/external-source-snapshots";
 import {
-  getCommunitySourceCards,
-  getResolvedCityRealitySnapshot,
-  getResolvedUniversityRankingSnapshot,
-} from "@/lib/university-enrichment";
-import { getUniversityCommunityInsight } from "@/lib/university-community-insights";
-import { getUniversityOfficialInsight } from "@/lib/university-official-insights";
-import { getUniversityScholarshipInsight } from "@/lib/university-scholarship-insights";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
+  getProgrammeEvidenceSnapshot,
+  getProgrammeSourceCards,
+  getUniversityProgrammeResearch,
+} from "@/lib/university-programme-research";
 
 export type UniversityProfile = {
   slug: string;
@@ -33,8 +27,8 @@ export type UniversityProfile = {
   destinationName: string;
   region: string;
   track: StudyTrackSlug;
-  band: "Prestige pick" | "Balanced option" | "Value pick";
-  institutionType: "Public" | "Private";
+  band: "Official programme evidence available" | "Programme review required";
+  institutionType: string;
   strongestSubjects: string[];
   internationalStudentSignal: string;
   rankingLens: string;
@@ -45,6 +39,7 @@ export type UniversityProfile = {
   rankingBenchmarkHeadline: string;
   rankingBadges: string[];
   programStrength: string;
+  programmeEvidenceSnapshot: ReturnType<typeof getProgrammeEvidenceSnapshot>;
   verdict: string;
   bestFor: string;
   avoidIf: string;
@@ -718,6 +713,10 @@ const universityFieldNotes: Record<string, UniversityFieldNote> = {
   },
 };
 
+// Retained only as unpublished historical research while source-backed programme
+// records are prepared. Public builders must not read this collection.
+void universityFieldNotes;
+
 const privateUniversityNames = new Set([
   "Carnegie Mellon University",
   "Northeastern University",
@@ -725,10 +724,12 @@ const privateUniversityNames = new Set([
   "Waseda University",
 ]);
 
-function getScholarshipStrategy(
+void privateUniversityNames;
+
+export function getScholarshipStrategy(
   destination: DestinationProfile,
   universityName: string,
-  band: UniversityProfile["band"],
+  band: string,
   trackLabel: string,
   city: string,
 ) {
@@ -824,10 +825,10 @@ function getScholarshipStrategy(
   };
 }
 
-function getCommunityHighlights(
+export function getCommunityHighlights(
   universityName: string,
   city: string,
-  band: UniversityProfile["band"],
+  band: string,
   cityWorkMarket: string,
   housingReality: string,
   cityHook: string,
@@ -854,20 +855,6 @@ function slugify(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-function getBandRatio(
-  band: UniversityProfile["band"],
-) {
-  if (band === "Prestige pick") {
-    return 0.82;
-  }
-
-  if (band === "Balanced option") {
-    return 0.62;
-  }
-
-  return 0.45;
-}
-
 function buildUniversityProfile(
   destination: DestinationProfile,
   trackValue: StudyTrackSlug,
@@ -875,108 +862,34 @@ function buildUniversityProfile(
 ): UniversityProfile {
   const track = normalizeTrack(trackValue);
   const university = destination.universities[index];
-  const fieldNote = universityFieldNotes[university.name];
-  const trackInsight = getCountryTrackInsight(destination, track, "career");
+  const programmeResearch = getUniversityProgrammeResearch(university.name, track);
   const familySummary = getFamilySummary(destination, track);
-  const outcomeSnapshot = getDestinationOutcomeSnapshot(destination);
   const decisionCard = buildUniversityDecisionCards(destination, track)[index];
-  const annualLow = destination.annualCostBDT.annualLow;
-  const annualHigh = destination.annualCostBDT.annualHigh;
-  const monthlyLow = destination.annualCostBDT.monthlyLow;
-  const monthlyHigh = destination.annualCostBDT.monthlyHigh;
-  const annualSpread = Math.max(annualHigh - annualLow, 300000);
-  const monthlySpread = Math.max(monthlyHigh - monthlyLow, 20000);
-  const ratio = getBandRatio(decisionCard.band);
-  const rankingSnapshot = getResolvedUniversityRankingSnapshot(university.name);
-  const citySnapshot = getResolvedCityRealitySnapshot(
-    university.city,
-    destination.name,
-  );
-  const communitySourceCards = getCommunitySourceCards(
-    university.name,
-    university.city,
-  );
-  const scholarshipStrategy = getScholarshipStrategy(
-    destination,
-    university.name,
-    decisionCard.band,
-    trackInsight.track.shortLabel,
-    university.city,
-  );
-  const firstYearEstimate = Math.round(annualLow + annualSpread * ratio);
-  const monthlyEstimate = Math.round(monthlyLow + monthlySpread * ratio);
-  const verdict =
-    decisionCard.band === "Prestige pick"
-      ? `${university.name} is worth opening first if the student wants stronger brand value and can still keep the money story disciplined.`
-      : decisionCard.band === "Balanced option"
-        ? `${university.name} looks strongest when the student wants a more even trade-off between reputation, cost pressure, and day-to-day livability.`
-        : `${university.name} is the kind of option that becomes attractive when the family wants the subject path to stay realistic without giving up too much quality.`;
-
+  const verdict = programmeResearch
+    ? `${programmeResearch.programmeName} has current official programme evidence. Compare the checked fields with your transcript and keep city living costs separate.`
+    : `${university.name} is a research candidate until its current official programme, entry requirements, fee, funding, and city plan are reviewed.`;
   const rankingLens =
-    rankingSnapshot?.rankingContext ??
-    (decisionCard.band === "Prestige pick"
-      ? "Treat this as a reputation-led option. The brand signal is part of the value, so the budget and return need to be judged more carefully."
-      : decisionCard.band === "Balanced option"
-        ? "Treat this as a middle path. It usually makes sense when the student wants a respected option without paying only for status."
-        : "Treat this as a value-led option. It can be the smarter choice when the subject fit is strong and the family wants the money story to stay believable.");
-
-  const programStrength =
-    decisionCard.band === "Prestige pick"
-      ? `Very strong for ${trackInsight.track.shortLabel.toLowerCase()} if the student wants higher signalling power.`
-      : decisionCard.band === "Balanced option"
-        ? `Good subject strength for ${trackInsight.track.shortLabel.toLowerCase()} with a more even cost-to-value profile.`
-        : `A more value-conscious path for ${trackInsight.track.shortLabel.toLowerCase()} that can still be worth serious attention.`;
-
-  const bestFor =
-    decisionCard.band === "Prestige pick"
-      ? `Students who want ${trackInsight.track.shortLabel.toLowerCase()} with stronger signalling, and who can justify the higher first-year pressure.`
-      : decisionCard.band === "Balanced option"
-        ? `Students who want a serious ${trackInsight.track.shortLabel.toLowerCase()} option without letting prestige swallow the full budget conversation.`
-        : `Students who care about subject fit and affordability more than headline-chasing.`;
-
-  const avoidIf =
-    decisionCard.band === "Prestige pick"
-      ? "Avoid this if the family is already hoping that part-time work will rescue a weak budget."
-      : decisionCard.band === "Balanced option"
-        ? "Avoid this if you still have not pressure-tested city cost, scholarship reality, and work limits together."
-        : "Avoid this if you only want a famous logo and are likely to dismiss a good value path too quickly.";
-
-  const scholarshipCompetitiveness =
-    decisionCard.band === "Prestige pick"
-      ? "Scholarship help matters, but this type of university still needs a family budget that can survive without miracle funding."
-      : decisionCard.band === "Balanced option"
-        ? "Funding can meaningfully improve the path here, especially when the student is trying to keep total yearly pressure stable."
-        : "This kind of university becomes especially interesting when even modest scholarship support keeps the full plan under control.";
+    "Do not use a ranking as a decision input until the current publisher and official programme pages are reviewed.";
+  const programStrength = programmeResearch
+    ? `${programmeResearch.programmeName}: ${programmeResearch.specialisations.join(", ")}.`
+    : "Programme strength is not published until current official programme evidence is reviewed.";
+  const bestFor = programmeResearch
+    ? "Students whose transcript matches the published academic prerequisites and who can fund the programme without assuming part-time income."
+    : "Students who will verify programme fit, entry requirements, fee, funding, and city plan before shortlisting.";
+  const avoidIf = programmeResearch
+    ? "Avoid shortlisting until language, curriculum equivalence, fees, and the exact application window all match your case."
+    : "Avoid treating this as a fit or value recommendation before current official evidence is reviewed.";
 
   const decisionChecklist = [
     "Check whether the city cost still makes sense after tuition and setup expenses are counted together.",
-    "Review whether the subject strength here is worth more to you than a louder brand elsewhere.",
+    "Confirm that the current official programme page covers the degree level, subject, intake, and entry requirements you need.",
     "Confirm that the legal work and post-study outcome story still feels realistic for your family.",
   ];
-  const communityHighlights = getCommunityHighlights(
-    university.name,
-    university.city,
-    decisionCard.band,
-    citySnapshot?.partTimeMarket ??
-      "The city-level part-time market should be treated as support, not as the main plan for survival.",
-    fieldNote?.housingReality ??
-      `City-level housing pressure can quietly change whether ${university.city} still feels realistic for the family budget.`,
-    citySnapshot?.cityHook ??
-      `${university.city} is worth reading as a lived environment, not only as a pin on the map.`,
-  );
-  const sourceCards = [
-    ...destination.sourceCards,
-    ...getOfficialSourceCardsForDestination(destination.slug).slice(0, 3),
-    ...(getUniversityCommunityInsight(university.name)?.sourceCards ?? []),
-    ...(getUniversityOfficialInsight(university.name)?.sourceCards ?? []),
-    ...(getUniversityScholarshipInsight(university.name)?.sourceCards ?? []),
-    ...(getUniversityTrackOfficialInsight(university.name, track)?.sourceCards ?? []),
-    ...scholarshipStrategy.scholarshipSourceCards,
-    ...communitySourceCards,
-  ].filter(
-    (card, cardIndex, cards) =>
-      cards.findIndex((candidate) => candidate.url === card.url) === cardIndex,
-  );
+  // Current official destination sources are attached by server routes. Do not
+  // surface the older static university-source collection as verified evidence.
+  const sourceCards: SourceRecord[] = programmeResearch
+    ? getProgrammeSourceCards(programmeResearch)
+    : [];
 
   return {
     slug: `${destination.slug}-${slugify(university.name)}`,
@@ -986,99 +899,90 @@ function buildUniversityProfile(
     destinationName: destination.name,
     region: destination.region,
     track,
-    band: decisionCard.band,
-    institutionType:
-      fieldNote?.institutionType ?? (privateUniversityNames.has(university.name) ? "Private" : "Public"),
-    strongestSubjects: decisionCard.strongestSubjects,
-    internationalStudentSignal: decisionCard.internationalStudentSignal,
+    band: programmeResearch
+      ? "Official programme evidence available"
+      : decisionCard.band,
+    institutionType: programmeResearch
+      ? programmeResearch.institutionType
+      : "Verify official university profile",
+    strongestSubjects: programmeResearch
+      ? programmeResearch.specialisations
+      : decisionCard.strongestSubjects,
+    internationalStudentSignal: programmeResearch
+      ? `Checked ${programmeResearch.programmeName} on official university sources`
+      : "Planning prompt — verify the current programme page",
     rankingLens,
-    rankingLabel:
-      fieldNote?.rankingLabel ??
-      `Treat this as a ${decisionCard.band.toLowerCase()} for ${trackInsight.track.shortLabel.toLowerCase()} that should be judged with budget and outcome together.`,
-    rankingSnapshotLabel:
-      rankingSnapshot?.qsGlobal
-        ? `QS ${rankingSnapshot.qsGlobal}`
-        : rankingSnapshot?.theGlobal
-          ? `THE ${rankingSnapshot.theGlobal}`
-          : "Ranking snapshot is still being verified",
-    rankingFallbackLabel:
-      rankingSnapshot?.qsGlobal && rankingSnapshot?.theGlobal
-        ? `THE ${rankingSnapshot.theGlobal}`
-        : undefined,
-    rankingSourceLine: rankingSnapshot?.qsGlobal
-      ? rankingSnapshot?.theGlobal
-        ? "QS is shown first. THE is kept beside it as the fallback global check."
-        : "QS is shown first because the current strongest global snapshot is locked there."
-      : rankingSnapshot?.theGlobal
-        ? "THE is shown here because a stable QS number is not yet locked in the current research layer."
-        : "This page is leaning more on subject and benchmark reputation than on one stable global ranking number.",
-    rankingBenchmarkHeadline:
-      rankingSnapshot?.benchmarkBadges[0] ?? programStrength,
-    rankingBadges:
-      rankingSnapshot?.benchmarkBadges ??
-      [
-        decisionCard.band === "Prestige pick"
-          ? "Reputation-led"
-          : decisionCard.band === "Balanced option"
-            ? "Balanced value"
-            : "Budget-smart",
-        `${trackInsight.track.shortLabel} fit`,
-      ],
+    rankingLabel: "Ranking review required",
+    rankingSnapshotLabel: "Ranking review required",
+    rankingSourceLine:
+      "No static ranking snapshot is published. Check the current publisher and official programme pages.",
+    rankingBenchmarkHeadline: "Official programme review required",
+    rankingBadges: ["Official programme page required"],
     programStrength,
+    programmeEvidenceSnapshot: getProgrammeEvidenceSnapshot(university.name, track),
     verdict,
     bestFor,
     avoidIf,
-    totalCostLabel: `Plan roughly around BDT ${firstYearEstimate.toLocaleString()} for the first year before counting on part-time income.`,
-    livingCostLabel: `A realistic city-level monthly planning range is around BDT ${monthlyEstimate.toLocaleString()}, but the safer way to think about it is still ${destination.livingBand.toLowerCase()}.`,
-    scholarshipCompetitiveness,
-    workLens: decisionCard.partTimeReality,
-    legalWorkSnapshot: outcomeSnapshot.workRules,
-    hourlyPaySnapshot: outcomeSnapshot.payRange,
-    scholarshipLens: `${trackInsight.scholarshipLens} ${destination.scholarshipsNote}`,
-    scholarshipRealityHeadline: scholarshipStrategy.scholarshipRealityHeadline,
-    scholarshipPlaybook: scholarshipStrategy.scholarshipPlaybook,
-    scholarshipSourceCards: scholarshipStrategy.scholarshipSourceCards,
+    totalCostLabel: programmeResearch
+      ? programmeResearch.tuition.display
+      : "No programme-specific BDT range is published here until its fee and living inputs complete human source review.",
+    livingCostLabel:
+      "Use the current university fee page and a city-level living source to build your own plan; do not assume part-time income will close the gap.",
+    scholarshipCompetitiveness:
+      "Verify current funding, eligibility, and deadlines directly with the provider before budgeting.",
+    workLens:
+      "Verify current official student-work conditions before treating income as part of the plan.",
+    legalWorkSnapshot:
+      "Current work authorization must be checked on an approved official source.",
+    hourlyPaySnapshot:
+      "Local earnings are not published as a planning input without current attributable evidence.",
+    scholarshipLens:
+      "Scholarship availability and value are not assumed; confirm them on the current official provider page.",
+    scholarshipRealityHeadline:
+      "Use official scholarship pages as discovery routes, not as a funding promise.",
+    scholarshipPlaybook: [
+      "Open the current provider page.",
+      "Confirm eligibility, deadline, funding value, and required documents.",
+    ],
+    scholarshipSourceCards: [],
     familyLens: familySummary.headline,
-    outcomeLens: familySummary.outcomeLabel,
-    prPathLabel: outcomeSnapshot.prLens,
-    citizenshipPathLabel: outcomeSnapshot.citizenshipLens,
-    mobilityLabel: outcomeSnapshot.mobilityLens,
-    languageReality:
-      fieldNote?.languageReality ??
-      `Language fit still matters once ${university.name} turns from an offer into daily life and work reality.`,
-    applicationReality:
-      fieldNote?.applicationReality ??
-      `Treat this as a serious shortlist item only if the academic fit and budget story both survive review for ${trackInsight.track.shortLabel.toLowerCase()}.`,
+    outcomeLens:
+      "Post-study outcomes are conditional. Confirm the current official route before using one in a decision.",
+    prPathLabel: "No pathway assumption is published without a current official check.",
+    citizenshipPathLabel:
+      "Citizenship eligibility depends on individual circumstances and current law.",
+    mobilityLabel:
+      "Verify any post-study mobility route on the current official source.",
+    languageReality: programmeResearch
+      ? programmeResearch.language.display
+      : "Confirm current language of instruction and any language requirements on the official programme page.",
+    applicationReality: programmeResearch
+      ? `${programmeResearch.application.display} ${programmeResearch.entryRequirements.display}`
+      : "Confirm the current entry requirements, intake, documents, and deadline on the official programme page.",
     housingReality:
-      fieldNote?.housingReality ??
-      `City-level housing pressure can quietly change whether ${university.city} still feels realistic for the family budget.`,
+      "Use current university and city sources to assess housing availability and cost before committing.",
     afterGradAngle:
-      fieldNote?.afterGradAngle ??
-      `The best result usually comes when the student connects ${trackInsight.track.shortLabel.toLowerCase()} study with practical exposure before graduation.`,
-    locationLine:
-      citySnapshot?.locationLine ?? `${university.city}, ${destination.name}`,
+      "Confirm current post-study conditions on official government sources before relying on an outcome route.",
+    locationLine: `${university.city}, ${destination.name}`,
     weatherSummary:
-      citySnapshot?.weather ??
-      `Weather and daily rhythm in ${university.city} can change the student experience more than many first-time applicants expect.`,
+      "Check the destination and city directly before treating climate as a fit signal.",
     cityKnownFor:
-      citySnapshot?.knownFor ??
-      `${university.city} should be judged for what it is actually known for in the destination economy, not just for the university name sitting inside it.`,
+      "Use current university and city sources to assess the local environment for your subject.",
     cityWorkMarket:
-      citySnapshot?.partTimeMarket ??
-      `The city-level part-time market should be treated as support, not as the main plan for survival.`,
+      "Local work conditions are not a published funding assumption; verify them before relying on income.",
     cityHook:
-      citySnapshot?.cityHook ??
-      `${university.city} is worth reading as a lived environment, not only as a pin on the map.`,
+      "Treat the city as a separate fit decision, not only as a university location.",
     communityPulse:
-      citySnapshot?.communityPulse ??
-      `Public student conversations usually come back to the same question here: does the city-and-cost reality still feel honest after the university excitement fades?`,
-    communityHighlights,
-    communitySourceCards,
+      "No attributable community signal is published here yet.",
+    communityHighlights: [],
+    communitySourceCards: [],
     caution: decisionCard.caution,
     decisionChecklist,
-    note: university.note,
+    note: programmeResearch
+      ? "Programme fields shown here were checked individually; city costs, admission outcomes, and student experiences remain separate uncertainties."
+      : "No university-specific assessment is published without current official evidence.",
     sourceCards,
-    evidence: destination.evidence.slice(0, 2),
+    evidence: [],
   };
 }
 
@@ -1086,6 +990,16 @@ export function getUniversityProfiles(trackValue?: string) {
   const track = normalizeTrack(trackValue);
 
   return destinationProfiles.flatMap((destination) =>
+    destination.universities.map((_, index) =>
+      buildUniversityProfile(destination, track, index),
+    ),
+  );
+}
+
+export function getLaunchUniversityProfiles(trackValue?: string) {
+  const track = normalizeTrack(trackValue);
+
+  return getLaunchDestinationProfiles().flatMap((destination) =>
     destination.universities.map((_, index) =>
       buildUniversityProfile(destination, track, index),
     ),
@@ -1114,7 +1028,7 @@ export function getUniversitiesBySlugs(
 ) {
   const wanted = new Set(slugs);
 
-  return getUniversityProfiles(trackValue).filter((university) =>
+  return getLaunchUniversityProfiles(trackValue).filter((university) =>
     wanted.has(university.slug),
   );
 }
@@ -1123,7 +1037,7 @@ export function getUniversitiesForDestination(
   destinationSlug: DestinationProfile["slug"],
   trackValue?: string,
 ) {
-  const destination = getDestinationBySlug(destinationSlug);
+  const destination = getLaunchDestinationBySlug(destinationSlug);
 
   if (!destination) {
     return [];

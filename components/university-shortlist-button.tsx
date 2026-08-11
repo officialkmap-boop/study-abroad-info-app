@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/lib/locale";
+import { getMainCopy } from "@/lib/main-copy";
 import {
   buildUniversityShortlist,
   parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
   UNIVERSITY_SHORTLIST_KEY,
+  type UniversityEvidenceSnapshot,
 } from "@/lib/university-shortlist";
 import { syncUniversityShortlist } from "@/lib/shortlist-sync";
 
 type UniversityShortlistButtonProps = {
   slug: string;
   compact?: boolean;
+  evidenceSnapshot?: Omit<UniversityEvidenceSnapshot, "savedAt"> | null;
+  locale?: Locale;
 };
 
 function readSavedSlugs() {
@@ -28,8 +33,11 @@ function writeEntries(entries: ReturnType<typeof readSavedSlugs>) {
 export function UniversityShortlistButton({
   slug,
   compact = false,
+  evidenceSnapshot,
+  locale = "en",
 }: UniversityShortlistButtonProps) {
   const [saved, setSaved] = useState(false);
+  const copy = getMainCopy(locale);
 
   useEffect(() => {
     const sync = () => {
@@ -58,12 +66,13 @@ export function UniversityShortlistButton({
       current,
       slug,
       current.some((item) => item.slug === slug) ? "remove" : "add",
+      evidenceSnapshot ?? undefined,
     );
 
     writeEntries(next);
     setSaved(next.some((item) => item.slug === slug));
 
-    const result = await syncUniversityShortlist(next);
+    const result = await syncUniversityShortlist(next, "replace");
     if (result.authenticated && result.synced) {
       writeEntries(result.entries);
       setSaved(result.entries.some((item) => item.slug === slug));
@@ -76,7 +85,7 @@ export function UniversityShortlistButton({
       onClick={toggleSaved}
       className={saved ? "cta-saved" : compact ? "cta-secondary cta-sm" : "cta-secondary"}
     >
-      {saved ? "Saved to shortlist" : "Save to shortlist"}
+      {saved ? copy.common.savedUniversity : copy.common.saveUniversity}
     </button>
   );
 }

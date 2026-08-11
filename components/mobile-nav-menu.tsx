@@ -4,7 +4,10 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LanguageToggle } from "@/components/language-toggle";
+import { type Locale } from "@/lib/locale";
+import { getMainCopy } from "@/lib/main-copy";
 
 type NavItem = {
   href: string;
@@ -13,6 +16,7 @@ type NavItem = {
 
 type MobileNavMenuProps = {
   authEnabled: boolean;
+  locale: Locale;
   navItems: NavItem[];
   userEmail: string | null;
 };
@@ -21,6 +25,7 @@ gsap.registerPlugin(useGSAP);
 
 export function MobileNavMenu({
   authEnabled,
+  locale,
   navItems,
   userEmail,
 }: MobileNavMenuProps) {
@@ -30,6 +35,7 @@ export function MobileNavMenu({
     <MobileNavMenuInner
       key={pathname}
       authEnabled={authEnabled}
+      locale={locale}
       navItems={navItems}
       userEmail={userEmail}
     />
@@ -38,11 +44,26 @@ export function MobileNavMenu({
 
 function MobileNavMenuInner({
   authEnabled,
+  locale,
   navItems,
   userEmail,
 }: MobileNavMenuProps) {
   const scopeRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
+  const copy = getMainCopy(locale);
+
+  useEffect(() => {
+    if (!open) {
+      document.body.style.removeProperty("overflow");
+      return;
+    }
+
+    document.body.style.setProperty("overflow", "hidden");
+
+    return () => {
+      document.body.style.removeProperty("overflow");
+    };
+  }, [open]);
 
   useGSAP(
     () => {
@@ -86,15 +107,15 @@ function MobileNavMenuInner({
   );
 
   return (
-    <div ref={scopeRef} className="relative self-start lg:hidden">
+    <div ref={scopeRef} className="relative shrink-0 lg:hidden">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
-        className="mobile-nav-toggle"
+        className="mobile-nav-toggle whitespace-nowrap"
         onClick={() => setOpen((current) => !current)}
       >
-        {open ? "Close" : "Menu"}
+        {open ? copy.mobileMenu.close : copy.mobileMenu.menu}
       </button>
 
       {open ? (
@@ -109,25 +130,27 @@ function MobileNavMenuInner({
           <div
             id="mobile-nav-panel"
             data-mobile-nav-panel
-            className="mobile-nav-panel p-3"
+            className="mobile-nav-panel max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-3"
           >
             <div className="mb-3 flex items-center justify-between gap-3 px-1">
               <div data-mobile-nav-item>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Quick navigation
+                  {copy.mobileMenu.quickNavigation}
                 </p>
                 <p className="mt-1 text-sm text-[var(--foreground)]">
-                  Move through the app without losing your place.
+                  {copy.mobileMenu.moveWithoutLosingPlace}
                 </p>
               </div>
-              <button
-                type="button"
-                className="mobile-nav-close"
-                data-mobile-nav-item
-                onClick={() => setOpen(false)}
-              >
-                Close
-              </button>
+              <div className="flex items-center gap-2" data-mobile-nav-item>
+                <LanguageToggle locale={locale} />
+                <button
+                  type="button"
+                  className="mobile-nav-close"
+                  onClick={() => setOpen(false)}
+                >
+                  {copy.mobileMenu.close}
+                </button>
+              </div>
             </div>
 
             <nav className="grid gap-2">
@@ -140,7 +163,7 @@ function MobileNavMenuInner({
                   onClick={() => setOpen(false)}
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true">Open</span>
+                  <span aria-hidden="true">{copy.mobileMenu.open}</span>
                 </Link>
               ))}
             </nav>
@@ -161,7 +184,7 @@ function MobileNavMenuInner({
                       className="cta-secondary cta-sm w-full"
                       onClick={() => setOpen(false)}
                     >
-                      Sign out
+                      {copy.header.signOut}
                     </Link>
                   </>
                 ) : (
@@ -171,17 +194,17 @@ function MobileNavMenuInner({
                     className="cta-secondary cta-sm w-full"
                     onClick={() => setOpen(false)}
                   >
-                    Sign in
+                    {copy.header.signIn}
                   </Link>
                 )
               ) : null}
               <Link
-                href="/shortlist"
+                href="/reality-check"
                 data-mobile-nav-item
                 className="cta-primary cta-sm w-full"
                 onClick={() => setOpen(false)}
               >
-                Build my shortlist
+                {locale === "bn" ? "রিয়েলিটি চেক শুরু করুন" : "Start Reality Check"}
               </Link>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { getAuthSession, hasAuthConfiguration } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/auth-admin";
 import { isInternalOpsEnabled } from "@/lib/feature-flags";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
@@ -9,7 +10,17 @@ export default async function AdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (hasSupabaseBrowserEnv()) {
+  if (hasAuthConfiguration()) {
+    const session = await getAuthSession();
+
+    if (!session?.user) {
+      redirect("/auth?next=/admin");
+    }
+
+    if (!isAdminEmail(session.user.email)) {
+      notFound();
+    }
+  } else if (hasSupabaseBrowserEnv()) {
     const supabase = await getSupabaseServerClient();
     const {
       data: { user },

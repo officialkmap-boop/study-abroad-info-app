@@ -1,24 +1,28 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import {
+  buildSnapshotVersion,
+  isValidOfficialSourceResponse,
+} from "../lib/source-snapshot.ts";
 
 const manifest = [
   {
-    id: "de-study-work",
-    label: "Study and work",
-    url: "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/work",
-    keywords: ["work", "student", "hours", "study"],
+    id: "de-residence-act-study-work",
+    label: "Residence Act: higher education",
+    url: "https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html",
+    keywords: ["higher education", "140 working days", "20 hours", "temporary residence permit"],
   },
   {
-    id: "de-daad-work",
-    label: "DAAD side jobs",
-    url: "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/",
-    keywords: ["side jobs", "students", "Germany", "work"],
+    id: "de-dhaka-study-visa",
+    label: "Bangladesh study visa",
+    url: "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+    keywords: ["study visa", "appointment", "documents", "application"],
   },
   {
-    id: "de-prospects-after",
-    label: "Prospects after graduation",
-    url: "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/prospects-after",
-    keywords: ["18 months", "job", "graduation", "EU Blue Card"],
+    id: "de-daad-scholarships",
+    label: "Scholarships & Funding",
+    url: "https://www.daad.de/en/studying-in-germany/scholarships/",
+    keywords: ["scholarships", "funding", "scholarship database"],
   },
   {
     id: "se-fees-costs",
@@ -57,16 +61,40 @@ const manifest = [
     keywords: ["CAS", "money", "work", "Graduate"],
   },
   {
+    id: "uk-student-visa-money",
+    label: "Student visa financial requirement",
+    url: "https://www.gov.uk/student-visa/money",
+    keywords: ["course fee", "financial requirement", "support yourself", "CAS"],
+  },
+  {
     id: "uk-graduate-visa",
     label: "Graduate visa",
     url: "https://www.gov.uk/graduate-visa",
     keywords: ["Graduate visa", "2 years", "18 months", "work"],
   },
   {
+    id: "uk-chevening-bangladesh",
+    label: "Chevening in Bangladesh",
+    url: "https://www.chevening.org/scholarship/bangladesh/",
+    keywords: ["Chevening", "Bangladesh", "applications"],
+  },
+  {
     id: "ca-off-campus",
     label: "Work off campus as an international student",
     url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
     keywords: ["24 hours", "scheduled breaks", "study permit", "work"],
+  },
+  {
+    id: "ca-study-costs",
+    label: "International study costs",
+    url: "https://www.educanada.ca/programs-programmes/education_cost-cout_education.aspx/articles/student-guide-what-is-the-cost-of-living-in-canada/?lang=eng",
+    keywords: ["tuition", "living costs", "international students", "proof of financial support"],
+  },
+  {
+    id: "ca-international-scholarships",
+    label: "Scholarships for international applicants",
+    url: "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+    keywords: ["scholarships", "international applicants", "study in Canada"],
   },
   {
     id: "ca-on-campus",
@@ -87,6 +115,18 @@ const manifest = [
     keywords: ["study", "student visa", "primary reason", "permanent residence"],
   },
   {
+    id: "au-living-education-costs",
+    label: "Living and education costs",
+    url: "https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs.html",
+    keywords: ["living costs", "education costs", "financial requirements", "tuition fees"],
+  },
+  {
+    id: "au-scholarships",
+    label: "Scholarships",
+    url: "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships",
+    keywords: ["scholarships", "Australia Awards", "international students"],
+  },
+  {
     id: "au-work-restrictions",
     label: "Work restrictions",
     url: "https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation/work-restrictions",
@@ -105,10 +145,40 @@ const manifest = [
     keywords: ["20 hours", "SEVIS", "authorization", "on-campus"],
   },
   {
-    id: "us-educationusa",
-    label: "Research Your Options",
+    id: "us-finance-your-studies",
+    label: "Finance Your U.S. Studies",
+    url: "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies",
+    keywords: ["finance your studies", "financial aid", "international students"],
+  },
+  {
+    id: "de-daad-programme-search",
+    label: "DAAD International Programmes",
+    url: "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+    keywords: ["programmes", "course type", "subject groups", "search"],
+  },
+  {
+    id: "ca-educanada-programme-search",
+    label: "Find programs and costs for international students in Canada",
+    url: "https://www.educanada.ca/programs-programmes/index.aspx?lang=eng",
+    keywords: ["programs", "costs", "international students", "search"],
+  },
+  {
+    id: "uk-ucas-course-search",
+    label: "UCAS course search",
+    url: "https://www.ucas.com/explore/search/courses",
+    keywords: ["courses", "search"],
+  },
+  {
+    id: "au-course-search",
+    label: "Study Australia course search",
+    url: "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study.html",
+    keywords: ["Course Search", "education providers", "fees", "courses"],
+  },
+  {
+    id: "us-educationusa-research-options",
+    label: "EducationUSA: Research Your Options",
     url: "https://educationusa.state.gov/your-5-steps-us-study/research-your-options",
-    keywords: ["fit", "ranking", "financial", "12 to 18 months"],
+    keywords: ["Research Your Options", "college", "university", "priorities"],
   },
   {
     id: "kr-gks",
@@ -175,6 +245,19 @@ function buildSnippet(text, keywords) {
 }
 
 async function main() {
+  const outputDir = path.resolve("data");
+  const outputFile = path.join(outputDir, "external-source-snapshots.scraped.json");
+  let previousResultsById = new Map();
+
+  try {
+    const previousArtifact = JSON.parse(await readFile(outputFile, "utf8"));
+    previousResultsById = new Map(
+      previousArtifact.results.map((result) => [result.id, result]),
+    );
+  } catch {
+    // The first refresh has no previous snapshot to compare yet.
+  }
+
   const results = [];
 
   for (const item of manifest) {
@@ -192,21 +275,61 @@ async function main() {
       });
       const html = await response.text();
       const text = stripHtml(html);
+      const title = extractTitle(html);
+      const previous = previousResultsById.get(item.id);
+      const hasExpectedOfficialContent =
+        response.ok &&
+        isValidOfficialSourceResponse({ title, text, keywords: item.keywords });
+      const status = hasExpectedOfficialContent
+        ? "ok"
+        : response.ok
+          ? "error"
+          : `http-${response.status}`;
+      const failureMessage = response.ok
+        ? "Response did not contain the expected official source content. Manual review required."
+        : text;
+      const snapshotVersion = buildSnapshotVersion({
+        content: hasExpectedOfficialContent ? text : failureMessage,
+        previousContentHash: previous?.contentHash,
+        reviewedContentHash: previous?.reviewedContentHash,
+        status,
+      });
 
       results.push({
         ...item,
-        status: response.ok ? "ok" : `http-${response.status}`,
-        title: extractTitle(html),
+        changeState: snapshotVersion.changeState,
+        contentHash: snapshotVersion.contentHash,
+        previousContentHash: previous?.contentHash ?? null,
+        reviewedContentHash: previous?.reviewedContentHash,
+        reviewedAt: previous?.reviewedAt,
+        status,
+        title: hasExpectedOfficialContent ? title : "",
         description:
-          extractMeta(html, "description") || extractMeta(html, "og:description"),
-        snippet: buildSnippet(text, item.keywords),
+          hasExpectedOfficialContent
+            ? extractMeta(html, "description") || extractMeta(html, "og:description")
+            : "",
+        snippet: hasExpectedOfficialContent
+          ? buildSnippet(text, item.keywords)
+          : failureMessage,
       });
     } catch (error) {
       const message =
         error?.name === "AbortError" ? "request timed out" : String(error?.message ?? error);
+      const previous = previousResultsById.get(item.id);
+      const snapshotVersion = buildSnapshotVersion({
+        content: message,
+        previousContentHash: previous?.contentHash,
+        reviewedContentHash: previous?.reviewedContentHash,
+        status: "error",
+      });
 
       results.push({
         ...item,
+        changeState: snapshotVersion.changeState,
+        contentHash: snapshotVersion.contentHash,
+        previousContentHash: previous?.contentHash ?? null,
+        reviewedContentHash: previous?.reviewedContentHash,
+        reviewedAt: previous?.reviewedAt,
         status: "error",
         title: "",
         description: "",
@@ -216,9 +339,6 @@ async function main() {
       clearTimeout(timeout);
     }
   }
-
-  const outputDir = path.resolve("data");
-  const outputFile = path.join(outputDir, "external-source-snapshots.scraped.json");
 
   await mkdir(outputDir, { recursive: true });
   await writeFile(

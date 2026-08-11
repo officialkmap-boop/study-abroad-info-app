@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getUniversityProfiles } from "@/lib/university-data";
+import { getLaunchUniversityProfiles } from "@/lib/university-data";
 import { isConsultancyDirectoryEnabled } from "@/lib/feature-flags";
 import {
-  communityPosts,
-  consultancyProfiles,
-  destinationProfiles,
+  getLaunchCommunityPosts,
+  getLaunchDestinationProfiles,
+  getPublicConsultancyProfiles,
 } from "@/lib/site-data";
 import { studyTracks } from "@/lib/decision-data";
 
@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/start",
+    "/reality-check",
     "/shortlist",
     "/subjects",
     "/destinations",
@@ -24,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/scholarships",
     "/cost-planner",
     "/community",
-    "/advisor",
     "/sources-and-method",
     "/report",
     "/privacy",
@@ -32,37 +32,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/content-policy",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
-    lastModified: new Date(),
   }));
 
-  const destinationRoutes = destinationProfiles.map((destination) => ({
+  const destinationRoutes = getLaunchDestinationProfiles().map((destination) => ({
     url: `${baseUrl}/destinations/${destination.slug}`,
-    lastModified: new Date(destination.lastVerifiedAt),
   }));
 
-  const destinationUniversityRoutes = destinationProfiles.map((destination) => ({
+  const destinationUniversityRoutes = getLaunchDestinationProfiles().map((destination) => ({
     url: `${baseUrl}/destinations/${destination.slug}/universities`,
-    lastModified: new Date(destination.lastVerifiedAt),
   }));
 
   const subjectRoutes = studyTracks.map((track) => ({
     url: `${baseUrl}/subjects/${track.slug}`,
-    lastModified: new Date(),
   }));
 
-  const universityRoutes = getUniversityProfiles().map((university) => ({
+  const universityRoutes = getLaunchUniversityProfiles().map((university) => ({
     url: `${baseUrl}/universities/${university.slug}`,
-    lastModified: new Date(),
   }));
 
-  const communityRoutes = communityPosts.map((post) => ({
+  const communityRoutes = getLaunchCommunityPosts().map((post) => ({
     url: `${baseUrl}/community/${post.slug}`,
-    lastModified: new Date(post.createdAt),
   }));
 
-  const consultancyRoutes = consultancyProfiles.map((consultancy) => ({
+  const consultancyRoutes = getPublicConsultancyProfiles().map((consultancy) => ({
     url: `${baseUrl}/consultancies/${consultancy.slug}`,
-    lastModified: new Date(),
   }));
 
   return [

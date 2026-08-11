@@ -1,4 +1,11 @@
 import type { DestinationProfile } from "@/lib/site-data";
+import {
+  formatBdtCompact,
+  getBudgetAssessment,
+  getCountryResearch,
+  getTuitionFact,
+} from "@/lib/country-research";
+import { getUniversityProgrammeResearch } from "@/lib/university-programme-research";
 
 export type StudyLevel = "Undergraduate" | "Masters" | "PhD" | "Other";
 
@@ -19,6 +26,7 @@ export type PrioritySlug =
   | "long-term-stay";
 
 export type StudyTrack = {
+  availableLevels: StudyLevel[];
   slug: StudyTrackSlug;
   label: string;
   shortLabel: string;
@@ -61,7 +69,7 @@ export type FamilySummary = {
 export type UniversityDecisionCard = {
   name: string;
   city: string;
-  band: "Prestige pick" | "Balanced option" | "Value pick";
+  band: "Official programme evidence available" | "Programme review required";
   strongestSubjects: string[];
   costLens: string;
   internationalStudentSignal: string;
@@ -121,6 +129,7 @@ export const studyLevels: StudyLevel[] = [
 
 export const studyTracks: StudyTrack[] = [
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "business",
     label: "Business & Management",
     shortLabel: "Business",
@@ -135,6 +144,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Masters", "PhD", "Other"],
     slug: "mba",
     label: "MBA & Professional Business",
     shortLabel: "MBA",
@@ -143,6 +153,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["MBA", "Business Analytics", "Supply Chain", "Executive MBA"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "computer-science",
     label: "Computer Science & IT",
     shortLabel: "CS & IT",
@@ -151,6 +162,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["CSE", "Software", "AI", "Cybersecurity", "Data Science"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "engineering",
     label: "Engineering",
     shortLabel: "Engineering",
@@ -159,6 +171,7 @@ export const studyTracks: StudyTrack[] = [
     subjectExamples: ["EEE", "Civil", "Mechanical", "Industrial", "Chemical"],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "science-health",
     label: "Science, Health & Biotech",
     shortLabel: "Science & Health",
@@ -173,6 +186,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "social-sciences",
     label: "Social Sciences & Economics",
     shortLabel: "Social Sciences",
@@ -187,6 +201,7 @@ export const studyTracks: StudyTrack[] = [
     ],
   },
   {
+    availableLevels: ["Undergraduate", "Masters", "PhD", "Other"],
     slug: "humanities",
     label: "Humanities & Arts",
     shortLabel: "Humanities",
@@ -511,6 +526,16 @@ const priorityDecisionBoosts: Record<
   },
 };
 
+// Retained only as unpublished historical research while source-backed country
+// records are prepared. Public builders must not read these collections.
+void destinationTrackScores;
+void defaultTrackSubjects;
+void subjectHighlights;
+void levelAdjustments;
+void exactSubjectAdjustments;
+void scholarshipPracticalityScores;
+void priorityDecisionBoosts;
+
 const countryRealities: Record<DestinationProfile["slug"], CountryReality> = {
   germany: {
     familyAngle:
@@ -778,6 +803,10 @@ const countryRealities: Record<DestinationProfile["slug"], CountryReality> = {
     },
   },
 };
+
+// Retained only as non-published historical product research while replacement
+// source-backed country records are prepared. Public helpers below must not read it.
+void countryRealities;
 
 const universitySignals: Record<string, UniversitySignal> = {
   "Technical University of Munich": {
@@ -1352,21 +1381,9 @@ const universitySignals: Record<string, UniversitySignal> = {
   },
 };
 
-function scoreLabel(score: number) {
-  if (score >= 4) {
-    return "Strong fit";
-  }
-
-  if (score >= 3) {
-    return "Good fit";
-  }
-
-  if (score >= 2) {
-    return "Possible but selective";
-  }
-
-  return "Use only with clear reason";
-}
+// Retained only as unpublished historical research while source-backed programme
+// records are prepared. Public builders must not read this collection.
+void universitySignals;
 
 function getTrackOrDefault(trackValue?: string) {
   return (
@@ -1398,33 +1415,29 @@ export function getStudyTrack(trackValue?: string) {
   return getTrackOrDefault(trackValue);
 }
 
+export function getStudyTracksForLevel(levelValue?: string) {
+  const level = normalizeLevel(levelValue);
+
+  return studyTracks.filter((track) => track.availableLevels.includes(level));
+}
+
+export function isTrackAvailableForLevel(
+  trackValue: StudyTrackSlug | undefined,
+  levelValue?: string,
+) {
+  if (!trackValue) {
+    return false;
+  }
+
+  return getStudyTracksForLevel(levelValue).some((track) => track.slug === trackValue);
+}
+
 export function getPriorityOption(priorityValue?: string) {
   return getPriorityOrDefault(priorityValue);
 }
 
 function getActiveSubject(track: StudyTrack, subjectValue?: string) {
   return track.subjectExamples.includes(subjectValue ?? "") ? subjectValue ?? "" : "";
-}
-
-function getLevelAdjustment(
-  destinationSlug: DestinationProfile["slug"],
-  level: StudyLevel,
-) {
-  return levelAdjustments[level]?.[destinationSlug] ?? 0;
-}
-
-function getSubjectAdjustment(
-  destinationSlug: DestinationProfile["slug"],
-  track: StudyTrack,
-  subjectValue?: string,
-) {
-  const activeSubject = getActiveSubject(track, subjectValue);
-
-  if (!activeSubject) {
-    return 0;
-  }
-
-  return exactSubjectAdjustments[track.slug]?.[activeSubject]?.[destinationSlug] ?? 0;
 }
 
 export function getCountryTrackInsight(
@@ -1438,82 +1451,44 @@ export function getCountryTrackInsight(
   const priority = getPriorityOrDefault(priorityValue);
   const level = normalizeLevel(levelValue);
   const activeSubject = getActiveSubject(track, subjectValue);
-  const baseScore = destinationTrackScores[destination.slug][track.slug];
-  const levelAdjustment = getLevelAdjustment(destination.slug, level);
-  const subjectAdjustment = getSubjectAdjustment(
-    destination.slug,
-    track,
-    activeSubject,
-  );
-  const score = Math.max(
-    1,
-    Math.min(5, baseScore + levelAdjustment + subjectAdjustment),
-  );
-  const reality = countryRealities[destination.slug];
-  const topSubjects =
-    subjectHighlights[destination.slug]?.[track.slug] ??
-    defaultTrackSubjects[track.slug];
+  const research = getCountryResearch(destination.slug);
 
-  const summary =
-    score >= 4
-      ? `${destination.name} is one of the better places in this launch dataset for ${track.shortLabel.toLowerCase()} students who want a serious path without guessing blindly.`
-      : score === 3
-        ? `${destination.name} can work well for ${track.shortLabel.toLowerCase()} students, but the win usually comes from city choice, shortlist discipline, and budget honesty.`
-        : score === 2
-        ? `${destination.name} can still be worth considering for ${track.shortLabel.toLowerCase()}, but only when the student has a clear reason to choose it and a realistic plan.`
-        : `${destination.name} is not the first path most Bangladeshi students should take for ${track.shortLabel.toLowerCase()} unless the fit is unusually strong.`;
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
 
-  const levelLens =
-    level === "Undergraduate"
-      ? levelAdjustment > 0.15
-        ? `${destination.name} looks more credible at undergraduate level than it does in a generic track-only ranking.`
-        : levelAdjustment < -0.15
-          ? `${destination.name} needs more caution at undergraduate level, so it should not be shortlisted on track reputation alone.`
-          : `${destination.name} stays broadly usable at undergraduate level, but the exact course structure still matters.`
-      : level === "Masters"
-        ? levelAdjustment > 0.15
-          ? `${destination.name} becomes more convincing once the shortlist is read through a master's-level lens.`
-          : levelAdjustment < -0.15
-            ? `${destination.name} is possible for master's study, but the level-specific advantage is weaker than the headline suggests.`
-            : `${destination.name} remains broadly stable for master's-level shortlisting.`
-        : level === "PhD"
-          ? levelAdjustment > 0.15
-            ? `${destination.name} gains credibility for PhD-style research planning and longer academic pathways.`
-            : `${destination.name} can still work for PhD plans, but the research story needs closer checking than the track label alone implies.`
-          : `${destination.name} is being read through a general level lens, so the shortlist stays conservative.`;
-
+  const tuition = getTuitionFact(research, level);
+  const levelLens = level === "Undergraduate"
+    ? research.education.undergraduate
+    : research.education.postgraduate;
   const subjectLens = activeSubject
-    ? subjectAdjustment > 0.2
-      ? `${activeSubject} gives ${destination.name} an extra lift inside the ${track.shortLabel.toLowerCase()} lane.`
-      : subjectAdjustment < -0.05
-        ? `${activeSubject} is possible here, but it is not one of the sharper reasons to choose ${destination.name}.`
-        : `${activeSubject} keeps ${destination.name} in play without changing the shortlist dramatically.`
-    : `No exact subject is locked yet, so the app is ranking this at the ${track.shortLabel.toLowerCase()} lane level.`;
-
-  const scholarshipLens =
-    (scholarshipPracticalityScores[destination.slug] ?? 2) >= 3
-      ? `Scholarship conversations make sense here for ${track.shortLabel.toLowerCase()}, but the total cost story still matters more than one good headline.`
-      : `Scholarships matter a lot here because ${track.shortLabel.toLowerCase()} students should not assume the base path is automatically comfortable.`;
+    ? `${activeSubject} availability and prerequisites remain programme-specific; use the exact official programme page.`
+    : `Choose an exact ${track.shortLabel.toLowerCase()} subject before checking institution-specific entry and fees.`;
+  const scholarshipLens = research.scholarships[0]
+    ? `${research.scholarships[0].name}: ${research.scholarships[0].realism}`
+    : "No evidence-backed national scholarship record is published for this route.";
 
   return {
     track,
-    fitBand: scoreLabel(score),
-    score,
-    topSubjects,
-    summary,
+    fitBand: tuition.claimKind === "institution-specific-unknown"
+      ? "Programme quote required"
+      : "Country evidence available",
+    score: 0,
+    topSubjects: activeSubject ? [activeSubject] : track.subjectExamples.slice(0, 3),
+    summary: research.decision.fit,
     levelLens,
     subjectLens,
     scholarshipLens,
-    priorityLens: reality.priorityLenses[priority.slug],
-    familyLens: reality.familyAngle,
-    outcomeLens: reality.outcomeLens,
-    workLens: `${reality.workRules} ${reality.payRange}`,
-    watchOut: reality.complianceRisk,
+    priorityLens: `${priority.label}: tuition ${tuition.display}; living ${research.costs.living.display}.`,
+    familyLens: `${research.decision.caution} FX snapshot: ${research.bdtRate.display}.`,
+    outcomeLens: research.postStudy.display,
+    workLens: research.work.display,
+    watchOut: research.decision.risks[0],
     decisionReasons: [
-      `Base ${track.shortLabel.toLowerCase()} fit starts at ${scoreLabel(baseScore).toLowerCase()}.`,
+      `Tuition signal: ${tuition.display}`,
+      `Visa/liquidity signal: ${research.costs.proofOfFunds.display}`,
       levelLens,
       subjectLens,
-      reality.priorityLenses[priority.slug],
     ],
   };
 }
@@ -1523,88 +1498,106 @@ export function getFamilySummary(
   trackValue?: string,
 ): FamilySummary {
   const trackInsight = getCountryTrackInsight(destination, trackValue);
-  const reality = countryRealities[destination.slug];
-
+  const research = getCountryResearch(destination.slug);
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
   return {
-    headline: `${destination.name} is best treated as a ${trackInsight.fitBand.toLowerCase()} for ${trackInsight.track.shortLabel.toLowerCase()} students with a family budget lens.`,
-    totalCostLabel: `Plan around BDT ${destination.annualCostBDT.annualLow.toLocaleString()} to ${destination.annualCostBDT.annualHigh.toLocaleString()} per year before you count on part-time work.`,
-    workLabel: `${reality.workRules} ${reality.payRange}`,
-    outcomeLabel: `${reality.outcomeLens} PR path: ${reality.prLens} Citizenship path: ${reality.citizenshipLens} Mobility after graduation: ${reality.mobilityLens}`,
-    caution: reality.complianceRisk,
-    nextStep:
-      "Shortlist two or three universities only, then pressure-test the city cost and work reality before you fall in love with the ranking.",
+    headline: `${destination.name} for ${trackInsight.track.shortLabel}: ${research.decision.fit}`,
+    totalCostLabel: `${research.costs.tuitionPostgraduate.display}; ${research.costs.living.display}. ${research.bdtRate.display}.`,
+    workLabel: research.work.display,
+    outcomeLabel: research.postStudy.display,
+    caution: research.decision.caution,
+    nextStep: research.nextActions[0],
   };
 }
 
 export function getDestinationOutcomeSnapshot(
   destination: DestinationProfile,
 ): DestinationOutcomeSnapshot {
-  const reality = countryRealities[destination.slug];
+  const research = getCountryResearch(destination.slug);
+  if (!research) {
+    throw new Error(`Missing country research for ${destination.slug}`);
+  }
 
   return {
-    workRules: reality.workRules,
-    payRange: reality.payRange,
-    complianceRisk: reality.complianceRisk,
-    outcomeLens: reality.outcomeLens,
-    prLens: reality.prLens,
-    citizenshipLens: reality.citizenshipLens,
-    mobilityLens: reality.mobilityLens,
+    workRules: research.work.display,
+    payRange:
+      "No earnings estimate is published until attributable source inputs receive human review.",
+    complianceRisk: research.decision.risks.join(" "),
+    outcomeLens: research.postStudy.display,
+    prLens:
+      "Longer-term residence routes must be confirmed against current official rules.",
+    citizenshipLens:
+      "Citizenship pathways are not a planning promise; verify current official rules if relevant.",
+    mobilityLens:
+      "Confirm the current official conditions before assuming post-study mobility.",
   };
 }
 
 export function getTopTracks(destinationSlug: DestinationProfile["slug"]) {
-  const scoreMap = destinationTrackScores[destinationSlug];
-  return [...studyTracks]
-    .sort((left, right) => scoreMap[right.slug] - scoreMap[left.slug])
-    .slice(0, 3);
+  void destinationSlug;
+  return [];
 }
 
 export function buildUniversityDecisionCards(
   destination: DestinationProfile,
   trackValue?: string,
 ): UniversityDecisionCard[] {
-  const track = getTrackOrDefault(trackValue);
-  const reality = countryRealities[destination.slug];
-  const low = destination.annualCostBDT.annualLow;
-  const high = destination.annualCostBDT.annualHigh;
-  const spread = Math.max(high - low, 300000);
+  const track = normalizeTrack(trackValue);
 
-  return destination.universities.map((university, index) => {
-    const signal = universitySignals[university.name];
-    const ratio =
-      signal?.band === "Prestige pick"
-        ? 0.82
-        : signal?.band === "Balanced option"
-          ? 0.62
-          : 0.45;
-    const estimatedFirstYear = Math.round(low + spread * ratio);
-    const costLens = `First-year planning usually lands around BDT ${estimatedFirstYear.toLocaleString()} before city surprises and personal lifestyle choices.`;
+  return destination.universities.map((university) => {
+    const programmeResearch = getUniversityProgrammeResearch(
+      university.name,
+      track,
+    );
+    const costLens =
+      programmeResearch?.tuition.display ??
+      "Add the current programme fee and a city-level living estimate to your own BDT plan before treating this as affordable.";
+
+    if (programmeResearch) {
+      return {
+        name: university.name,
+        city: university.city,
+        band: "Official programme evidence available",
+        strongestSubjects: programmeResearch.specialisations,
+        costLens,
+        internationalStudentSignal: `Checked ${programmeResearch.programmeName} on official university sources.`,
+        partTimeReality:
+          "Do not use expected work income to close the first-year funding gap; verify current authorization separately.",
+        outcomeLens:
+          "Post-study outcomes remain conditional and separate from the programme evidence bundle.",
+        caution:
+          "Recheck the field-level review dates before paying an application fee or deposit.",
+        note:
+          "Programme, language, tuition, application, entry, deposit, and scholarship fields are published with their own official source and review date.",
+      };
+    }
 
     return {
       name: university.name,
       city: university.city,
-      band:
-        signal?.band ??
-        (index === 0
-          ? "Prestige pick"
-          : index === 1
-            ? "Balanced option"
-            : "Value pick"),
-      strongestSubjects:
-        signal?.strongestSubjects ?? defaultTrackSubjects[track.slug],
+      band: "Programme review required",
+      strongestSubjects: ["Confirm current official programme availability."],
       costLens,
       internationalStudentSignal:
-        signal?.internationalStudentSignal ??
-        "Adequate international student presence",
-      partTimeReality: `${reality.workRules} ${signal?.cityAngle ?? university.note}`,
-      outcomeLens: reality.outcomeLens,
-      caution: reality.complianceRisk,
-      note: university.note,
+        "Planning prompt — verify the current programme and student-support pages.",
+      partTimeReality:
+        "Verify current official work conditions before counting on income in the plan.",
+      outcomeLens:
+        "Post-study outcomes are conditional; verify the current official route before relying on one.",
+      caution:
+        "Do not make a financial commitment until programme, funding, and current official policy checks are complete.",
+      note:
+        "No university-specific assessment is published without current official evidence.",
     };
   });
 }
 
-export function getRankedDestinationMatches(
+// This returns the launch catalogue in its supplied order. It intentionally does
+// not score, sort, or budget-rank destinations; a student chooses the routes to
+// compare after reviewing current evidence.
+export function getDestinationResearchRoutes(
   destinations: DestinationProfile[],
   trackValue?: string,
   priorityValue?: string,
@@ -1612,8 +1605,6 @@ export function getRankedDestinationMatches(
   levelValue?: string,
   subjectValue?: string,
 ): DestinationDecisionMatch[] {
-  const priority = getPriorityOrDefault(priorityValue);
-
   return destinations
     .map((destination) => {
       const insight = getCountryTrackInsight(
@@ -1623,41 +1614,20 @@ export function getRankedDestinationMatches(
         levelValue,
         subjectValue,
       );
-      const fitsBudget =
-        budget === 0 || destination.annualCostBDT.annualLow <= budget;
-      const withinBudget =
-        budget > 0 && destination.annualCostBDT.annualHigh <= budget;
-      const budgetBonus =
-        priority.slug === "affordability"
-          ? withinBudget
-            ? 14
-            : fitsBudget
-              ? 7
-              : 0
-          : withinBudget
-            ? 6
-            : fitsBudget
-              ? 3
-              : 0;
-      const lowCostBonus =
-        destination.annualCostBDT.annualLow <= 2200000
-          ? priority.slug === "affordability"
-            ? 6
-            : 2
-          : destination.annualCostBDT.annualLow <= 2800000 &&
-              priority.slug === "affordability"
-            ? 2
-            : 0;
-      const scholarshipBonus =
-        priority.slug === "scholarships"
-          ? (scholarshipPracticalityScores[destination.slug] ?? 2) * 4
+      const assessment = getBudgetAssessment(destination.slug, levelValue ?? "Masters", budget);
+      const fitsBudget = assessment.status === "plausible";
+      const withinBudget = fitsBudget;
+      const score = assessment.status === "plausible"
+        ? 2
+        : assessment.status === "programme-quote-required"
+          ? 1
           : 0;
-      const priorityBonus =
-        priority.slug === "scholarships"
-          ? 0
-          : (priorityDecisionBoosts[priority.slug]?.[destination.slug] ?? 0) * 3;
-      const score =
-        insight.score * 10 + budgetBonus + lowCostBonus + scholarshipBonus + priorityBonus;
+
+      insight.decisionReasons.unshift(
+        assessment.planningFloorBdt
+          ? `${assessment.label}: sourced planning floor ${formatBdtCompact(assessment.planningFloorBdt)} before institution-specific charges.`
+          : `${assessment.label}: ${assessment.explanation}`,
+      );
 
       return {
         destination,
@@ -1668,4 +1638,28 @@ export function getRankedDestinationMatches(
       };
     })
     .sort((left, right) => right.score - left.score);
+}
+
+export function getStudentSelectedDestinationRoutes(
+  routes: DestinationDecisionMatch[],
+  selectedSlugs: string[],
+  maximum = 3,
+) {
+  const routeBySlug = new Map(
+    routes.map((route) => [route.destination.slug, route]),
+  );
+  const seen = new Set<string>();
+
+  return selectedSlugs
+    .filter((slug) => {
+      if (seen.has(slug)) {
+        return false;
+      }
+
+      seen.add(slug);
+      return true;
+    })
+    .slice(0, maximum)
+    .map((slug) => routeBySlug.get(slug))
+    .filter((route): route is DestinationDecisionMatch => Boolean(route));
 }

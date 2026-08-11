@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
-import { getStudyTrack } from "@/lib/decision-data";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
 import {
   parseUniversityShortlistEntries,
   UNIVERSITY_SHORTLIST_EVENT,
@@ -18,29 +16,17 @@ type UniversityBrowserProps = {
   showDestinationFilter?: boolean;
 };
 
-const bandOptions = [
-  "All bands",
-  "Prestige pick",
-  "Balanced option",
-  "Value pick",
-] as const;
-
-const proofOptions = [
-  "All evidence levels",
-  "Official subject-backed",
-  "Needs deeper subject proof",
-] as const;
+const reviewOptions = ["All review states", "Programme review required"] as const;
 
 export function UniversityBrowser({
   universities,
   track,
   showDestinationFilter = true,
 }: UniversityBrowserProps) {
-  const selectedTrack = getStudyTrack(track);
   const [query, setQuery] = useState("");
-  const [band, setBand] = useState<(typeof bandOptions)[number]>("All bands");
-  const [proof, setProof] =
-    useState<(typeof proofOptions)[number]>("All evidence levels");
+  const [reviewState, setReviewState] = useState<(typeof reviewOptions)[number]>(
+    "All review states",
+  );
   const [destination, setDestination] = useState("All countries");
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
@@ -70,48 +56,14 @@ export function UniversityBrowser({
     [universities],
   );
 
-  const trackReadySlugs = useMemo(
-    () =>
-      new Set(
-        universities
-          .filter((university) =>
-            Boolean(
-              getUniversityTrackOfficialInsight(
-                university.name,
-                selectedTrack.slug,
-              ),
-            ),
-          )
-          .map((university) => university.slug),
-      ),
-    [selectedTrack.slug, universities],
-  );
-
-  const trackReadyDestinations = useMemo(
-    () =>
-      new Set(
-        universities
-          .filter((university) => trackReadySlugs.has(university.slug))
-          .map((university) => university.destinationName),
-      ),
-    [trackReadySlugs, universities],
-  );
-
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
 
     return universities
-      .map((university, index) => ({
-        university,
-        index,
-        hasTrackProof: trackReadySlugs.has(university.slug),
-      }))
-      .filter(({ university, hasTrackProof }) => {
-        const bandMatch = band === "All bands" || university.band === band;
-        const proofMatch =
-          proof === "All evidence levels" ||
-          (proof === "Official subject-backed" && hasTrackProof) ||
-          (proof === "Needs deeper subject proof" && !hasTrackProof);
+      .map((university, index) => ({ university, index }))
+      .filter(({ university }) => {
+        const reviewMatch =
+          reviewState === "All review states" || university.band === reviewState;
         const destinationMatch =
           destination === "All countries" ||
           university.destinationName === destination;
@@ -119,20 +71,13 @@ export function UniversityBrowser({
           !q ||
           university.name.toLowerCase().includes(q) ||
           university.destinationName.toLowerCase().includes(q) ||
-          university.city.toLowerCase().includes(q) ||
-          university.strongestSubjects.some((subject) =>
-            subject.toLowerCase().includes(q),
-          );
+          university.city.toLowerCase().includes(q);
 
-        return bandMatch && proofMatch && destinationMatch && queryMatch;
+        return reviewMatch && destinationMatch && queryMatch;
       })
-      .sort(
-        (left, right) =>
-          Number(right.hasTrackProof) - Number(left.hasTrackProof) ||
-          left.index - right.index,
-      )
+      .sort((left, right) => left.index - right.index)
       .map(({ university }) => university);
-  }, [band, deferredQuery, destination, proof, trackReadySlugs, universities]);
+  }, [deferredQuery, destination, reviewState, universities]);
 
   const compareItems = useMemo(
     () =>
@@ -168,45 +113,28 @@ export function UniversityBrowser({
         >
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--muted)]">
-              Search by university, city, or subject
+              Search by university or city
             </span>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try Munich, MBA, AI, or Public Health"
+              placeholder="Try Munich or Toronto"
               className="soft-field"
             />
           </label>
 
           <label className="space-y-2">
             <span className="text-sm font-semibold text-[var(--muted)]">
-              Lens
+              Review state
             </span>
             <select
-              value={band}
+              value={reviewState}
               onChange={(event) =>
-                setBand(event.target.value as (typeof bandOptions)[number])
+                setReviewState(event.target.value as (typeof reviewOptions)[number])
               }
               className="soft-field"
             >
-              {bandOptions.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-          </label>
-
-          <label className="space-y-2">
-            <span className="text-sm font-semibold text-[var(--muted)]">
-              Proof level
-            </span>
-            <select
-              value={proof}
-              onChange={(event) =>
-                setProof(event.target.value as (typeof proofOptions)[number])
-              }
-              className="soft-field"
-            >
-              {proofOptions.map((option) => (
+              {reviewOptions.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
@@ -232,11 +160,8 @@ export function UniversityBrowser({
 
         <div className="mt-4 flex flex-wrap gap-2 md:mt-5">
           <span className="chip">{filtered.length} university options</span>
-          <span className="chip">{trackReadySlugs.size} officially backed for {selectedTrack.shortLabel.toLowerCase()}</span>
-          <span className="chip">{trackReadyDestinations.size} countries already have subject-proof</span>
-          <span className="chip">Track-aware shortlist</span>
+          <span className="chip">Official programme review required</span>
           <span className="chip">Select up to 3 to compare</span>
-          <span className="chip">Official subject-backed options rise first</span>
           <span className="chip">{savedSlugs.length} saved for family review</span>
           {savedSlugs.length ? (
             <Link href="/shortlist" className="cta-secondary cta-sm w-full sm:w-auto">
@@ -246,12 +171,9 @@ export function UniversityBrowser({
         </div>
 
         <div className="mt-4 rounded-[1.25rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4 text-sm leading-7 text-[var(--muted)] md:mt-5 md:rounded-[1.5rem] md:p-5 md:leading-8">
-          <strong className="font-semibold text-[var(--foreground)]">
-            What this proof filter means:
-          </strong>{" "}
-          options marked as officially backed already have a university-level program signal for{" "}
-          {selectedTrack.shortLabel.toLowerCase()}. The rest may still be useful, but they need
-          deeper subject-specific verification before you treat them as the safest shortlist bets.
+          University cards are planning prompts, not verified programme profiles.
+          Open the university&apos;s official page to confirm current programme,
+          admissions, funding, and ranking details before saving a final choice.
         </div>
       </section>
 
@@ -313,13 +235,7 @@ export function UniversityBrowser({
       ) : null}
 
       <div className="grid gap-4 md:gap-5 xl:grid-cols-2">
-        {filtered.map((university, index) => {
-          const trackInsight = getUniversityTrackOfficialInsight(
-            university.name,
-            selectedTrack.slug,
-          );
-
-          return (
+        {filtered.map((university, index) => (
             <article
               key={university.slug}
               className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[1.95rem] md:p-7"
@@ -330,7 +246,7 @@ export function UniversityBrowser({
                     #{index + 1}
                   </div>
                   <div>
-                    <p className="kicker-stat">Current shortlist rank</p>
+                    <p className="kicker-stat">Listed option</p>
                     <h2 className="display-copy text-[1.7rem] font-semibold leading-[1.08] sm:text-2xl">
                       {university.name}
                     </h2>
@@ -340,10 +256,7 @@ export function UniversityBrowser({
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="chip">{university.rankingSnapshotLabel}</span>
-                  {university.rankingFallbackLabel ? (
-                    <span className="chip">{university.rankingFallbackLabel}</span>
-                  ) : null}
+                  <span className="chip">Planning profile</span>
                 </div>
               </div>
 
@@ -354,38 +267,21 @@ export function UniversityBrowser({
                     <span className="chip">
                       {university.internationalStudentSignal}
                     </span>
-                    {trackInsight ? (
-                      <span className="chip">
-                        Official {selectedTrack.shortLabel} signal
-                      </span>
-                    ) : null}
                   </div>
 
                   <p className="mt-4 text-sm leading-8">{university.verdict}</p>
                   <div className="mt-4 rounded-[1.3rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
-                      Ranking board
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {university.rankingBadges.slice(0, 3).map((badge) => (
-                        <span key={badge} className="chip">
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="mt-3 text-sm leading-8">
-                      {university.rankingBenchmarkHeadline}
+                      Ranking verification
                     </p>
                     <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
-                      {university.rankingSourceLine}
-                    </p>
-                    <p className="mt-2 text-sm leading-8 text-[var(--muted)]">
-                      {university.rankingLabel}
+                      Check current publisher and university pages before using a
+                      ranking in your decision.
                     </p>
                   </div>
 
                   <p className="mt-5 text-sm leading-8 text-[var(--muted)]">
-                    Strongest for: {university.strongestSubjects.join(", ")}
+                    Programme review: {university.strongestSubjects.join(", ")}
                   </p>
                   <p className="mt-3 text-sm leading-8 text-[var(--muted)]">
                     {university.totalCostLabel}
@@ -409,24 +305,11 @@ export function UniversityBrowser({
                     </p>
                   </div>
 
-                  {trackInsight ? (
-                    <div className="rounded-[1.35rem] border border-[rgba(183,101,40,0.14)] bg-[rgba(183,101,40,0.08)] p-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--brand)]">
-                        Why this looks strong for{" "}
-                        {selectedTrack.shortLabel.toLowerCase()}
-                      </p>
-                      <p className="mt-2 text-sm leading-8">
-                        {trackInsight.summary}
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="rounded-[1.35rem] border border-dashed border-[var(--line)] bg-[rgba(255,255,255,0.68)] p-4 text-sm leading-8 text-[var(--muted)]">
-                      This option is still in the mix for cost, brand, or country
-                      logic, but it does not yet have a university-level official{" "}
-                      {selectedTrack.shortLabel.toLowerCase()} signal in the current
-                      research layer.
-                    </div>
-                  )}
+                  <div className="rounded-[1.35rem] border border-dashed border-[var(--line)] bg-[rgba(255,255,255,0.68)] p-4 text-sm leading-8 text-[var(--muted)]">
+                    This is a planning shortlist prompt. Confirm current programme,
+                    admissions, funding, and ranking details on the university&apos;s
+                    official pages before making a final decision.
+                  </div>
                 </div>
               </div>
 
@@ -458,11 +341,14 @@ export function UniversityBrowser({
                     ? "Remove from compare"
                     : "Add to compare"}
                 </button>
-                <UniversityShortlistButton slug={university.slug} compact />
+                <UniversityShortlistButton
+                  slug={university.slug}
+                  compact
+                  evidenceSnapshot={university.programmeEvidenceSnapshot}
+                />
               </div>
             </article>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

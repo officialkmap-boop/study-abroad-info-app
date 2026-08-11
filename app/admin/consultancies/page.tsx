@@ -20,7 +20,7 @@ export default function AdminConsultanciesPage() {
       </div>
 
       <div className="space-y-4">
-        {consultancyClaims.map((claim) => (
+        {consultancyClaims.length ? consultancyClaims.map((claim) => (
           <article key={claim.id} className="reading-panel rounded-[2rem] p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
@@ -40,7 +40,12 @@ export default function AdminConsultanciesPage() {
               <p className="text-sm leading-7 text-[var(--foreground)]">{claim.note}</p>
             </div>
           </article>
-        ))}
+        )) : (
+          <p className="reading-panel rounded-[2rem] p-6 text-[var(--muted)]">
+            No verified consultancy claims are stored. Keep the optional directory
+            disabled until real evidence can be reviewed.
+          </p>
+        )}
       </div>
     </section>
   );

@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { getSafeInternalPath } from "@/lib/redirects";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const nextPath = url.searchParams.get("next") || "/shortlist";
+  const nextPath = getSafeInternalPath(url.searchParams.get("next"), "/shortlist");
   const supabase = await getSupabaseServerClient();
 
   if (!supabase || !code) {

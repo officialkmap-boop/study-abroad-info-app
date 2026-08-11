@@ -1,16 +1,8 @@
 import { HomeLanding } from "@/components/home-landing";
-import {
-  communityPosts,
-  destinationProfiles,
-  scholarshipListings,
-} from "@/lib/site-data";
+import { getRequestLocale } from "@/lib/locale.server";
 
-export default function Home() {
-  return (
-    <HomeLanding
-      communityPosts={communityPosts}
-      destinations={destinationProfiles}
-      scholarships={scholarshipListings}
-    />
-  );
+export default async function Home() {
+  const locale = await getRequestLocale();
+
+  return <HomeLanding locale={locale} />;
 }

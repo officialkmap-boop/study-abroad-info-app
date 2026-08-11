@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { MotionReveal } from "@/components/motion-reveal";
 import { UniversityCompareShortlistStatus } from "@/components/university-compare-shortlist-status";
+import { UniversityProgrammeComparison } from "@/components/university-programme-comparison";
 import { UniversityShortlistButton } from "@/components/university-shortlist-button";
 import { getStudyTrack, normalizeTrack } from "@/lib/decision-data";
-import { getUniversityTrackOfficialInsight } from "@/lib/university-track-official-insights";
+import { getRequestLocale } from "@/lib/locale.server";
+import { getMainCopy } from "@/lib/main-copy";
 import { getUniversitiesBySlugs } from "@/lib/university-data";
+import {
+  getProgrammeEvidenceSnapshot,
+  getUniversityProgrammeResearch,
+} from "@/lib/university-programme-research";
 
 export const metadata = {
   title: "Compare universities",
   description:
-    "Compare shortlisted universities side by side by subject fit, cost, work reality, and family-fit signals.",
+    "Compare shortlisted universities using programme, cost, scholarship, and official-policy research prompts.",
 };
 
 type CompareUniversitiesPageProps = {
@@ -22,6 +28,8 @@ type CompareUniversitiesPageProps = {
 export default async function CompareUniversitiesPage({
   searchParams,
 }: CompareUniversitiesPageProps) {
+  const locale = await getRequestLocale();
+  const copy = getMainCopy(locale);
   const resolvedSearchParams = await searchParams;
   const track = normalizeTrack(resolvedSearchParams?.track);
   const selectedTrack = getStudyTrack(track);
@@ -30,14 +38,7 @@ export default async function CompareUniversitiesPage({
       ?.split(",")
       .map((item) => item.trim())
       .filter(Boolean) ?? [];
-  const comparedUniversities = getUniversitiesBySlugs(slugs.slice(0, 3), track).map(
-    (university) => ({
-      university,
-      trackInsight: getUniversityTrackOfficialInsight(university.name, track),
-    }),
-  );
-  const universities = comparedUniversities.map((item) => item.university);
-  const trackReadyOptions = comparedUniversities.filter((item) => item.trackInsight);
+  const universities = getUniversitiesBySlugs(slugs.slice(0, 3), track);
 
   return (
     <MotionReveal>
@@ -55,21 +56,17 @@ export default async function CompareUniversitiesPage({
         </div>
 
         <div className="mt-6 max-w-4xl" data-motion-item data-motion-accent>
-          <span className="section-label">University compare</span>
+          <span className="section-label">{copy.compareUniversities.eyebrow}</span>
           <h1 className="display-copy mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
-            Compare the shortlist before another tab steals your attention.
+            {copy.compareUniversities.title}
           </h1>
           <p className="hero-subcopy mt-5">
-            This view is here for the family conversation. Put the serious options
-            side by side, then ask which one still feels honest once subject fit,
-            first-year cost, work reality, and long-term outcome are read together.
+            {copy.compareUniversities.intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <span className="chip">{selectedTrack.label}</span>
             <span className="chip">{universities.length} university options selected</span>
-            <span className="chip">
-              {trackReadyOptions.length} with official {selectedTrack.shortLabel} signals
-            </span>
+            <span className="chip">Verify programme details on official pages</span>
           </div>
         </div>
 
@@ -82,29 +79,15 @@ export default async function CompareUniversitiesPage({
               <article className="signal-panel rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <span className="section-label">Track read</span>
                 <h2 className="display-copy mt-5 text-2xl font-semibold">
-                  Read the shortlist through the subject, not just the logo.
+                  {copy.compareUniversities.readTitle}
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
-                  For {selectedTrack.label.toLowerCase()}, the stronger choice is not
-                  always the loudest global brand. Look for which university gives you
-                  the clearest official program signal, a believable cost story, and a
-                  work or outcome path that still makes sense after the excitement wears
-                  off.
+                  {copy.compareUniversities.readBody}
                 </p>
-                {trackReadyOptions.length ? (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {trackReadyOptions.map(({ university }) => (
-                      <span key={university.slug} className="chip">
-                        {university.name} is officially track-backed
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
-                    These options are still comparable, but none of them has a
-                    dedicated official program note for this track yet.
-                  </p>
-                )}
+                <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
+                  Compare the planning lenses here, then verify programme-specific
+                  requirements directly with each university before you decide.
+                </p>
                 <UniversityCompareShortlistStatus
                   mode="summary"
                   slug=""
@@ -114,7 +97,7 @@ export default async function CompareUniversitiesPage({
 
               <article className="leaderboard-row rounded-[1.6rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6">
                 <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                  Compare with discipline
+                  {copy.compareUniversities.disciplineTitle}
                 </p>
                 <ul className="mt-4 space-y-3 text-sm leading-7 text-[var(--foreground)]">
                   <li>- Ask which option is best for this subject, not just best overall.</li>
@@ -127,7 +110,17 @@ export default async function CompareUniversitiesPage({
             </section>
 
             <div className="mt-10 grid gap-4 md:gap-5 xl:grid-cols-3" data-motion-item>
-            {comparedUniversities.map(({ university, trackInsight }) => (
+            {universities.map((university) => {
+              const programmeResearch = getUniversityProgrammeResearch(
+                university.name,
+                track,
+              );
+              const evidenceSnapshot = getProgrammeEvidenceSnapshot(
+                university.name,
+                track,
+              );
+
+              return (
               <article
                 key={university.slug}
                 className="leaderboard-row rounded-[1.45rem] p-4 sm:p-5 md:rounded-[2rem] md:p-6"
@@ -148,72 +141,55 @@ export default async function CompareUniversitiesPage({
                 </div>
 
                 <div className="mt-4 space-y-3 text-sm md:mt-5 md:space-y-4">
+                  {programmeResearch ? (
+                    <UniversityProgrammeComparison research={programmeResearch} />
+                  ) : (
+                    <div className="rounded-[1.4rem] border border-dashed border-[var(--line)] bg-white/70 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                        Research lead only
+                      </p>
+                      <p className="mt-2 leading-7 text-[var(--muted)]">
+                        This profile is not comparison-ready because its current programme,
+                        fee, entry, application, deposit, and scholarship fields have not
+                        completed official review.
+                      </p>
+                    </div>
+                  )}
                   <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       Best for
                     </p>
                     <p className="mt-2 leading-7">{university.bestFor}</p>
                   </div>
-                  {trackInsight ? (
-                    <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
-                      <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                        Why this looks strong for {selectedTrack.shortLabel}
-                      </p>
-                      <p className="mt-2 leading-7">{trackInsight.summary}</p>
-                      <ul className="mt-3 space-y-2 leading-7 text-[var(--foreground)]">
-                        {trackInsight.highlights.slice(0, 2).map((highlight) => (
-                          <li key={highlight}>- {highlight}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
                   <div className="rank-board rounded-[1.4rem] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Ranking lens
+                      Ranking verification
                     </p>
-                    <p className="mt-3 text-2xl font-semibold">{university.rankingSnapshotLabel}</p>
                     <p className="mt-2 leading-7 text-[var(--muted)]">
-                      {university.rankingSourceLine}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {university.rankingFallbackLabel ? (
-                        <span className="chip">{university.rankingFallbackLabel}</span>
-                      ) : null}
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {university.rankingBadges.slice(0, 3).map((badge) => (
-                        <span key={badge} className="chip">
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="mt-2 leading-7">{university.rankingBenchmarkHeadline}</p>
-                    <p className="mt-2 leading-7">{university.rankingLens}</p>
-                    <p className="mt-2 leading-7 text-[var(--muted)]">
-                      {university.rankingLabel}
+                      Check current publisher and university pages before using a
+                      ranking in your decision.
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Cost lens
-                    </p>
-                    <p className="mt-2 leading-7">{university.totalCostLabel}</p>
-                    <p className="mt-2 leading-7 text-[var(--muted)]">
-                      {university.livingCostLabel}
-                    </p>
-                  </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Scholarship lens
-                    </p>
-                    <p className="mt-2 leading-7">{university.scholarshipRealityHeadline}</p>
-                    <p className="mt-2 leading-7">{university.scholarshipCompetitiveness}</p>
-                    <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
-                      {university.scholarshipPlaybook.slice(0, 2).map((item) => (
-                        <li key={item}>- {item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {!programmeResearch ? (
+                    <>
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                          Cost research required
+                        </p>
+                        <p className="mt-2 leading-7">{university.totalCostLabel}</p>
+                        <p className="mt-2 leading-7 text-[var(--muted)]">
+                          {university.livingCostLabel}
+                        </p>
+                      </div>
+                      <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
+                        <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                          Scholarship research required
+                        </p>
+                        <p className="mt-2 leading-7">{university.scholarshipRealityHeadline}</p>
+                        <p className="mt-2 leading-7">{university.scholarshipCompetitiveness}</p>
+                      </div>
+                    </>
+                  ) : null}
                   <div className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(255,255,255,0.76)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       City and housing
@@ -235,17 +211,22 @@ export default async function CompareUniversitiesPage({
                       {university.outcomeLens}
                     </p>
                   </div>
-                  <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
-                    <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
-                      Student pulse
-                    </p>
-                    <p className="mt-2 leading-7">{university.communityPulse}</p>
-                    <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
-                      {university.communityHighlights.slice(0, 2).map((item) => (
-                        <li key={item}>- {item}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {university.communityHighlights.length ? (
+                    <div className="rounded-[1.4rem] border border-[var(--line)] bg-[var(--brand-soft)] p-4">
+                      <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
+                        Community signals, not official facts
+                      </p>
+                      <p className="mt-2 leading-7 text-[var(--muted)]">
+                        Use these as prompts for questions, not proof of fees,
+                        admissions, work rights, or outcomes.
+                      </p>
+                      <ul className="mt-3 space-y-2 leading-7 text-[var(--muted)]">
+                        {university.communityHighlights.slice(0, 2).map((item) => (
+                          <li key={item}>- {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                   <UniversityCompareShortlistStatus slug={university.slug} />
                   <div className="rounded-[1.4rem] border border-[rgba(155,61,45,0.18)] bg-[rgba(155,61,45,0.06)] p-4">
                     <p className="text-xs uppercase tracking-[0.16em] text-[var(--danger)]">
@@ -274,10 +255,16 @@ export default async function CompareUniversitiesPage({
                   >
                     Open country page
                   </Link>
-                  <UniversityShortlistButton slug={university.slug} compact />
+                  <UniversityShortlistButton
+                    slug={university.slug}
+                    compact
+                    evidenceSnapshot={evidenceSnapshot}
+                    locale={locale}
+                  />
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           </>
         ) : (

@@ -1,0 +1,112 @@
+name: Verify and deploy studyjatra
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'graphify-out/**']
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'graphify-out/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: studyjatra-production
+  cancel-in-progress: false
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - name: Reject stale or non-main deployment
+        if: github.event_name != 'pull_request'
+        run: |
+          git fetch origin main --depth=1
+          test "$GITHUB_SHA" = "$(git rev-parse origin/main)"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Migrate CI database
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          DATABASE_TEST_ADMIN_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+        run: npm run db:migrate
+      - name: Test with real PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          DATABASE_TEST_ADMIN_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+        run: npm test
+      - name: Static verification
+        run: |
+          npm run typecheck --if-present
+          npm run lint --if-present -- --max-warnings=0
+          npm run audit:prod
+      - name: Build release once
+        run: npm run build:release
+      - name: Configure Hostever SSH
+        if: github.event_name != 'pull_request'
+        env:
+          HOSTEVER_KNOWN_HOSTS: ${{ secrets.HOSTEVER_KNOWN_HOSTS }}
+          HOSTEVER_SSH_KEY: ${{ secrets.HOSTEVER_SSH_KEY }}
+        run: |
+          test -n "$HOSTEVER_KNOWN_HOSTS"
+          test -n "$HOSTEVER_SSH_KEY"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$HOSTEVER_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          printf '%s\n' "$HOSTEVER_SSH_KEY" > "$HOME/.ssh/hostever"
+          chmod 600 "$HOME/.ssh/known_hosts" "$HOME/.ssh/hostever"
+      - name: Upload and activate exactly once
+        if: github.event_name != 'pull_request'
+        env:
+          HOSTEVER_HOST: ${{ vars.HOSTEVER_SSH_HOST }}
+          HOSTEVER_PORT: ${{ vars.HOSTEVER_SSH_PORT || '22' }}
+          HOSTEVER_USER: ${{ vars.HOSTEVER_SSH_USER }}
+          HOSTEVER_REMOTE_ROOT: ${{ vars.HOSTEVER_REMOTE_ROOT }}
+          HOSTEVER_PROCESS_GATE: ${{ vars.HOSTEVER_MAX_PROCESSES || '120' }}
+        run: |
+          test -n "$HOSTEVER_HOST"
+          test -n "$HOSTEVER_USER"
+          test -n "$HOSTEVER_REMOTE_ROOT"
+          [[ "$HOSTEVER_REMOTE_ROOT" =~ ^/home/[A-Za-z0-9._-]+/studyjatra$ ]]
+          case "$HOSTEVER_PROCESS_GATE" in (*[!0-9]*|'') exit 1;; esac
+          SSH_ARGS=(-i "$HOME/.ssh/hostever" -p "$HOSTEVER_PORT" -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3)
+          SHORT_SHA="${GITHUB_SHA:0:12}"
+          ARCHIVE="artifacts/studyjatra-${SHORT_SHA}.tar.gz"
+          CHECKSUM="$(sha256sum "$ARCHIVE" | awk '{print $1}')"
+          COUNT="$(ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "ps -u '$HOSTEVER_USER' -L --no-headers 2>/dev/null | wc -l")"
+          case "$COUNT" in (*[!0-9]*|'') exit 1;; esac
+          echo "Hostever process/thread count before deploy: $COUNT/$HOSTEVER_PROCESS_GATE"
+          test "$COUNT" -lt "$HOSTEVER_PROCESS_GATE"
+          ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "mkdir -p '$HOSTEVER_REMOTE_ROOT/incoming'"
+          scp -i "$HOME/.ssh/hostever" -P "$HOSTEVER_PORT" -o BatchMode=yes -o ConnectTimeout=15 "$ARCHIVE" scripts/deploy/hostever.sh "$HOSTEVER_USER@$HOSTEVER_HOST:$HOSTEVER_REMOTE_ROOT/incoming/"
+          ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "bash '$HOSTEVER_REMOTE_ROOT/incoming/hostever.sh' '$HOSTEVER_REMOTE_ROOT/incoming/studyjatra-${SHORT_SHA}.tar.gz' '$CHECKSUM' '$GITHUB_SHA' '$HOSTEVER_PROCESS_GATE' '$HOSTEVER_REMOTE_ROOT'"
+      - name: Verify exact production release
+        if: github.event_name != 'pull_request'
+        run: |
+          for attempt in $(seq 1 18); do
+            if body="$(curl -4 --compressed --fail --show-error --silent --max-time 15 -H 'Accept: application/json' 'https://studyjatra.bandb.academy/api/health?release='${GITHUB_SHA}')"; then
+              printf '%s' "$body" |
+                jq -e --arg release "$GITHUB_SHA" '.status=="ok" and .database=="ok" and .release==$release' >/dev/null && exit 0
+            fi
+            sleep 10
+          done
+          exit 1

@@ -15,13 +15,20 @@
 
 # next.js
 /.next/
+/.open-next/
+/.sites-bundle/
+/.wrangler/
 /out/
+/dist/
 
 # local nested workspace copy
 /study-abroad-info-app/
 
 # production
 /build
+/artifacts/
+/backups/
+/.release-staging/
 
 # misc
 .DS_Store
@@ -45,3 +52,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.gstack/
+
+# account-specific ChatGPT Sites hosting linkage
+/.openai/hosting.json
+
+# generated local knowledge graph
+/graphify-out/

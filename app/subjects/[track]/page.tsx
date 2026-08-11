@@ -5,11 +5,11 @@ import { MotionReveal } from "@/components/motion-reveal";
 import { SubjectTrackGrid } from "@/components/subject-track-grid";
 import {
   buildUniversityDecisionCards,
-  getRankedDestinationMatches,
+  getDestinationResearchRoutes,
   studyTracks,
   type StudyTrackSlug,
 } from "@/lib/decision-data";
-import { destinationProfiles } from "@/lib/site-data";
+import { getLaunchDestinationProfiles } from "@/lib/site-data";
 
 const trackNotes: Record<
   StudyTrackSlug,
@@ -125,13 +125,13 @@ export default async function SubjectTrackPage({ params }: PageProps) {
   }
 
   const notes = trackNotes[selectedTrack.slug];
-  const rankedDestinations = getRankedDestinationMatches(
-    destinationProfiles,
+  const researchRoutes = getDestinationResearchRoutes(
+    getLaunchDestinationProfiles(),
     selectedTrack.slug,
     "career",
   ).slice(0, 4);
 
-  const universitySpotlight = rankedDestinations.flatMap(({ destination }) =>
+  const universitySpotlight = researchRoutes.flatMap(({ destination }) =>
     buildUniversityDecisionCards(destination, selectedTrack.slug)
       .slice(0, 1)
       .map((card) => ({
@@ -221,14 +221,14 @@ export default async function SubjectTrackPage({ params }: PageProps) {
 
         <section className="mt-12" data-motion-item>
           <div className="mb-6 max-w-3xl">
-            <span className="section-label">Countries to inspect first</span>
+            <span className="section-label">Launch countries to review</span>
             <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
-              The best starting countries for {selectedTrack.shortLabel.toLowerCase()} are not always the most famous ones.
+              Review current programme evidence before treating a country as a {selectedTrack.shortLabel.toLowerCase()} fit.
             </h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {rankedDestinations.map(({ destination, insight, fitsBudget }) => (
+            {researchRoutes.map(({ destination, insight }) => (
               <Link
                 key={destination.slug}
                 href={{
@@ -240,7 +240,7 @@ export default async function SubjectTrackPage({ params }: PageProps) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="chip">{insight.fitBand}</span>
                   <span className="text-sm font-semibold text-[var(--muted)]">
-                    {fitsBudget ? "Budget-feasible path" : "Needs a stronger budget story"}
+                    Cost plan required
                   </span>
                 </div>
                 <h3 className="display-copy mt-4 text-2xl font-semibold">
@@ -250,7 +250,7 @@ export default async function SubjectTrackPage({ params }: PageProps) {
                   {insight.summary}
                 </p>
                 <p className="mt-3 text-sm leading-7">
-                  Best lanes: {insight.topSubjects.join(", ")}
+                  Programme review: {insight.subjectLens}
                 </p>
               </Link>
             ))}
@@ -261,7 +261,7 @@ export default async function SubjectTrackPage({ params }: PageProps) {
           <div className="mb-6 max-w-3xl">
             <span className="section-label">University spotlight</span>
             <h2 className="display-copy mt-4 text-4xl font-semibold tracking-tight">
-              One first-look university from each strong country
+              One first-look university from each launch country
             </h2>
           </div>
 
@@ -281,7 +281,7 @@ export default async function SubjectTrackPage({ params }: PageProps) {
                   <span className="chip">{university.band}</span>
                 </div>
                 <p className="mt-4 text-sm leading-7">
-                  Strongest for: {university.strongestSubjects.join(", ")}
+                  Programme review: {university.strongestSubjects.join(", ")}
                 </p>
                 <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                   {university.costLens}

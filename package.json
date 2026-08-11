@@ -4,28 +4,44 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build:next",
+    "build:next": "next build",
+    "build:release": "npm run build:next && node scripts/hostever/build-release.mjs",
+    "db:migrate": "node scripts/db/migrate.mjs",
+    "db:backup": "node scripts/db/backup.mjs",
+    "build:sites": "npm run build:next && opennextjs-cloudflare build --skipNextBuild && node scripts/prepare-sites-runtime.mjs",
     "start": "next start",
     "lint": "eslint",
-    "scrape:official-sources": "node scripts/scrape-official-sources.mjs"
+    "typecheck": "tsc --noEmit",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "test": "tsx --test tests/**/*.test.ts",
+    "scrape:official-sources": "tsx scripts/scrape-official-sources.mjs",
+    "approve:official-source": "tsx scripts/approve-official-source.mjs",
+    "smoke:production-routes": "node scripts/smoke-production-routes.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.3",
+    "better-auth": "^1.6.26",
     "gsap": "^3.15.0",
-    "next": "16.2.4",
+    "next": "16.3.0",
+    "pg": "^8.23.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.21.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.3.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.1",
+    "typescript": "^5",
+    "wrangler": "^4.112.0"
   }
 }

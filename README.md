@@ -1,71 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudyJatra
 
-## Getting Started
+Bangladesh-first study-abroad decision support. Public destination,
+scholarship, and policy guidance is source-gated: failed, stale, and changed
+checks do not support published claims.
 
-First, run the development server:
+## Local checks
+
+Install dependencies, then run the same checks expected before a release:
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run build:next
+npm run smoke:production-routes
+```
+
+To run locally:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Refresh official source snapshots
 
-The app includes a repeatable scraper for the official country sources used in the
-method and admin pages.
+The source refresh writes a checked artifact to
+`data/external-source-snapshots.scraped.json`:
 
 ```powershell
 Set-Location "E:\codex projects\Study Abroad Info web app"
 & 'C:\Program Files\nodejs\npm.cmd' run scrape:official-sources
 ```
 
-The command writes the refreshed results to:
+Failed or changed checks require human review; they are not public facts.
+After independently reading an initial or changed official page, record that
+review in the refresh pull request with:
 
-`data/external-source-snapshots.scraped.json`
-
-If PowerShell blocks `npm`, use `npm.cmd` as shown above instead of the `npm`
-shortcut.
-
-## Persistence setup
-
-The launch-ready persistence layer expects Supabase environment variables in
-`.env.local` or Vercel project settings:
-
-```dotenv
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+```bash
+npm run approve:official-source -- --id <source-id> --confirm-official-review
 ```
 
-Apply the starter schema in:
+The helper refuses failed checks and only records the checked page's current
+hash. Run the refresh again before merging to confirm that hash still matches.
 
-`supabase/migrations/20260419_launch_foundation.sql`
+## Hostever PostgreSQL, Google sign-in, and admin setup
 
-Without those values, reports and advisor usage fall back to preview mode
-instead of persistent storage.
+New launches use Hostever PostgreSQL and Better Auth. Configure these values in
+`.env.local` or the production host:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```dotenv
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=
+DATABASE_URL=
+DATABASE_SSL=false
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+ADMIN_EMAILS=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before enabling persistence, apply the Hostever migration:
 
-## Learn More
+1. `db/migrations/0001_hostever_foundation.sql`
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run db:migrate` with the production `DATABASE_URL`. The migration is
+idempotent and creates Better Auth's `user`, `session`, `account`, and
+`verification` tables alongside StudyJatra's transactional usage, report, and
+shortlist tables. Google is the only configured identity provider; this is a
+fresh launch and does not migrate old Supabase users or sessions.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The old Supabase path remains only as an explicit compatibility fallback while
+an existing deployment is moved. New Hostever releases do not depend on it.
+Keep the consultancy directory disabled until it has explicit approval and
+operating ownership.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Source refresh and deployment
 
-## Deploy on Vercel
+The scheduled GitHub workflow refreshes snapshots, runs tests, lint, and a
+production build, then opens a review pull request. It does not automatically
+publish changed or failed source content. Review the Source Review dashboard
+before merging a refresh.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For owner-controlled production setup and release checks, use
+[docs/deployment.md](docs/deployment.md).

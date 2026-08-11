@@ -1,12 +1,23 @@
 import { NextResponse } from "next/server";
+import {
+  getOfficialSourceCardsForDestination,
+  getPublishedScholarshipSources,
+} from "@/lib/external-source-snapshots.server";
+import { getExplicitAdvisorDestinations } from "@/lib/advisor-destination-selection";
 import { getDhakaDay, getRequestFingerprint } from "@/lib/request-identity";
 import {
-  destinationProfiles,
-  scholarshipListings,
+  getLaunchDestinationProfiles,
   type DestinationProfile,
-  type ScholarshipListing,
 } from "@/lib/site-data";
+import type { ScholarshipSource } from "@/lib/scholarship-sources";
+import { consumeDailyLimit } from "@/lib/daily-rate-limit";
+import { readPersistentQuotaResult } from "@/lib/persistent-quota";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
+import {
+  hasHosteverPersistence,
+  recordAdvisorRequestWithQuota,
+} from "@/lib/hostever-repository";
+import { readBoundedJsonBody, readBoundedText } from "@/lib/user-input";
 
 type AdvisorRequest = {
   question?: string;
@@ -22,128 +33,28 @@ type Citation = {
   url: string;
 };
 
-const model = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
 const DAILY_CAP = 3;
+const QUESTION_MAX_LENGTH = 1200;
+const PROFILE_FIELD_MAX_LENGTH = 120;
+const REQUEST_MAX_BYTES = 12_000;
 const previewUsage = new Map<string, { day: string; count: number }>();
-
-function getBudgetCeiling(rawBudget?: string) {
-  if (!rawBudget) {
-    return undefined;
-  }
-
-  const normalized = rawBudget.toLowerCase();
-
-  if (normalized.includes("25")) {
-    return 2500000;
-  }
-
-  if (normalized.includes("30")) {
-    return 3000000;
-  }
-
-  if (normalized.includes("35")) {
-    return 3500000;
-  }
-
-  if (normalized.includes("40")) {
-    return 4000000;
-  }
-
-  const numeric = normalized.match(/\d+/g)?.join("");
-  if (!numeric) {
-    return undefined;
-  }
-
-  const value = Number(numeric);
-  if (Number.isNaN(value)) {
-    return undefined;
-  }
-
-  if (normalized.includes("lakh")) {
-    return value * 100000;
-  }
-
-  if (value > 100000) {
-    return value;
-  }
-
-  return value * 100000;
-}
-
-function scoreDestination(
-  destination: DestinationProfile,
-  question: string,
-  focus?: string,
-  budgetCeiling?: number,
-) {
-  let score = 0;
-  const haystack = `${question} ${focus ?? ""}`.toLowerCase();
-
-  if (haystack.includes(destination.name.toLowerCase())) {
-    score += 6;
-  }
-
-  if (haystack.includes("scholar")) {
-    if (
-      ["germany", "south-korea", "sweden", "japan", "china"].includes(
-        destination.slug,
-      )
-    ) {
-      score += 3;
-    }
-  }
-
-  if (haystack.includes("compare")) {
-    score += 1;
-  }
-
-  if (haystack.includes("masters") && destination.tags.includes("Masters-ready")) {
-    score += 2;
-  }
-
-  if (haystack.includes("research") || haystack.includes("phd")) {
-    if (["usa", "germany", "japan"].includes(destination.slug)) {
-      score += 3;
-    }
-  }
-
-  if (
-    haystack.includes("budget") ||
-    haystack.includes("realistic") ||
-    haystack.includes("afford")
-  ) {
-    const avgCost =
-      (destination.annualCostBDT.annualLow + destination.annualCostBDT.annualHigh) /
-      2;
-    if (avgCost <= 2200000) {
-      score += 3;
-    } else if (avgCost <= 3000000) {
-      score += 2;
-    }
-  }
-
-  if (budgetCeiling) {
-    if (destination.annualCostBDT.annualLow <= budgetCeiling) {
-      score += 3;
-    }
-    if (destination.annualCostBDT.annualHigh > budgetCeiling) {
-      score -= 1;
-    }
-  }
-
-  return score;
-}
+const storageUnavailableResponse = {
+  error:
+    "Advisor storage is temporarily unavailable. No request was stored; please try again later.",
+  mode: "unavailable",
+};
 
 function pickScholarships(destinations: DestinationProfile[]) {
-  const slugs = new Set(destinations.map((destination) => destination.slug));
-  return scholarshipListings.filter((scholarship) =>
-    slugs.has(scholarship.destinationSlug),
+  const countries = new Set(destinations.map((destination) => destination.name));
+
+  return getPublishedScholarshipSources(destinations.map((destination) => destination.name)).filter((source) =>
+    countries.has(source.destinationName),
   );
 }
 
 function buildFallbackAnswer(
   destinations: DestinationProfile[],
-  scholarships: ScholarshipListing[],
+  scholarships: ScholarshipSource[],
   question: string,
   profile?: AdvisorRequest["profile"],
 ) {
@@ -152,25 +63,25 @@ function buildFallbackAnswer(
   const third = destinations[2];
 
   const verdict = lead
-    ? `${lead.name} is the clearest first review based on your current question, with ${runnerUp?.name ?? "a second option"} and ${third?.name ?? "one more alternative"} as comparison paths.`
-    : "There is not enough destination data matched to the question yet.";
+    ? `${lead.name}${runnerUp ? ` and ${runnerUp.name}` : ""}${third ? `, plus ${third.name}` : ""} ${destinations.length === 1 ? "was" : "were"} selected because ${destinations.length === 1 ? "it was" : "they were"} named in your question. This is research routing, not a country recommendation.`
+    : "No launch destination was named in your question, so StudyJatra will not rank countries from profile labels. Start with Reality Check, then return with one or two destinations to inspect.";
 
-  const bestFit = destinations.length
+  const researchRoutes = destinations.length
     ? destinations
         .slice(0, 3)
         .map(
           (destination) =>
-            `- ${destination.name}: ${destination.overview} Watch the BDT range of ${destination.annualCostBDT.annualLow.toLocaleString()} to ${destination.annualCostBDT.annualHigh.toLocaleString()}.`,
+            `- ${destination.name}: open the current official source cards, then compare programme, city-cost, scholarship, and visa/work evidence.`,
         )
         .join("\n")
-    : "- No strong fit surfaced from the current launch dataset.";
+    : "- Name up to three launch destinations, or use Reality Check to structure an evidence-first comparison.";
 
   const scholarshipLines = scholarships.length
     ? scholarships
         .slice(0, 3)
         .map(
           (scholarship) =>
-            `- ${scholarship.name} (${scholarship.destinationName}): ${scholarship.fitSignal}`,
+            `- ${scholarship.title} (${scholarship.destinationName}): open the official provider page and confirm current funding, eligibility, and deadline details.`,
         )
         .join("\n")
     : "- No scholarship route matched the current shortlist.";
@@ -178,14 +89,14 @@ function buildFallbackAnswer(
   const watchOuts = destinations.length
     ? destinations
         .slice(0, 2)
-        .map((destination) => `- ${destination.name}: ${destination.visaBasics}`)
+        .map((destination) => `- ${destination.name}: verify the current official visa and work rules before you spend money or use them in a budget.`)
         .join("\n")
     : "- Verify official source pages before committing money or deadlines.";
 
   const nextSteps = [
     profile?.cgpa ? `- Pressure-test your profile against programs that fit a CGPA of ${profile.cgpa}.` : null,
     "- Open the official source cards for the top destination and top scholarship before you shortlist anything.",
-    "- Use the cost planner to remove destinations that exceed your realistic BDT ceiling.",
+    "- Use the cost planner with current programme and city inputs before deciding whether a destination fits your BDT ceiling.",
     question.toLowerCase().includes("compare")
       ? "- Keep the shortlist to two or three destinations so the comparison stays honest."
       : "- Compare no more than three destinations at a time so the research stays manageable.",
@@ -193,28 +104,26 @@ function buildFallbackAnswer(
     .filter(Boolean)
     .join("\n");
 
-  return `Verdict\n${verdict}\n\nBest-fit options\n${bestFit}\n\nScholarships to inspect\n${scholarshipLines}\n\nWatch-outs\n${watchOuts}\n\nNext steps\n${nextSteps}`;
+  return `Verdict\n${verdict}\n\nResearch routes\n${researchRoutes}\n\nScholarships to inspect\n${scholarshipLines}\n\nWatch-outs\n${watchOuts}\n\nNext steps\n${nextSteps}`;
 }
 
 function buildCitations(
-  destinations: DestinationProfile[],
-  scholarships: ScholarshipListing[],
+  officialSourceCards: Array<{ label: string; url: string; lastVerifiedAt: string }>,
+  scholarships: ScholarshipSource[],
 ): Citation[] {
   const citationMap = new Map<string, Citation>();
 
-  for (const destination of destinations.slice(0, 3)) {
-    for (const source of destination.sourceCards.slice(0, 2)) {
-      citationMap.set(source.url, {
-        label: `${destination.name} - ${source.label}`,
-        url: source.url,
-      });
-    }
+  for (const source of officialSourceCards.slice(0, 6)) {
+    citationMap.set(source.url, {
+      label: source.label,
+      url: source.url,
+    });
   }
 
   for (const scholarship of scholarships.slice(0, 2)) {
-    citationMap.set(scholarship.officialUrl, {
-      label: `${scholarship.name} - official source`,
-      url: scholarship.officialUrl,
+    citationMap.set(scholarship.url, {
+      label: `${scholarship.title} - official source`,
+      url: scholarship.url,
     });
   }
 
@@ -222,12 +131,41 @@ function buildCitations(
 }
 
 export async function POST(request: Request) {
-  const { question, profile } = (await request.json()) as AdvisorRequest;
+  const body = await readBoundedJsonBody(request, REQUEST_MAX_BYTES);
+
+  if (!body.ok) {
+    return NextResponse.json(
+      {
+        error:
+          body.reason === "too-large"
+            ? "This request is too large. Keep the question and profile details concise."
+            : body.reason === "unsupported-media-type"
+              ? "Send the advisor request as application/json."
+            : "Send a valid JSON request body.",
+      },
+      {
+        status:
+          body.reason === "too-large"
+            ? 413
+            : body.reason === "unsupported-media-type"
+              ? 415
+              : 400,
+      },
+    );
+  }
+
+  const payload = body.value as AdvisorRequest | null;
+  const question = readBoundedText(payload?.question, QUESTION_MAX_LENGTH);
+  const profile = {
+    cgpa: readBoundedText(payload?.profile?.cgpa, PROFILE_FIELD_MAX_LENGTH) ?? undefined,
+    budget: readBoundedText(payload?.profile?.budget, PROFILE_FIELD_MAX_LENGTH) ?? undefined,
+    focus: readBoundedText(payload?.profile?.focus, PROFILE_FIELD_MAX_LENGTH) ?? undefined,
+  };
   const requestId = crypto.randomUUID();
 
-  if (!question?.trim()) {
+  if (!question) {
     return NextResponse.json(
-      { error: "Ask a specific question to use the advisor." },
+      { error: `Ask a specific question of up to ${QUESTION_MAX_LENGTH} characters.` },
       { status: 400 },
     );
   }
@@ -235,27 +173,12 @@ export async function POST(request: Request) {
   const clientKey = getRequestFingerprint(request);
   const today = getDhakaDay();
   const supabase = getSupabaseAdminClient();
-  let persistedUsageCount = 0;
+  const hosteverPersistence = hasHosteverPersistence();
+  const previewRateLimit = supabase || hosteverPersistence
+    ? null
+    : consumeDailyLimit(previewUsage, clientKey, today, DAILY_CAP);
 
-  if (supabase) {
-    const { data } = await supabase
-      .from("advisor_usage")
-      .select("count")
-      .eq("fingerprint_key", clientKey)
-      .eq("day", today)
-      .maybeSingle();
-
-    persistedUsageCount = data?.count ?? 0;
-  }
-
-  const usage = previewUsage.get(clientKey);
-  const currentUsageCount = supabase
-    ? persistedUsageCount
-    : usage && usage.day === today
-      ? usage.count
-      : 0;
-
-  if (currentUsageCount >= DAILY_CAP) {
+  if (previewRateLimit && !previewRateLimit.allowed) {
     return NextResponse.json(
       {
         error:
@@ -268,140 +191,117 @@ export async function POST(request: Request) {
     );
   }
 
-  const budgetCeiling = getBudgetCeiling(profile?.budget);
-  const rankedDestinations = [...destinationProfiles]
-    .map((destination) => ({
-      destination,
-      score: scoreDestination(destination, question, profile?.focus, budgetCeiling),
-    }))
-    .sort((a, b) => b.score - a.score)
-    .map((item) => item.destination);
-
-  const shortlistedDestinations = rankedDestinations.slice(0, 3);
+  const launchDestinations = getLaunchDestinationProfiles();
+  const shortlistedDestinations = getExplicitAdvisorDestinations(
+    question,
+    launchDestinations,
+  ).slice(0, 3);
   const shortlistedScholarships = pickScholarships(shortlistedDestinations);
+  const officialSourceCards = shortlistedDestinations.flatMap((destination) =>
+    getOfficialSourceCardsForDestination(destination.slug),
+  );
   const citations = buildCitations(
-    shortlistedDestinations,
+    officialSourceCards,
     shortlistedScholarships,
   );
-  const lastVerified =
-    shortlistedDestinations[0]?.lastVerifiedAt ?? destinationProfiles[0].lastVerifiedAt;
+  const sourceCheckedAt = officialSourceCards
+    .map((source) => source.lastVerifiedAt)
+    .sort()
+    .at(-1) ?? "";
 
-  let answer = buildFallbackAnswer(
+  const answer = buildFallbackAnswer(
     shortlistedDestinations,
     shortlistedScholarships,
     question,
     profile,
   );
 
-  if (process.env.GROQ_API_KEY) {
-    const context = shortlistedDestinations
-      .map(
-        (destination) =>
-          `${destination.name}: ${destination.overview} Tuition: ${destination.tuitionBand} Living: ${destination.livingBand} Scholarships: ${destination.scholarshipsNote} Visa: ${destination.visaBasics} Work: ${destination.workReality}`,
-      )
-      .join("\n");
+  const mode = "source-linked-preview";
+  const confidence = shortlistedDestinations.length
+    ? "research routing only"
+    : "no destination selected";
+  let remainingQuestions = previewRateLimit?.remaining ?? 0;
 
-    const scholarshipContext = shortlistedScholarships
-      .map(
-        (scholarship) =>
-          `${scholarship.name} (${scholarship.destinationName}) - ${scholarship.coverage} - ${scholarship.fitSignal} - ${scholarship.officialUrl}`,
-      )
-      .join("\n");
-
-    const systemPrompt = `You are StudyJatra, a grounded study-abroad assistant for Bangladeshi students.
-Use only the supplied context.
-Do not invent visa rules, deadlines, or scholarships.
-Return plain text with these headings exactly:
-Verdict
-Best-fit options
-Scholarships to inspect
-Watch-outs
-Next steps
-
-Student profile:
-CGPA: ${profile?.cgpa ?? "Not supplied"}
-Budget: ${profile?.budget ?? "Not supplied"}
-Target: ${profile?.focus ?? "Not supplied"}
-
-Destination context:
-${context}
-
-Scholarship context:
-${scholarshipContext}`;
-
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: question },
-        ],
-      }),
-    });
-
-    if (response.ok) {
-      const data = (await response.json()) as {
-        choices?: Array<{ message?: { content?: string } }>;
-      };
-      const groqAnswer = data.choices?.[0]?.message?.content?.trim();
-      if (groqAnswer) {
-        answer = groqAnswer;
-      }
-    }
-  }
-
-  const nextCount = usage && usage.day === today ? usage.count + 1 : 1;
-  const nextPersistedCount = currentUsageCount + 1;
-  const mode = process.env.GROQ_API_KEY ? "model-preview" : "heuristic-preview";
-
-  if (supabase) {
-    await supabase.from("advisor_usage").upsert(
-      {
-        fingerprint_key: clientKey,
+  if (hosteverPersistence) {
+    try {
+      const quotaResult = await recordAdvisorRequestWithQuota({
+        answer,
+        citations,
+        confidence,
+        dailyCap: DAILY_CAP,
         day: today,
-        count: nextPersistedCount,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "fingerprint_key,day" },
-    );
+        fingerprintKey: clientKey,
+        mode,
+        profile,
+        question,
+        requestId,
+      });
 
-    await supabase.from("advisor_requests").insert({
-      id: requestId,
-      question: question.trim(),
-      profile_json: profile ?? {},
-      answer,
-      confidence:
-        shortlistedDestinations.length >= 3
-          ? "medium"
-          : "low - expand the dataset before relying on this answer",
-      citations_json: citations,
-      mode,
-      fingerprint_key: clientKey,
-    });
-  } else {
-    previewUsage.set(clientKey, { day: today, count: nextCount });
+      if (!quotaResult.allowed) {
+        return NextResponse.json(
+          {
+            error:
+              "The daily preview limit has been reached for this device. Try again tomorrow.",
+            remainingQuestions: 0,
+            requestId,
+            mode: "preview",
+          },
+          { status: 429 },
+        );
+      }
+
+      remainingQuestions = Math.max(0, DAILY_CAP - quotaResult.usageCount);
+    } catch {
+      return NextResponse.json(storageUnavailableResponse, { status: 503 });
+    }
+  } else if (supabase) {
+    const { data, error } = await supabase.rpc(
+      "record_advisor_request_with_quota",
+      {
+        p_answer: answer,
+        p_citations_json: citations,
+        p_confidence: confidence,
+        p_daily_cap: DAILY_CAP,
+        p_day: today,
+        p_fingerprint_key: clientKey,
+        p_mode: mode,
+        p_profile_json: profile,
+        p_question: question,
+        p_request_id: requestId,
+      },
+    );
+    const quotaResult = readPersistentQuotaResult(data);
+
+    if (error || !quotaResult) {
+      return NextResponse.json(storageUnavailableResponse, { status: 503 });
+    }
+
+    if (!quotaResult.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "The daily preview limit has been reached for this device. Try again tomorrow.",
+          remainingQuestions: 0,
+          requestId,
+          mode: "preview",
+        },
+        { status: 429 },
+      );
+    }
+
+    remainingQuestions = Math.max(0, DAILY_CAP - quotaResult.usageCount);
   }
 
   return NextResponse.json({
     answer,
     citations,
-    confidence:
-      shortlistedDestinations.length >= 3 ? "medium" : "low - expand the dataset before relying on this answer",
-    lastVerified,
+    confidence,
+    sourceCheckedAt,
     mode,
-    notice: supabase
-      ? "Stored server-side for launch support. Account-based history and device sync are still coming next."
-      : "Preview mode: advisor history and usage are not synced across devices or accounts yet.",
-    remainingQuestions: Math.max(
-      0,
-      DAILY_CAP - (supabase ? nextPersistedCount : nextCount),
-    ),
+    notice: hosteverPersistence || supabase
+      ? "Stored server-side for launch support. This preview cites current approved official sources; do not include sensitive personal information."
+      : "Preview mode: requests are not synced across devices or accounts. Do not include sensitive personal information.",
+    remainingQuestions,
     requestId,
   });
 }

@@ -20,7 +20,7 @@ export function SiteFooter() {
           <Link href="/shortlist">Shortlist</Link>
           <Link href="/subjects">Subjects</Link>
           <Link href="/community">Student evidence</Link>
-          <Link href="/advisor">Advisor</Link>
+          <Link href="/reality-check">Reality Check</Link>
         </nav>
 
         <nav className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4 lg:flex-col lg:gap-2">
@@ -29,6 +29,14 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/content-policy">Content policy</Link>
+          <a
+            href="https://boichakra.bandb.academy/?source=studyjatra&campaign=more-from-aborton"
+            target="_blank"
+            rel="noreferrer"
+            className="cta-secondary cta-sm mt-2 w-fit"
+          >
+            More from Aborton
+          </a>
         </nav>
       </div>
     </footer>

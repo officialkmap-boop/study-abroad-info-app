@@ -1,5 +1,3 @@
-import type { DestinationProfile, SourceRecord } from "@/lib/site-data";
-
 export type ExternalSourceSnapshot = {
   id: string;
   country: string;
@@ -15,6 +13,11 @@ export type ExternalSourceSnapshot = {
   scrapedDescription?: string;
   scrapedSnippet?: string;
   latestScrapeGeneratedAt?: string;
+  contentHash?: string;
+  previousContentHash?: string | null;
+  reviewedContentHash?: string;
+  reviewedAt?: string;
+  changeState?: "changed" | "unchanged" | "initial" | "check-failed";
 };
 
 const scrapedAt = "April 17, 2026";
@@ -28,68 +31,59 @@ export type ScrapeArtifact = {
     title: string;
     description: string;
     snippet: string;
+    contentHash?: string;
+    previousContentHash?: string | null;
+    reviewedContentHash?: string;
+    reviewedAt?: string;
+    changeState?: "changed" | "unchanged" | "initial" | "check-failed";
   }>;
-};
-
-const destinationCountryNames: Record<DestinationProfile["slug"], string> = {
-  germany: "Germany",
-  canada: "Canada",
-  uk: "United Kingdom",
-  australia: "Australia",
-  usa: "United States",
-  "south-korea": "South Korea",
-  sweden: "Sweden",
-  japan: "Japan",
-  china: "China",
 };
 
 const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
   {
-    id: "de-study-work",
+    id: "de-residence-act-study-work",
     country: "Germany",
     topic: "Study and work rules",
-    pageTitle: "Study and work",
-    url: "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/work",
+    pageTitle: "Residence Act: higher education",
+    url: "https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html",
     sourceType: "Official",
     lastScrapedAt: scrapedAt,
     whyItMatters:
-      "Germany stays attractive when students want legal part-time work without turning their budget into guesswork.",
+      "The English text of Germany's Residence Act is the primary source for study-permit work conditions.",
     highlights: [
-      "Third-country students can work up to 140 full days or 280 half-days a year, or up to 20 hours a week during lecture periods.",
-      "Work during semester breaks can be unrestricted, which matters for summer cash flow planning.",
-      "Self-employed work needs permission from the foreigners' authority.",
+      "Section 16b sets the working-day account for a residence permit issued for higher education.",
+      "The statute also describes the weekly-counting option during the semester.",
+      "Read the current text and confirm how it applies to your individual permit.",
     ],
   },
   {
-    id: "de-daad-work",
+    id: "de-dhaka-study-visa",
     country: "Germany",
-    topic: "DAAD side jobs and career context",
-    pageTitle: "Side jobs",
-    url: "https://www.daad.de/en/studying-in-germany/work-career/side-jobs/",
+    topic: "Bangladesh study-visa process",
+    pageTitle: "Information regarding Study Visa",
+    url: "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
     sourceType: "Official",
     lastScrapedAt: scrapedAt,
     whyItMatters:
-      "DAAD is useful for translating the legal rules into the student reality: where jobs exist, what the restrictions mean, and how students actually fill gaps.",
+      "The German Embassy in Dhaka publishes the current study-visa process and applicant checklist for Bangladesh.",
     highlights: [
-      "International students can work in roles such as research assistance, cafes, and tutoring.",
-      "Students from outside the EU face the 140 full-day or 280 half-day yearly limit unless a special case applies.",
-      "Self-employment and freelancing are restricted and need approval.",
+      "The Embassy page explains the appointment process and documents required for a study-visa application.",
+      "Visa requirements are individual and can change; applicants should use the current Embassy page before acting.",
     ],
   },
   {
-    id: "de-prospects-after",
+    id: "de-daad-scholarships",
     country: "Germany",
-    topic: "Post-study work and stay options",
-    pageTitle: "Prospects after graduation",
-    url: "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany/prospects-after",
+    topic: "Scholarship discovery",
+    pageTitle: "Scholarships & Funding",
+    url: "https://www.daad.de/en/studying-in-germany/scholarships/",
     sourceType: "Official",
     lastScrapedAt: scrapedAt,
     whyItMatters:
-      "Germany becomes much more attractive when the student can see the post-study bridge clearly instead of treating graduation like the end of the legal story.",
+      "DAAD is the primary official starting point for finding current scholarship routes for study in Germany.",
     highlights: [
-      "Third-country graduates can receive a residence permit for up to 18 months to look for qualified employment after completing their studies.",
-      "Graduates with a suitable job offer can move toward a residence permit for qualified employment or an EU Blue Card.",
-      "The page also frames doctoral study as a serious next step for students who want research-led career depth.",
+      "Use the current scholarship database to identify routes that match your level and application country.",
+      "Open the individual call before treating any funding, eligibility, or deadline as part of your plan.",
     ],
   },
   {
@@ -189,6 +183,21 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "uk-student-visa-money",
+    country: "United Kingdom",
+    topic: "Student visa financial requirement",
+    pageTitle: "Student visa: Money you need",
+    url: "https://www.gov.uk/student-visa/money",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "GOV.UK separates the course fee shown on a CAS from the financial support students must evidence for a visa application.",
+    highlights: [
+      "The required maintenance funds depend on where the student will study.",
+      "Applicants should check the current evidence and timing rules before using a budget figure.",
+    ],
+  },
+  {
     id: "uk-graduate-visa",
     country: "United Kingdom",
     topic: "Graduate visa and work rights after study",
@@ -205,6 +214,21 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "uk-chevening-bangladesh",
+    country: "United Kingdom",
+    topic: "Chevening scholarship route for Bangladesh",
+    pageTitle: "Chevening in Bangladesh",
+    url: "https://www.chevening.org/scholarship/bangladesh/",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Chevening's Bangladesh page is the official place to check whether the current application cycle is open and which applicant guidance applies.",
+    highlights: [
+      "Use the current country page and eligibility guidance before deciding whether this route fits your profile.",
+      "Treat application status and timing as live information, not an annual assumption.",
+    ],
+  },
+  {
     id: "ca-off-campus",
     country: "Canada",
     topic: "Off-campus work and post-study working path",
@@ -218,6 +242,36 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
       "Eligible students can work up to 24 hours a week off campus during regular terms.",
       "Scheduled breaks allow unlimited off-campus work if the student keeps the study-status requirements.",
       "The page warns that working without meeting the rules can force a student to leave Canada.",
+    ],
+  },
+  {
+    id: "ca-study-costs",
+    country: "Canada",
+    topic: "International study costs",
+    pageTitle: "Study costs for international students in Canada",
+    url: "https://www.educanada.ca/programs-programmes/education_cost-cout_education.aspx/articles/student-guide-what-is-the-cost-of-living-in-canada/?lang=eng",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "EduCanada explains that tuition, living costs, and proof of funds must all be considered before a study-permit decision.",
+    highlights: [
+      "Tuition changes by programme, school, province, and level of study.",
+      "Students need a funding plan that does not depend on working in Canada.",
+    ],
+  },
+  {
+    id: "ca-international-scholarships",
+    country: "Canada",
+    topic: "Scholarship discovery for international applicants",
+    pageTitle: "Scholarships for international applicants",
+    url: "https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "EduCanada is the Government of Canada route for checking current scholarship opportunities aimed at international applicants.",
+    highlights: [
+      "Check whether a route is relevant to your study level, country, and study format.",
+      "Some Canadian government routes require a host institution to apply, so read the current instructions before planning around them.",
     ],
   },
   {
@@ -269,6 +323,36 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     ],
   },
   {
+    id: "au-living-education-costs",
+    country: "Australia",
+    topic: "Living and education costs",
+    pageTitle: "Living and education costs",
+    url: "https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs.html",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Study Australia distinguishes approximate living-cost planning from the separate fees and financial requirements of a student visa.",
+    highlights: [
+      "Course fees vary by provider, level of study, and location.",
+      "A visa minimum is not the same as a realistic living-cost plan.",
+    ],
+  },
+  {
+    id: "au-scholarships",
+    country: "Australia",
+    topic: "Scholarship discovery",
+    pageTitle: "Scholarships",
+    url: "https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Study Australia provides the official starting point for current government and provider scholarship routes.",
+    highlights: [
+      "Check the individual route for eligibility, level, funding terms, and application timing.",
+      "Provider scholarships must be confirmed with the university before they enter a family budget.",
+    ],
+  },
+  {
     id: "au-work-restrictions",
     country: "Australia",
     topic: "Work restrictions and pay rights",
@@ -309,27 +393,101 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
     sourceType: "Official",
     lastScrapedAt: scrapedAt,
     whyItMatters:
-      "The U.S. needs especially careful framing because legal work is tightly authorized and violations can end a student's record.",
+      "The U.S. source explains both the limits on student work and the need to prove financial ability before arrival.",
     highlights: [
-      "On-campus work is limited to 20 hours a week while school is in session.",
-      "Off-campus work usually requires a full academic year plus DSO and USCIS authorization.",
-      "Working without permission can terminate the SEVIS record and may force the student to leave immediately.",
+      "Students must not rely on work income when demonstrating financial ability before arrival.",
+      "Employment is limited and usually needs the appropriate school or government authorization.",
+      "Unauthorized work can put student status at risk.",
     ],
   },
   {
-    id: "us-educationusa",
+    id: "us-finance-your-studies",
     country: "United States",
-    topic: "Finding the right fit instead of chasing rankings",
-    pageTitle: "Research Your Options",
+    topic: "Financial aid and scholarship discovery",
+    pageTitle: "Finance Your U.S. Studies",
+    url: "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "EducationUSA is the U.S. Department of State route for beginning a realistic financial-aid and cost review.",
+    highlights: [
+      "Compare institution-level aid and total study costs together before assuming a scholarship makes a plan affordable.",
+      "Confirm current aid terms directly with the institution or provider before adding them to your budget.",
+    ],
+  },
+  {
+    id: "de-daad-programme-search",
+    country: "Germany",
+    topic: "Programme and fee discovery",
+    pageTitle: "DAAD International Programmes",
+    url: "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "DAAD's official directory is a starting point for finding international programmes before checking each university's current fee and admissions page.",
+    highlights: [
+      "Search by subject, degree level, language, and location before opening a university's own programme page.",
+      "Confirm tuition, entry requirements, intake, and application details directly with the institution before adding any figure to your plan.",
+    ],
+  },
+  {
+    id: "ca-educanada-programme-search",
+    country: "Canada",
+    topic: "Programme and fee discovery",
+    pageTitle: "Find programs and costs for international students in Canada",
+    url: "https://www.educanada.ca/programs-programmes/index.aspx?lang=eng",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "EduCanada's Government of Canada search route helps students find programmes and cost information before confirming details with the institution.",
+    highlights: [
+      "Search by field, level, institution, and location before narrowing a Canadian shortlist.",
+      "Confirm current programme and tuition details directly with the institution before using them in your budget.",
+    ],
+  },
+  {
+    id: "uk-ucas-course-search",
+    country: "United Kingdom",
+    topic: "Programme and fee discovery",
+    pageTitle: "UCAS course search",
+    url: "https://www.ucas.com/explore/search/courses",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "UCAS course search is a national admissions discovery route for identifying UK courses before checking the university's current international information.",
+    highlights: [
+      "Search by subject, provider, and location before opening a course's own details.",
+      "Confirm international eligibility, tuition, and application requirements with the provider before budgeting.",
+    ],
+  },
+  {
+    id: "au-course-search",
+    country: "Australia",
+    topic: "Programme and fee discovery",
+    pageTitle: "Study Australia course search",
+    url: "https://www.studyaustralia.gov.au/en/plan-your-studies/how-to-apply-to-study.html",
+    sourceType: "Official",
+    lastScrapedAt: scrapedAt,
+    whyItMatters:
+      "Study Australia's official route points students to provider and course discovery before they confirm live fees and entry details with a provider.",
+    highlights: [
+      "Use the official course search to identify relevant providers and programmes.",
+      "Open the provider's current page to confirm tuition, start dates, eligibility, and scholarships before planning.",
+    ],
+  },
+  {
+    id: "us-educationusa-research-options",
+    country: "United States",
+    topic: "Programme and fee discovery",
+    pageTitle: "EducationUSA: Research Your Options",
     url: "https://educationusa.state.gov/your-5-steps-us-study/research-your-options",
     sourceType: "Official",
     lastScrapedAt: scrapedAt,
     whyItMatters:
-      "The U.S. market should be framed as fit-based, not rank-first, because that is the official student-advising message.",
+      "EducationUSA's official research guidance helps international students define academic, financial, and personal priorities before narrowing universities.",
     highlights: [
-      "EducationUSA says there is no official ranking system for U.S. colleges and universities.",
-      "Students are encouraged to find the school that matches their academic, financial, and personal priorities.",
-      "The official advice is to start the search 12 to 18 months before the academic year.",
+      "Use a written set of academic, financial, and personal priorities before comparing institutions.",
+      "Confirm each programme's fee, aid, entry requirements, and accreditation details on current official sources before applying.",
     ],
   },
   {
@@ -398,47 +556,8 @@ const seedExternalSourceSnapshots: ExternalSourceSnapshot[] = [
   },
 ];
 
-export function getExternalSourceSnapshots() {
+// Seed content is intentionally not a public-source API. Server code merges it
+// with the latest checked artifact and applies the publication gate first.
+export function getSeedExternalSourceSnapshots() {
   return seedExternalSourceSnapshots;
-}
-
-export function getExternalSourceSnapshotsForDestination(
-  destinationSlug: DestinationProfile["slug"],
-) {
-  const country = destinationCountryNames[destinationSlug];
-
-  if (!country) {
-    return [];
-  }
-
-  return getExternalSourceSnapshots().filter((snapshot) => snapshot.country === country);
-}
-
-function dedupeSourceCards(cards: SourceRecord[]) {
-  const seen = new Set<string>();
-
-  return cards.filter((card) => {
-    if (seen.has(card.url)) {
-      return false;
-    }
-
-    seen.add(card.url);
-    return true;
-  });
-}
-
-export function getOfficialSourceCardsForDestination(
-  destinationSlug: DestinationProfile["slug"],
-) {
-  const snapshots = getExternalSourceSnapshotsForDestination(destinationSlug);
-
-  return dedupeSourceCards(
-    snapshots.map((snapshot) => ({
-      label: snapshot.scrapedTitle || snapshot.pageTitle,
-      url: snapshot.url,
-      type: "Official" as const,
-      note: snapshot.scrapedDescription || snapshot.whyItMatters,
-      lastVerifiedAt: snapshot.lastScrapedAt,
-    })),
-  );
 }

@@ -43,6 +43,9 @@ test("Hostever is the single production release owner", () => {
   assert.match(deployer, /scripts\/db\/migrate\.mjs/);
   assert.match(deployer, /exact_health/);
   assert.match(deployer, /rollback/);
+  assert.match(deployer, /wait_for_app/);
+  assert.match(deployer, /Passenger app process group/);
+  assert.doesNotMatch(deployer, /wait_for_one/);
   assert.match(deployer, /REMOTE_ROOT/);
   assert.doesNotMatch(deployer, /\/home\/ACCOUNT/);
 });

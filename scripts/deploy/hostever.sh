@@ -32,7 +32,10 @@ app_pids(){
 }
 app_process_count(){ local pids; pids="$(app_pids)"; printf '%s\n' "$pids" | awk 'NF{n++} END{print n+0}'; }
 wait_for_zero(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[ "$(app_process_count)" -eq 0 ]] && return 0; sleep 2; done; return 1; }
-wait_for_app(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[ "$(app_process_count)" -gt 0 ]] && return 0; sleep 2; done; return 1; }
+# Passenger can take a little longer to fork a fresh Node process after an
+# immutable release swap on a busy shared host. Keep the exact-cwd check, but
+# give the controlled restart a bounded 60-second readiness window.
+wait_for_app(){ local attempt; for attempt in $(seq 1 30); do [[ "$(app_process_count)" -gt 0 ]] && return 0; sleep 2; done; return 1; }
 cleanup_orphans(){
   local pid pid_list
   pid_list="$(app_pids)"

@@ -44,6 +44,7 @@ test("Hostever is the single production release owner", () => {
   assert.match(deployer, /exact_health/);
   assert.match(deployer, /rollback/);
   assert.match(deployer, /wait_for_app/);
+  assert.match(deployer, /for attempt in \$\(seq 1 30\)/);
   assert.match(deployer, /Passenger app process group/);
   assert.doesNotMatch(deployer, /wait_for_one/);
   assert.match(deployer, /REMOTE_ROOT/);

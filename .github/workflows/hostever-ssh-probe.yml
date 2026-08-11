@@ -1,0 +1,21 @@
+name: Hostever SSH probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe bounded Hostever SSH ports
+        run: |
+          set -u
+          host='atrai-bd-cp7.hostever.us'
+          for port in 22 2200 2222 2022 22222; do
+            echo "PORT=$port"
+            timeout 8 ssh-keyscan -T 5 -p "$port" -t rsa,ecdsa,ed25519 "$host" 2>/dev/null || true
+          done

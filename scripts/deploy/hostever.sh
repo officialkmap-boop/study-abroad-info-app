@@ -48,6 +48,14 @@ release_commit(){
   "$NODE_BIN" -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.exit(/^[0-9a-f]{40}$/.test(r.commit||"")?0:1);' "$1" || return 1
   "$NODE_BIN" -e 'const fs=require("fs");process.stdout.write(JSON.parse(fs.readFileSync(process.argv[1],"utf8")).commit)' "$1"
 }
+has_valid_stored_release(){
+  local manifest
+  for manifest in "${APP_HOME}"/releases/*/RELEASE.json; do
+    [[ -f "$manifest" ]] || continue
+    release_commit "$manifest" >/dev/null && return 0
+  done
+  return 1
+}
 exact_health(){
   local expected="${1:-$COMMIT}"
   curl -fsS --max-time 15 "$SITE_URL/api/health?release=$expected" |
@@ -105,30 +113,54 @@ for NAME in DATABASE_URL NEXT_PUBLIC_SITE_URL; do [[ -n "${!NAME:-}" ]] || fail 
 RELEASE="${APP_HOME}/releases/${SHORT_COMMIT}"
 STAGE="${APP_HOME}/.deploy-${SHORT_COMMIT}-$$"
 PREVIOUS="${APP_HOME}/backups/current-$(date -u +%Y%m%dT%H%M%SZ)"
-for path in "$ARCHIVE" "$RELEASE" "$CURRENT" "$STAGE" "$PREVIOUS"; do safe "$path"; done
+BOOTSTRAP_BACKUP="${APP_HOME}/backups/bootstrap-current-$(date -u +%Y%m%dT%H%M%SZ)"
+for path in "$ARCHIVE" "$RELEASE" "$CURRENT" "$STAGE" "$PREVIOUS" "$BOOTSTRAP_BACKUP"; do safe "$path"; done
 mkdir -p "${APP_HOME}/releases" "${APP_HOME}/backups" "$STAGE"
-[[ ! -e "$RELEASE" ]] || fail "immutable release already exists"
+if [[ -e "$RELEASE" ]]; then
+  [[ -f "$RELEASE/RELEASE.json" ]] || fail "immutable release exists without a manifest"
+  [[ "$(release_commit "$RELEASE/RELEASE.json")" == "$COMMIT" ]] || fail "immutable release exists with a mismatched SHA"
+  STALE_RELEASE="${APP_HOME}/backups/failed-staged-${SHORT_COMMIT}-$(date -u +%Y%m%dT%H%M%SZ)"
+  safe "$STALE_RELEASE"
+  [[ ! -e "$STALE_RELEASE" ]] || fail "stale release quarantine path already exists"
+  mv "$RELEASE" "$STALE_RELEASE"
+fi
 tar -tzf "$ARCHIVE" | while IFS= read -r entry; do [[ "$entry" == studyjatra/* && "$entry" != /* && "$entry" != *"../"* ]] || fail "unsafe archive entry"; done
 tar -xzf "$ARCHIVE" -C "$STAGE"
 mv "$STAGE/studyjatra" "$RELEASE"; rmdir "$STAGE"
 "$NODE_BIN" -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.exit(r.commit===process.argv[2]?0:1)' "$RELEASE/RELEASE.json" "$COMMIT" || fail "release manifest mismatch"
 
 PREVIOUS_COMMIT=""
+CURRENT_MODE="none"
 if [[ -d "$CURRENT" ]]; then
-  PREVIOUS_COMMIT="$(release_commit "$CURRENT/RELEASE.json")" || fail "current release manifest unavailable"
-  (cd "$CURRENT" && "$NODE_BIN" scripts/db/backup.mjs --output "${APP_HOME}/backups")
+  if PREVIOUS_COMMIT="$(release_commit "$CURRENT/RELEASE.json")"; then
+    CURRENT_MODE="release"
+    (cd "$CURRENT" && "$NODE_BIN" scripts/db/backup.mjs --output "${APP_HOME}/backups")
+  else
+    has_valid_stored_release && fail "current release manifest unavailable"
+    CURRENT_MODE="bootstrap"
+  fi
 fi
 (cd "$RELEASE" && "$NODE_BIN" scripts/db/migrate.mjs)
 HAD_CURRENT=false
-"$SELECTOR_BIN" stop --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "Node Selector stop failed"
+HAD_BOOTSTRAP=false
+if ! "$SELECTOR_BIN" stop --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null 2>&1; then
+  [[ "$(app_process_count)" -eq 0 ]] || fail "Node Selector stop failed"
+fi
 wait_for_zero || cleanup_orphans || fail "old exact-app processes remain"
 [[ "$(app_process_count)" -eq 0 ]] || fail "zero-process gate failed"
-if [[ -d "$CURRENT" ]]; then mv "$CURRENT" "$PREVIOUS"; HAD_CURRENT=true; fi
+if [[ "$CURRENT_MODE" == "release" && -d "$CURRENT" ]]; then
+  mv "$CURRENT" "$PREVIOUS"; HAD_CURRENT=true
+elif [[ "$CURRENT_MODE" == "bootstrap" && -d "$CURRENT" ]]; then
+  mv "$CURRENT" "$BOOTSTRAP_BACKUP"; HAD_BOOTSTRAP=true
+fi
 if ! mv "$RELEASE" "$CURRENT"; then
   if [[ "$HAD_CURRENT" == true ]]; then
     mv "$PREVIOUS" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "activation and previous-release start failed"
     wait_for_one && wait_exact_health "$PREVIOUS_COMMIT" || fail "activation failed and previous release is unhealthy"
+  elif [[ "$HAD_BOOTSTRAP" == true ]]; then
+    mv "$BOOTSTRAP_BACKUP" "$CURRENT"
+    "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || true
   fi
   fail "activation failed"
 fi
@@ -144,6 +176,10 @@ rollback(){
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "previous release could not restart"
     wait_for_one || fail "previous release did not return to one process"
     wait_exact_health "$PREVIOUS_COMMIT" || fail "previous release did not return healthy"
+  elif [[ "$HAD_BOOTSTRAP" == true && -d "$BOOTSTRAP_BACKUP" ]]; then
+    mv "$BOOTSTRAP_BACKUP" "$CURRENT"
+    "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || true
+    wait_for_one || true
   fi
 }
 

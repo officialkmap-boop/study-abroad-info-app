@@ -8,6 +8,11 @@ on:
     branches: [main]
     paths-ignore: ['**/*.md', 'docs/**', 'graphify-out/**']
   workflow_dispatch:
+    inputs:
+      release_sha:
+        description: "Optional full main SHA to package and deploy"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -19,6 +24,8 @@ jobs:
   verify-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
     services:
       postgres:
         image: postgres:16-alpine
@@ -39,7 +46,8 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           git fetch origin main --depth=1
-          test "$GITHUB_SHA" = "$(git rev-parse origin/main)"
+          test "$RELEASE_SHA" = "$(git rev-parse origin/main)"
+          test "$RELEASE_SHA" = "$(git rev-parse "$RELEASE_SHA^{commit}")"
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -89,7 +97,7 @@ jobs:
           [[ "$HOSTEVER_REMOTE_ROOT" =~ ^/home/[A-Za-z0-9._-]+/studyjatra$ ]]
           case "$HOSTEVER_PROCESS_GATE" in (*[!0-9]*|'') exit 1;; esac
           SSH_ARGS=(-i "$HOME/.ssh/hostever" -p "$HOSTEVER_PORT" -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3)
-          SHORT_SHA="${GITHUB_SHA:0:12}"
+          SHORT_SHA="${RELEASE_SHA:0:12}"
           ARCHIVE="artifacts/studyjatra-${SHORT_SHA}.tar.gz"
           CHECKSUM="$(sha256sum "$ARCHIVE" | awk '{print $1}')"
           COUNT="$(ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "ps -u '$HOSTEVER_USER' -L --no-headers 2>/dev/null | wc -l")"
@@ -98,14 +106,14 @@ jobs:
           test "$COUNT" -lt "$HOSTEVER_PROCESS_GATE"
           ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "mkdir -p '$HOSTEVER_REMOTE_ROOT/incoming'"
           scp -i "$HOME/.ssh/hostever" -P "$HOSTEVER_PORT" -o BatchMode=yes -o ConnectTimeout=15 "$ARCHIVE" scripts/deploy/hostever.sh "$HOSTEVER_USER@$HOSTEVER_HOST:$HOSTEVER_REMOTE_ROOT/incoming/"
-          ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "bash '$HOSTEVER_REMOTE_ROOT/incoming/hostever.sh' '$HOSTEVER_REMOTE_ROOT/incoming/studyjatra-${SHORT_SHA}.tar.gz' '$CHECKSUM' '$GITHUB_SHA' '$HOSTEVER_PROCESS_GATE' '$HOSTEVER_REMOTE_ROOT'"
+          ssh "${SSH_ARGS[@]}" "$HOSTEVER_USER@$HOSTEVER_HOST" "bash '$HOSTEVER_REMOTE_ROOT/incoming/hostever.sh' '$HOSTEVER_REMOTE_ROOT/incoming/studyjatra-${SHORT_SHA}.tar.gz' '$CHECKSUM' '$RELEASE_SHA' '$HOSTEVER_PROCESS_GATE' '$HOSTEVER_REMOTE_ROOT'"
       - name: Verify exact production release
         if: github.event_name != 'pull_request'
         run: |
           for attempt in $(seq 1 18); do
-            if body="$(curl -4 --compressed --fail --show-error --silent --max-time 15 -H 'Accept: application/json' 'https://studyjatra.bandb.academy/api/health?release='${GITHUB_SHA}')"; then
+            if body="$(curl -4 --compressed --fail --show-error --silent --max-time 15 -H 'Accept: application/json' 'https://studyjatra.bandb.academy/api/health?release='${RELEASE_SHA}')"; then
               printf '%s' "$body" |
-                jq -e --arg release "$GITHUB_SHA" '.status=="ok" and .database=="ok" and .release==$release' >/dev/null && exit 0
+                jq -e --arg release "$RELEASE_SHA" '.status=="ok" and .database=="ok" and .release==$release' >/dev/null && exit 0
             fi
             sleep 10
           done

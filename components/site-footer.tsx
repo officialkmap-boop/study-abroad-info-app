@@ -23,21 +23,27 @@ export function SiteFooter() {
           <Link href="/reality-check">Reality Check</Link>
         </nav>
 
-        <nav className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4 lg:flex-col lg:gap-2">
-          <Link href="/sources-and-method">Sources & method</Link>
-          <Link href="/report">Report an issue</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-          <Link href="/content-policy">Content policy</Link>
+        <div className="space-y-2">
+          <nav className="grid gap-2 sm:flex sm:flex-wrap sm:gap-4 lg:flex-col lg:gap-2">
+            <Link href="/sources-and-method">Sources & method</Link>
+            <Link href="/report">Report an issue</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/content-policy">Content policy</Link>
+          </nav>
+          <p className="max-w-xs text-xs leading-5 text-[var(--muted)]">
+            Pass books forward with BoiChakra Campus—free to explore for students who share,
+            borrow, and learn together.
+          </p>
           <a
             href="https://boichakra.bandb.academy/?source=studyjatra&campaign=more-from-aborton"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="cta-secondary cta-sm mt-2 w-fit"
           >
-            More from Aborton
+            A product of Aborton ↗
           </a>
-        </nav>
+        </div>
       </div>
     </footer>
   );

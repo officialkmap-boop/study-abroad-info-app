@@ -111,7 +111,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           for attempt in $(seq 1 18); do
-            if body="$(curl -4 --compressed --fail --show-error --silent --max-time 15 -H 'Accept: application/json' 'https://studyjatra.bandb.academy/api/health?release='${RELEASE_SHA}')"; then
+            if body="$(curl -4 --compressed --fail --show-error --silent --max-time 15 -H 'Accept: application/json' "https://studyjatra.bandb.academy/api/health?release=${RELEASE_SHA}")"; then
               printf '%s' "$body" |
                 jq -e --arg release "$RELEASE_SHA" '.status=="ok" and .database=="ok" and .release==$release' >/dev/null && exit 0
             fi

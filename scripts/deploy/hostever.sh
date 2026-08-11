@@ -36,6 +36,15 @@ wait_for_zero(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[
 # immutable release swap on a busy shared host. Keep the exact-cwd check, but
 # give the controlled restart a bounded 60-second readiness window.
 wait_for_app(){ local attempt; for attempt in $(seq 1 30); do [[ "$(app_process_count)" -gt 0 ]] && return 0; sleep 2; done; return 1; }
+start_and_wait_for_app(){
+  "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || return 1
+  wait_for_app && return 0
+  # CloudLinux can acknowledge start while Passenger still holds a stale
+  # application state after an immutable directory swap. One bounded restart
+  # refreshes that state without starting a second application copy.
+  "$SELECTOR_BIN" restart --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || return 1
+  wait_for_app
+}
 cleanup_orphans(){
   local pid pid_list
   pid_list="$(app_pids)"
@@ -159,8 +168,8 @@ fi
 if ! mv "$RELEASE" "$CURRENT"; then
   if [[ "$HAD_CURRENT" == true ]]; then
     mv "$PREVIOUS" "$CURRENT"
-    "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "activation and previous-release start failed"
-    wait_for_app && wait_exact_health "$PREVIOUS_COMMIT" || fail "activation failed and previous release is unhealthy"
+    start_and_wait_for_app || fail "activation and previous-release start failed"
+    wait_exact_health "$PREVIOUS_COMMIT" || fail "activation failed and previous release is unhealthy"
   elif [[ "$HAD_BOOTSTRAP" == true ]]; then
     mv "$BOOTSTRAP_BACKUP" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || true
@@ -176,8 +185,7 @@ rollback(){
   [[ -d "$CURRENT" ]] && mv "$CURRENT" "$failed"
   if [[ "$HAD_CURRENT" == true && -d "$PREVIOUS" ]]; then
     mv "$PREVIOUS" "$CURRENT"
-    "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "previous release could not restart"
-    wait_for_app || fail "previous release did not return to a running process"
+    start_and_wait_for_app || fail "previous release could not restart"
     wait_exact_health "$PREVIOUS_COMMIT" || fail "previous release did not return healthy"
   elif [[ "$HAD_BOOTSTRAP" == true && -d "$BOOTSTRAP_BACKUP" ]]; then
     mv "$BOOTSTRAP_BACKUP" "$CURRENT"
@@ -186,8 +194,7 @@ rollback(){
   fi
 }
 
-if ! "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null; then rollback; fail "Node Selector start failed; previous release restored"; fi
-if ! wait_for_app; then rollback; fail "app process readiness gate failed; previous release restored"; fi
+if ! start_and_wait_for_app; then rollback; fail "app process readiness gate failed; previous release restored"; fi
 COUNT="$(account_process_count)"
 if ! [[ "$COUNT" =~ ^[0-9]+$ && "$COUNT" -lt "$PROCESS_GATE" ]]; then rollback; fail "post-start process gate failed: $COUNT/$PROCESS_GATE"; fi
 for attempt in $(seq 1 24); do

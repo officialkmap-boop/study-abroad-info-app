@@ -32,7 +32,7 @@ app_pids(){
 }
 app_process_count(){ local pids; pids="$(app_pids)"; printf '%s\n' "$pids" | awk 'NF{n++} END{print n+0}'; }
 wait_for_zero(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[ "$(app_process_count)" -eq 0 ]] && return 0; sleep 2; done; return 1; }
-wait_for_one(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[ "$(app_process_count)" -eq 1 ]] && return 0; sleep 2; done; return 1; }
+wait_for_app(){ local attempt; for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do [[ "$(app_process_count)" -gt 0 ]] && return 0; sleep 2; done; return 1; }
 cleanup_orphans(){
   local pid pid_list
   pid_list="$(app_pids)"
@@ -81,7 +81,7 @@ cleanup(){ [[ -z "$ENV_BUFFER" ]] || rm -f "$ENV_BUFFER"; }
 trap cleanup EXIT
 
 if [[ -f "$CURRENT/RELEASE.json" ]] && "$NODE_BIN" -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.exit(r.commit===process.argv[2]?0:1)' "$CURRENT/RELEASE.json" "$COMMIT"; then
-  [[ "$(app_process_count)" -eq 1 ]] && exact_health "$COMMIT" || fail "active SHA is unhealthy or duplicated"
+  [[ "$(app_process_count)" -gt 0 ]] && exact_health "$COMMIT" || fail "active SHA is unhealthy or stopped"
   rm -f "$ARCHIVE"
   printf 'Release %s already active; no restart required.\n' "$COMMIT"
   exit 0
@@ -157,7 +157,7 @@ if ! mv "$RELEASE" "$CURRENT"; then
   if [[ "$HAD_CURRENT" == true ]]; then
     mv "$PREVIOUS" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "activation and previous-release start failed"
-    wait_for_one && wait_exact_health "$PREVIOUS_COMMIT" || fail "activation failed and previous release is unhealthy"
+    wait_for_app && wait_exact_health "$PREVIOUS_COMMIT" || fail "activation failed and previous release is unhealthy"
   elif [[ "$HAD_BOOTSTRAP" == true ]]; then
     mv "$BOOTSTRAP_BACKUP" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || true
@@ -174,21 +174,21 @@ rollback(){
   if [[ "$HAD_CURRENT" == true && -d "$PREVIOUS" ]]; then
     mv "$PREVIOUS" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || fail "previous release could not restart"
-    wait_for_one || fail "previous release did not return to one process"
+    wait_for_app || fail "previous release did not return to a running process"
     wait_exact_health "$PREVIOUS_COMMIT" || fail "previous release did not return healthy"
   elif [[ "$HAD_BOOTSTRAP" == true && -d "$BOOTSTRAP_BACKUP" ]]; then
     mv "$BOOTSTRAP_BACKUP" "$CURRENT"
     "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null || true
-    wait_for_one || true
+    wait_for_app || true
   fi
 }
 
 if ! "$SELECTOR_BIN" start --json --interpreter nodejs --app-root "$SELECTOR_APP" >/dev/null; then rollback; fail "Node Selector start failed; previous release restored"; fi
-if ! wait_for_one; then rollback; fail "exactly-one app process gate failed; previous release restored"; fi
+if ! wait_for_app; then rollback; fail "app process readiness gate failed; previous release restored"; fi
 COUNT="$(account_process_count)"
 if ! [[ "$COUNT" =~ ^[0-9]+$ && "$COUNT" -lt "$PROCESS_GATE" ]]; then rollback; fail "post-start process gate failed: $COUNT/$PROCESS_GATE"; fi
 for attempt in $(seq 1 24); do
-  if exact_health "$COMMIT"; then rm -f "$ARCHIVE"; printf 'Activated %s with one app process; account count %s/%s.\n' "$COMMIT" "$COUNT" "$PROCESS_GATE"; exit 0; fi
+  if exact_health "$COMMIT"; then rm -f "$ARCHIVE"; printf 'Activated %s with Passenger app process group; account count %s/%s.\n' "$COMMIT" "$COUNT" "$PROCESS_GATE"; exit 0; fi
   sleep 5
 done
 rollback

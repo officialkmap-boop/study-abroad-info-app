@@ -78,18 +78,23 @@ export const requiredEnvKeys: EnvKey[] = [
     requiredForLaunch: true,
   },
   {
-    key: "NEXT_PUBLIC_SUPABASE_URL",
-    purpose: "Supabase project URL for auth, reports, advisor usage, and shortlist persistence.",
+    key: "DATABASE_URL",
+    purpose: "Hostever PostgreSQL connection string for auth, reports, advisor usage, and shortlist persistence.",
     requiredForLaunch: true,
   },
   {
-    key: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-    purpose: "Supabase browser key for account-backed sync and sign-in flows.",
+    key: "BETTER_AUTH_SECRET",
+    purpose: "Server-only signing secret for Better Auth sessions and Google sign-in.",
     requiredForLaunch: true,
   },
   {
-    key: "SUPABASE_SERVICE_ROLE_KEY",
-    purpose: "Server-side persistence for reports, advisor usage, and launch operations.",
+    key: "GOOGLE_CLIENT_ID",
+    purpose: "Google OAuth client ID registered for the production callback path.",
+    requiredForLaunch: true,
+  },
+  {
+    key: "GOOGLE_CLIENT_SECRET",
+    purpose: "Server-only Google OAuth client secret.",
     requiredForLaunch: true,
   },
   {
@@ -101,7 +106,7 @@ export const requiredEnvKeys: EnvKey[] = [
 
 export const launchChecklist: string[] = [
   "Finish auth provider wiring before exposing moderation and advisor write actions publicly.",
-  "Apply and verify all four reviewed Supabase migrations in filename order before enabling persistence in production.",
+  "Apply the Hostever PostgreSQL migrations in filename order before enabling sign-in or persistence in production.",
   "Review stored reports in the protected moderation inbox and keep student submissions out of the public fact ledger.",
   "Set stale-content alerts for visa notices, scholarship deadlines, and destination cost reviews.",
   "Verify canonical metadata and sitemap output after NEXT_PUBLIC_SITE_URL is set.",

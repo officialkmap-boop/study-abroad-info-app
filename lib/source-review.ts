@@ -9,7 +9,10 @@ export type ReviewableSourceSnapshot = {
 
 export function approveCurrentSourceSnapshot<
   T extends ReviewableSourceSnapshot,
->(snapshot: T, reviewedAt: string): T {
+>(
+  snapshot: T,
+  reviewedAt: string,
+): T & Pick<ReviewableSourceSnapshot, "reviewedAt" | "reviewedContentHash"> {
   if (!snapshot.contentHash || snapshot.status !== "ok") {
     throw new Error(
       `${snapshot.id} has no successful current content hash to approve. Re-run or investigate the check instead.`,

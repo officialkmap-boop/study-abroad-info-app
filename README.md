@@ -12,7 +12,7 @@ Install dependencies, then run the same checks expected before a release:
 npm ci
 npm test
 npm run lint
-npm run build
+npm run build:next
 npm run smoke:production-routes
 ```
 
@@ -45,29 +45,34 @@ npm run approve:official-source -- --id <source-id> --confirm-official-review
 The helper refuses failed checks and only records the checked page's current
 hash. Run the refresh again before merging to confirm that hash still matches.
 
-## Persistence and admin setup
+## Hostever PostgreSQL, Google sign-in, and admin setup
 
-Account-backed features require these values in `.env.local` or the production
-host:
+New launches use Hostever PostgreSQL and Better Auth. Configure these values in
+`.env.local` or the production host:
 
 ```dotenv
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=
+DATABASE_URL=
+DATABASE_SSL=false
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ADMIN_EMAILS=
 ```
 
-Before enabling persistence, apply every reviewed migration in filename order:
+Before enabling persistence, apply the Hostever migration:
 
-1. `supabase/migrations/20260419_launch_foundation.sql`
-2. `supabase/migrations/20260719_fact_ledger.sql`
-3. `supabase/migrations/2026072001_private_atomic_submission_persistence.sql`
-4. `supabase/migrations/2026072002_atomic_shortlist_sync.sql`
+1. `db/migrations/0001_hostever_foundation.sql`
 
-Without Supabase, the advisor remains a local source-linked preview and the
-report form clearly returns “not configured”; reports are never silently
-stored. The advisor intentionally remains deterministic and source-linked.
+Run `npm run db:migrate` with the production `DATABASE_URL`. The migration is
+idempotent and creates Better Auth's `user`, `session`, `account`, and
+`verification` tables alongside StudyJatra's transactional usage, report, and
+shortlist tables. Google is the only configured identity provider; this is a
+fresh launch and does not migrate old Supabase users or sessions.
+
+The old Supabase path remains only as an explicit compatibility fallback while
+an existing deployment is moved. New Hostever releases do not depend on it.
 Keep the consultancy directory disabled until it has explicit approval and
 operating ownership.
 

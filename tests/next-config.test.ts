@@ -28,12 +28,12 @@ test("production responses receive baseline browser protection headers", async (
   );
 });
 
-test("Sites packaging keeps session refresh in the Edge middleware convention", () => {
+test("Sites packaging keeps session refresh in the Next.js proxy convention", () => {
   const projectRoot = process.cwd();
-  const middleware = readFileSync(path.join(projectRoot, "middleware.ts"), "utf8");
+  const proxy = readFileSync(path.join(projectRoot, "proxy.ts"), "utf8");
 
-  assert.equal(existsSync(path.join(projectRoot, "proxy.ts")), false);
-  assert.match(middleware, /export async function middleware/);
-  assert.match(middleware, /createServerClient/);
-  assert.match(middleware, /await supabase\.auth\.getUser\(\)/);
+  assert.equal(existsSync(path.join(projectRoot, "middleware.ts")), false);
+  assert.match(proxy, /export async function proxy/);
+  assert.match(proxy, /createServerClient/);
+  assert.match(proxy, /await supabase\.auth\.getUser\(\)/);
 });

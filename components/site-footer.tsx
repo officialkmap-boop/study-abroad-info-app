@@ -29,6 +29,14 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/content-policy">Content policy</Link>
+          <a
+            href="https://boichakra.bandb.academy/?source=studyjatra&campaign=more-from-aborton"
+            target="_blank"
+            rel="noreferrer"
+            className="cta-secondary cta-sm mt-2 w-fit"
+          >
+            More from Aborton
+          </a>
         </nav>
       </div>
     </footer>

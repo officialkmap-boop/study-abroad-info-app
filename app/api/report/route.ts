@@ -3,6 +3,7 @@ import { getDhakaDay, getRequestFingerprint } from "@/lib/request-identity";
 import { readPersistentQuotaResult } from "@/lib/persistent-quota";
 import { reportReasons } from "@/lib/site-data";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
+import { hasHosteverPersistence, recordReportWithQuota } from "@/lib/hostever-repository";
 import { readBoundedJsonBody, readBoundedText } from "@/lib/user-input";
 
 type ReportPayload = {
@@ -57,6 +58,38 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseAdminClient();
+  const fingerprintKey = getRequestFingerprint(request);
+
+  if (hasHosteverPersistence()) {
+    try {
+      const rateLimit = await recordReportWithQuota({
+        dailyCap: DAILY_REPORT_CAP,
+        day: getDhakaDay(),
+        details,
+        fingerprintKey,
+        reason,
+        reportId,
+      });
+
+      if (!rateLimit.allowed) {
+        return NextResponse.json(
+          { message: "You have reached the daily report limit for this device. Please try again tomorrow." },
+          { status: 429 },
+        );
+      }
+
+      return NextResponse.json({
+        id: reportId,
+        status: "pending",
+        message: "Thanks. Your report was stored in the moderation inbox for review.",
+      });
+    } catch {
+      return NextResponse.json(
+        { message: "The report could not be stored. Please try again later." },
+        { status: 503 },
+      );
+    }
+  }
 
   if (!supabase) {
     return NextResponse.json(
@@ -68,7 +101,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const fingerprintKey = getRequestFingerprint(request);
   const { data, error } = await supabase.rpc(
     "record_report_with_quota",
     {

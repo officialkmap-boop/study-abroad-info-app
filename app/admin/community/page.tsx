@@ -1,4 +1,5 @@
 import { AdminReportControls } from "@/components/admin-report-controls";
+import { hasHosteverPersistence, listStoredReports } from "@/lib/hostever-repository";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 
 export const metadata = {
@@ -19,6 +20,15 @@ type StoredReport = {
 };
 
 async function getStoredReports() {
+  if (hasHosteverPersistence()) {
+    try {
+      const reports = await listStoredReports();
+      return { available: Boolean(reports), reports: reports ?? [] };
+    } catch {
+      return { available: false as const, reports: [] as StoredReport[] };
+    }
+  }
+
   const supabase = getSupabaseAdminClient();
 
   if (!supabase) {
@@ -57,8 +67,8 @@ export default async function AdminCommunityPage() {
       <div className="space-y-4">
         {!queue.available ? (
           <p className="reading-panel rounded-[2rem] p-6 text-[var(--danger)]">
-            Persistent moderation storage is unavailable. Check the server-side
-            Supabase configuration and migration status before reviewing reports.
+            Persistent moderation storage is unavailable. Check the Hostever
+            PostgreSQL configuration and migration status before reviewing reports.
           </p>
         ) : queue.reports.length ? queue.reports.map((item) => (
           <article key={item.id} className="reading-panel rounded-[2rem] p-6">

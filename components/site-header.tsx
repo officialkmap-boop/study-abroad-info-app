@@ -1,6 +1,7 @@
 import { LanguageToggle } from "@/components/language-toggle";
 import Link from "next/link";
 import { MobileNavMenu } from "@/components/mobile-nav-menu";
+import { getAuthSession, hasAuthConfiguration } from "@/lib/auth";
 import { type Locale } from "@/lib/locale";
 import { getMainCopy } from "@/lib/main-copy";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
@@ -19,10 +20,13 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
     { href: "/cost-planner", label: copy.nav.costs },
     { href: "/sources-and-method", label: locale === "bn" ? "সোর্স" : "Sources" },
   ];
-  const authEnabled = hasSupabaseBrowserEnv();
+  const authEnabled = hasAuthConfiguration() || hasSupabaseBrowserEnv();
   let userEmail: string | null = null;
 
-  if (authEnabled) {
+  if (hasAuthConfiguration()) {
+    const session = await getAuthSession();
+    userEmail = session?.user.email ?? null;
+  } else if (hasSupabaseBrowserEnv()) {
     const supabase = await getSupabaseServerClient();
     const {
       data: { user },

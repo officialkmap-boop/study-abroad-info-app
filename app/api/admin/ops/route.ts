@@ -12,7 +12,9 @@ import {
   getSourceReviewQueue,
 } from "@/lib/external-source-snapshots.server";
 import { isAdminEmail } from "@/lib/auth-admin";
+import { getAuthSession, hasAuthConfiguration } from "@/lib/auth";
 import { isInternalOpsEnabled } from "@/lib/feature-flags";
+import { hasHosteverPersistence, listModerationQueue } from "@/lib/hostever-repository";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
@@ -20,6 +22,15 @@ import { getSupabaseServerClient } from "@/lib/supabase-server";
 export const dynamic = "force-dynamic";
 
 async function getModerationQueue() {
+  if (hasHosteverPersistence()) {
+    try {
+      const reports = await listModerationQueue();
+      return { available: Boolean(reports), reports: reports ?? [] };
+    } catch {
+      return { available: false, reports: [] };
+    }
+  }
+
   const supabase = getSupabaseAdminClient();
 
   if (!supabase) {
@@ -39,7 +50,12 @@ async function getModerationQueue() {
 }
 
 export async function GET() {
-  if (hasSupabaseBrowserEnv()) {
+  if (hasAuthConfiguration()) {
+    const session = await getAuthSession();
+    if (!session?.user || !isAdminEmail(session.user.email)) {
+      return Response.json({ message: "Not found." }, { status: 404 });
+    }
+  } else if (hasSupabaseBrowserEnv()) {
     const supabase = await getSupabaseServerClient();
     const {
       data: { user },

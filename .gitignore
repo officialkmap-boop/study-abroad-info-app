@@ -26,6 +26,9 @@
 
 # production
 /build
+/artifacts/
+/backups/
+/.release-staging/
 
 # misc
 .DS_Store

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getAuthSession, hasAuthConfiguration } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/auth-admin";
 import {
   readModeratedReportResult,
@@ -8,6 +9,8 @@ import {
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
+import { isInternalOpsEnabled } from "@/lib/feature-flags";
+import { hasHosteverPersistence, moderateReport } from "@/lib/hostever-repository";
 import { readBoundedJsonBody, readBoundedText } from "@/lib/user-input";
 
 type ModerationPayload = {
@@ -24,19 +27,31 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!hasSupabaseBrowserEnv()) {
+  let reviewer: string | null = null;
+
+  if (hasAuthConfiguration()) {
+    const session = await getAuthSession(request.headers);
+    reviewer = session?.user.email?.trim().toLowerCase() ?? null;
+  } else if (hasSupabaseBrowserEnv()) {
+    const sessionClient = await getSupabaseServerClient();
+    const { data: authData, error: authError } =
+      (await sessionClient?.auth.getUser()) ?? {
+        data: { user: null },
+        error: null,
+      };
+    const user = authData.user;
+    reviewer = !authError && user ? user.email?.trim().toLowerCase() ?? null : null;
+  } else if (!isInternalOpsEnabled()) {
     return notFoundResponse();
   }
 
-  const sessionClient = await getSupabaseServerClient();
-  const { data: authData, error: authError } =
-    (await sessionClient?.auth.getUser()) ?? {
-      data: { user: null },
-      error: null,
-    };
-  const user = authData.user;
+  if (hasAuthConfiguration() || hasSupabaseBrowserEnv()) {
+    if (!reviewer || !isAdminEmail(reviewer)) {
+      return notFoundResponse();
+    }
+  }
 
-  if (authError || !user || !isAdminEmail(user.email)) {
+  if (!reviewer && !isInternalOpsEnabled()) {
     return notFoundResponse();
   }
 
@@ -78,6 +93,30 @@ export async function PATCH(
     );
   }
 
+  if (hasAuthConfiguration() && hasHosteverPersistence()) {
+    try {
+      const result = await moderateReport({
+        reportId: reportId ?? "",
+        reviewer: reviewer ?? "",
+        status: status as ReportModerationStatus,
+      });
+
+      if (!result) {
+        return notFoundResponse();
+      }
+
+      return NextResponse.json({
+        report: result,
+        message: `Report marked ${result.status}.`,
+      });
+    } catch {
+      return NextResponse.json(
+        { message: "The report status could not be stored." },
+        { status: 503 },
+      );
+    }
+  }
+
   const adminClient = getSupabaseAdminClient();
 
   if (!adminClient) {
@@ -91,7 +130,7 @@ export async function PATCH(
     "moderate_report",
     {
       p_report_id: reportId,
-      p_reviewer: user.email?.trim().toLowerCase() ?? "",
+      p_reviewer: reviewer ?? "",
       p_status: status,
     },
   );

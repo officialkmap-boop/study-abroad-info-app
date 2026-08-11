@@ -11,14 +11,17 @@ import {
   UNIVERSITY_SHORTLIST_LIMIT,
 } from "@/lib/university-shortlist";
 
+type SyncUser = Pick<User, "id" | "email">;
+
 type SyncResult<T> = {
   authenticated: boolean;
   entries: T[];
   synced: boolean;
-  user: User | null;
+  user: SyncUser | null;
 };
 
 type SyncMode = "merge" | "replace";
+type ShortlistKind = "country" | "university";
 
 function mergeEntries<T extends { slug: string; status: string }>(
   localEntries: T[],
@@ -36,6 +39,50 @@ function mergeEntries<T extends { slug: string; status: string }>(
   });
 
   return [...merged.values()].slice(0, limit);
+}
+
+async function syncWithHostever<T extends { slug: string; status: string }>(
+  kind: ShortlistKind,
+  localEntries: T[],
+  mode: SyncMode,
+  limit: number,
+): Promise<SyncResult<T> | null> {
+  try {
+    const response = await fetch("/api/shortlists", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entries: localEntries.slice(0, limit), kind, mode }),
+    });
+
+    if (response.status === 401) {
+      return {
+        authenticated: false,
+        entries: localEntries,
+        synced: false,
+        user: null,
+      };
+    }
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const payload = (await response.json()) as {
+      authenticated?: boolean;
+      entries?: T[];
+      synced?: boolean;
+      user?: SyncUser | null;
+    };
+
+    return {
+      authenticated: Boolean(payload.authenticated),
+      entries: Array.isArray(payload.entries) ? payload.entries : localEntries,
+      synced: Boolean(payload.synced),
+      user: payload.user ?? null,
+    };
+  } catch {
+    return null;
+  }
 }
 
 async function getSignedInUser() {
@@ -64,10 +111,15 @@ async function persistEntries<T extends { slug: string; status: string }>(
   return !error;
 }
 
-export async function syncCountryShortlist(
-  localEntries: CountryShortlistEntry[],
-  mode: SyncMode = "merge",
-): Promise<SyncResult<CountryShortlistEntry>> {
+async function syncWithSupabase<T extends { slug: string; status: string }>(
+  localEntries: T[],
+  mode: SyncMode,
+  limit: number,
+  tableName: "saved_country_shortlists" | "saved_university_shortlists",
+  functionName:
+    | "replace_user_country_shortlist"
+    | "replace_user_university_shortlist",
+): Promise<SyncResult<T>> {
   const { supabase, user } = await getSignedInUser();
 
   if (!supabase || !user) {
@@ -79,15 +131,15 @@ export async function syncCountryShortlist(
     };
   }
 
-  let entries = localEntries.slice(0, COUNTRY_SHORTLIST_LIMIT);
+  let entries = localEntries.slice(0, limit);
 
   if (mode === "merge") {
     const { data, error } = await supabase
-      .from("saved_country_shortlists")
+      .from(tableName)
       .select("slug,status")
       .eq("user_id", user.id)
       .order("updated_at", { ascending: false })
-      .limit(COUNTRY_SHORTLIST_LIMIT);
+      .limit(limit);
 
     if (error) {
       return {
@@ -100,16 +152,12 @@ export async function syncCountryShortlist(
 
     entries = mergeEntries(
       localEntries,
-      ((data ?? []) as CountryShortlistEntry[]).slice(0, COUNTRY_SHORTLIST_LIMIT),
-      COUNTRY_SHORTLIST_LIMIT,
+      (data ?? []) as T[],
+      limit,
     );
   }
 
-  const synced = await persistEntries(
-    supabase,
-    "replace_user_country_shortlist",
-    entries,
-  );
+  const synced = await persistEntries(supabase, functionName, entries);
 
   return {
     authenticated: true,
@@ -119,60 +167,50 @@ export async function syncCountryShortlist(
   };
 }
 
+export async function syncCountryShortlist(
+  localEntries: CountryShortlistEntry[],
+  mode: SyncMode = "merge",
+): Promise<SyncResult<CountryShortlistEntry>> {
+  const hostever = await syncWithHostever(
+    "country",
+    localEntries,
+    mode,
+    COUNTRY_SHORTLIST_LIMIT,
+  );
+
+  if (hostever) {
+    return hostever;
+  }
+
+  return syncWithSupabase(
+    localEntries,
+    mode,
+    COUNTRY_SHORTLIST_LIMIT,
+    "saved_country_shortlists",
+    "replace_user_country_shortlist",
+  );
+}
+
 export async function syncUniversityShortlist(
   localEntries: UniversityShortlistEntry[],
   mode: SyncMode = "merge",
 ): Promise<SyncResult<UniversityShortlistEntry>> {
-  const { supabase, user } = await getSignedInUser();
-
-  if (!supabase || !user) {
-    return {
-      authenticated: false,
-      entries: localEntries,
-      synced: false,
-      user: null,
-    };
-  }
-
-  let entries = localEntries.slice(0, UNIVERSITY_SHORTLIST_LIMIT);
-
-  if (mode === "merge") {
-    const { data, error } = await supabase
-      .from("saved_university_shortlists")
-      .select("slug,status")
-      .eq("user_id", user.id)
-      .order("updated_at", { ascending: false })
-      .limit(UNIVERSITY_SHORTLIST_LIMIT);
-
-    if (error) {
-      return {
-        authenticated: true,
-        entries: localEntries,
-        synced: false,
-        user,
-      };
-    }
-
-    entries = mergeEntries(
-      localEntries,
-      ((data ?? []) as UniversityShortlistEntry[]).slice(
-        0,
-        UNIVERSITY_SHORTLIST_LIMIT,
-      ),
-      UNIVERSITY_SHORTLIST_LIMIT,
-    );
-  }
-
-  const synced = await persistEntries(
-    supabase,
-    "replace_user_university_shortlist",
-    entries.map(({ slug, status }) => ({ slug, status })),
+  const hostever = await syncWithHostever(
+    "university",
+    localEntries,
+    mode,
+    UNIVERSITY_SHORTLIST_LIMIT,
   );
 
-  return {
-    authenticated: true,
-    entries,
-    synced,
-    user,
-  };
+  if (hostever) {
+    return hostever;
+  }
+
+  return syncWithSupabase(
+    localEntries,
+    mode,
+    UNIVERSITY_SHORTLIST_LIMIT,
+    "saved_university_shortlists",
+    "replace_user_university_shortlist",
+  );
 }

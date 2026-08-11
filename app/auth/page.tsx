@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { AuthGoogleButton } from "@/components/auth-google-button";
 import { MotionReveal } from "@/components/motion-reveal";
+import { hasAuthConfiguration } from "@/lib/auth";
 import { hasSupabaseBrowserEnv } from "@/lib/supabase-config";
 
 type AuthPageProps = {
@@ -17,7 +19,7 @@ export const metadata = {
 export default async function AuthPage({ searchParams }: AuthPageProps) {
   const resolvedSearchParams = await searchParams;
   const nextPath = resolvedSearchParams?.next || "/shortlist";
-  const authEnabled = hasSupabaseBrowserEnv();
+  const authEnabled = hasAuthConfiguration() || hasSupabaseBrowserEnv();
 
   return (
     <MotionReveal>
@@ -42,8 +44,9 @@ export default async function AuthPage({ searchParams }: AuthPageProps) {
 
           {!authEnabled || resolvedSearchParams?.disabled ? (
             <p className="rounded-[1.2rem] border border-[var(--line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--muted)]">
-              Cloud sign-in is not enabled on this deployment yet. Add the Supabase
-              browser environment variables first, then this page will activate.
+              Cloud sign-in is not enabled on this deployment yet. Configure the
+              Hostever database, Better Auth secret, and Google OAuth credentials
+              first, then this page will activate.
             </p>
           ) : (
             <div className="space-y-5">
@@ -51,15 +54,19 @@ export default async function AuthPage({ searchParams }: AuthPageProps) {
                 Continue with Google to unlock account-backed sync and authenticated
                 admin access where it is allowed for your email.
               </p>
-              <Link
-                href={{
-                  pathname: "/auth/login",
-                  query: { next: nextPath },
-                }}
-                className="cta-primary"
-              >
-                Continue with Google
-              </Link>
+              {hasAuthConfiguration() ? (
+                <AuthGoogleButton callbackURL={nextPath} />
+              ) : (
+                <Link
+                  href={{
+                    pathname: "/auth/login",
+                    query: { next: nextPath },
+                  }}
+                  className="cta-primary"
+                >
+                  Continue with Google
+                </Link>
+              )}
             </div>
           )}
         </div>

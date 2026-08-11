@@ -30,17 +30,6 @@ export function HomeLanding({ locale }: HomeLandingProps) {
           clearProps: "opacity,visibility,transform",
         });
 
-        gsap.to("[data-home-visual]", {
-          y: -34,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-home-visual]",
-            start: "clamp(top 78%)",
-            end: "clamp(bottom top)",
-            scrub: 0.9,
-          },
-        });
-
         gsap.utils.toArray<HTMLElement>("[data-home-step]").forEach((step) => {
           gsap.from(step, {
             y: 38,
@@ -56,16 +45,6 @@ export function HomeLanding({ locale }: HomeLandingProps) {
           });
         });
 
-        gsap.to("[data-home-orb]", {
-          x: (index) => index % 2 === 0 ? 18 : -18,
-          y: (index) => index % 2 === 0 ? -12 : 14,
-          scale: 1.08,
-          duration: 5.5,
-          stagger: 0.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
       });
 
       return () => {
@@ -78,9 +57,6 @@ export function HomeLanding({ locale }: HomeLandingProps) {
   return (
     <section ref={containerRef} className="premium-home relative overflow-hidden">
       <div className="grid-fade" />
-      <div data-home-orb className="premium-orb premium-orb-one" />
-      <div data-home-orb className="premium-orb premium-orb-two" />
-
       <div className="page-shell py-7 md:py-14">
         <section className="premium-hero signal-panel overflow-hidden rounded-[2rem] px-5 py-7 sm:px-7 md:rounded-[2.8rem] md:px-10 md:py-12">
           <div className="grid gap-10 xl:grid-cols-[minmax(0,0.96fr)_minmax(20rem,0.74fr)] xl:items-center">
@@ -90,7 +66,7 @@ export function HomeLanding({ locale }: HomeLandingProps) {
                   ? "বাংলাদেশি শিক্ষার্থী ও পরিবারের জন্য"
                   : "For Bangladeshi students and families"}
               </span>
-              <h1 className="display-copy mt-5 max-w-[13ch] text-[clamp(2.65rem,7vw,5rem)] font-semibold leading-[0.95] text-[var(--foreground)]">
+              <h1 className="display-copy mt-5 max-w-[17ch] text-[clamp(2.45rem,6vw,4.6rem)] font-semibold leading-[0.98] text-[var(--foreground)]">
                 {locale === "bn"
                   ? "আবেদন করার আগে আপনার পথটি বাস্তব কি না দেখুন।"
                   : "Build a source-backed cost plan and understand the risk before you apply anywhere."}
@@ -100,7 +76,7 @@ export function HomeLanding({ locale }: HomeLandingProps) {
                   ? "StudyJatra আপনার বিষয়, পরিবারের বাজেট, স্কলারশিপের প্রয়োজন ও প্রস্তুতির ভিত্তিতে কোন পথে আগে সময় দেওয়া যুক্তিযুক্ত তা দেখায়।"
                   : "StudyJatra turns your subject, family budget, scholarship dependency and readiness into a source-backed decision plan."}
               </p>
-              <p className="mt-4 max-w-[56ch] text-sm leading-7 text-[var(--foreground)]/70">
+              <p className="mt-4 hidden max-w-[56ch] text-sm leading-7 text-[var(--foreground)]/70 sm:block">
                 {locale === "bn"
                   ? "ভর্তি, ভিসা বা স্কলারশিপের কোনো নিশ্চয়তা নয়। আগে বাস্তবতা বুঝুন, তারপর আবেদন বা এজেন্টের কাছে যান।"
                   : "No admission, visa or scholarship promises. Understand the reality first, then decide whether to apply or seek human support."}
@@ -116,13 +92,13 @@ export function HomeLanding({ locale }: HomeLandingProps) {
             </div>
 
             <div data-home-intro data-home-visual className="premium-evidence-panel reading-panel rounded-[1.8rem] p-5 sm:p-6">
-              <div className="decision-compass" aria-hidden="true">
-                <span className="decision-compass-ring decision-compass-ring-one" />
-                <span className="decision-compass-ring decision-compass-ring-two" />
-                <span className="decision-compass-core">SJ</span>
-                <span className="decision-compass-label decision-compass-cost">Cost</span>
-                <span className="decision-compass-label decision-compass-risk">Risk</span>
-                <span className="decision-compass-label decision-compass-fit">Fit</span>
+              <div className="rounded-[1.35rem] border border-[rgba(41,102,79,0.22)] bg-[rgba(41,102,79,0.08)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#29664f]">Example result</span>
+                  <span className="rounded-full border border-[rgba(41,102,79,0.2)] px-3 py-1 text-xs font-semibold text-[#29664f]">Proceed with evidence</span>
+                </div>
+                <p className="display-copy mt-3 text-2xl font-semibold leading-tight">Germany deserves your next hour.</p>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">One clear route, the evidence still missing, and the next action your family can discuss.</p>
               </div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">
                 {locale === "bn" ? "আপনি যা পাবেন" : "What you get"}

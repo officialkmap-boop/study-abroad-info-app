@@ -65,6 +65,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} ${bengali.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full">

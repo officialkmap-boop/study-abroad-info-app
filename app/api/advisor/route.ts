@@ -13,6 +13,10 @@ import type { ScholarshipSource } from "@/lib/scholarship-sources";
 import { consumeDailyLimit } from "@/lib/daily-rate-limit";
 import { readPersistentQuotaResult } from "@/lib/persistent-quota";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
+import {
+  hasHosteverPersistence,
+  recordAdvisorRequestWithQuota,
+} from "@/lib/hostever-repository";
 import { readBoundedJsonBody, readBoundedText } from "@/lib/user-input";
 
 type AdvisorRequest = {
@@ -169,7 +173,8 @@ export async function POST(request: Request) {
   const clientKey = getRequestFingerprint(request);
   const today = getDhakaDay();
   const supabase = getSupabaseAdminClient();
-  const previewRateLimit = supabase
+  const hosteverPersistence = hasHosteverPersistence();
+  const previewRateLimit = supabase || hosteverPersistence
     ? null
     : consumeDailyLimit(previewUsage, clientKey, today, DAILY_CAP);
 
@@ -217,7 +222,39 @@ export async function POST(request: Request) {
     : "no destination selected";
   let remainingQuestions = previewRateLimit?.remaining ?? 0;
 
-  if (supabase) {
+  if (hosteverPersistence) {
+    try {
+      const quotaResult = await recordAdvisorRequestWithQuota({
+        answer,
+        citations,
+        confidence,
+        dailyCap: DAILY_CAP,
+        day: today,
+        fingerprintKey: clientKey,
+        mode,
+        profile,
+        question,
+        requestId,
+      });
+
+      if (!quotaResult.allowed) {
+        return NextResponse.json(
+          {
+            error:
+              "The daily preview limit has been reached for this device. Try again tomorrow.",
+            remainingQuestions: 0,
+            requestId,
+            mode: "preview",
+          },
+          { status: 429 },
+        );
+      }
+
+      remainingQuestions = Math.max(0, DAILY_CAP - quotaResult.usageCount);
+    } catch {
+      return NextResponse.json(storageUnavailableResponse, { status: 503 });
+    }
+  } else if (supabase) {
     const { data, error } = await supabase.rpc(
       "record_advisor_request_with_quota",
       {
@@ -261,7 +298,7 @@ export async function POST(request: Request) {
     confidence,
     sourceCheckedAt,
     mode,
-    notice: supabase
+    notice: hosteverPersistence || supabase
       ? "Stored server-side for launch support. This preview cites current approved official sources; do not include sensitive personal information."
       : "Preview mode: requests are not synced across devices or accounts. Do not include sensitive personal information.",
     remainingQuestions,
